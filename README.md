@@ -2,7 +2,7 @@
 
 Lernspiel zu Netzwerken für Informatik 9, Mittelschule Bayern (Regelklasse), Lernbereich 1 „Digitaler Informationsaustausch“.
 
-Mila, Deniz, Juna und das Datenpaket Pako reparieren das Netz eines Jugendzentrums. In fünf Räumen geht es um Switch und Access Point, IP-Adresse, Router, den Weg von der URL zur Webseite und scheinbare Anonymität. Im Dachboden kommt alles zusammen.
+Mila, Deniz, Juna und das Datenpaket Pako reparieren das Netz eines Jugendzentrums. Roter Faden ist Pakos Weg: In sechs Räumen geht es um Switch und Access Point, IP-Adresse, Router, den Weg von der URL zur Webseite, HTTP und HTTPS sowie scheinbare Anonymität. Im Dachboden kommt alles zusammen.
 
 ## Starten
 
