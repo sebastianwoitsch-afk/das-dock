@@ -15,6 +15,10 @@ Mila, Deniz, Juna und das Datenpaket Pako reparieren das Netz eines Jugendzentru
 - `bau.py`: baut aus `quelle.html` die `index.html`, bettet die Schrift ein und trägt die Version ein
 - `schrift/`: Schrift Lexend mit Lizenz
 
+## Leichte Sprache
+
+Das Spiel gibt es in zwei Fassungen. Die Texte in Leichter Sprache stehen in `quelle.html` unter „LEICHTE SPRACHE“ und haben dieselbe Reihenfolge wie die normalen Texte. Wer einen Dialogsatz ergänzt, ergänzt ihn in beiden Fassungen. Die Leichte Sprache ist noch nicht von einer Prüfgruppe getestet.
+
 ## Texte ändern
 
 Alle Dialoge, Fragen, Hefteinträge und das Lexikon stehen in `quelle.html` unter „INHALTE“. Danach `python3 bau.py` ausführen.

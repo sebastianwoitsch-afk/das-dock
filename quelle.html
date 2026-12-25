@@ -25,6 +25,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 <style>
 #neu{position:absolute;left:18px;bottom:8px;width:min(50%,640px);display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;font-size:.88em;color:var(--leise)}#neu button{color:var(--blau);text-decoration:underline;text-underline-offset:3px;padding:0}#neu p{flex-basis:100%;color:var(--ink)}#neu p:empty{display:none}
+.leicht{--z:1.08}.gross.leicht{--z:1.3}.leicht #hub p,.leicht .satz,.leicht .hin,.leicht .meld,.leicht .lab p,.leicht .lab h3,.leicht .heft p,.leicht .bru,.leicht .eig,.leicht .frage h3,.leicht dd,.leicht .skr,.leicht #sp p,.leicht #phantom{white-space:pre-line}.leicht body{line-height:1.6}
 #hub{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);}
 #haus{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:12px 12px 62px}
 #haus svg{width:100%;height:100%;overflow:visible;display:block}
@@ -45,8 +46,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <main id="hub">
   <div id="haus"></div>
   <div id="auf">
-    <h1>Das Dock</h1>
-    <p>Das Netz im Jugendzentrum ist tot, und am Freitag ist LAN-Abend. Bring das Datenpaket Pako Raum für Raum ins Internet und zurück.</p>
+    <div class="reihe" style="justify-content:space-between"><h1>Das Dock</h1><button class="kn" data-leicht>Leichte Sprache</button></div>
+    <p data-l="Das Netzwerk im Jugend-Zentrum ist kaputt. Am Freitag ist LAN-Abend. Hilf Pako auf dem Weg ins Internet!">Das Netz im Jugendzentrum ist tot, und am Freitag ist LAN-Abend. Bring das Datenpaket Pako Raum für Raum ins Internet und zurück.</p>
     <div class="stufe"><div><b id="rang"></b><span id="xp"></span></div><div class="balk"><i id="xpb"></i></div></div>
     <ol id="jobs"></ol>
     <div class="reihe" id="unten"><button class="kn" data-geh="lehrkraft">Lehrkräfte</button><button class="kn" data-lex="">Lexikon</button><button class="kn" data-sp>Spielstand</button><button class="kn" data-gross>Große Schrift</button></div>
@@ -92,10 +93,10 @@ textarea{width:100%;min-height:130px;font:inherit;background:var(--tief);color:v
 .satza{color:var(--leise);margin-top:8px}.bru{margin-top:26px;font-size:1.12em}.bru b{color:var(--gelb)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}.chips span{border:2px solid var(--linie);border-radius:20px;padding:3px 13px}.chips .ok{border-color:var(--gruen);color:var(--gruen)}
 .lohn{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-block:8px 20px}.lohn .st svg{width:46px;height:46px}
-@media(max-width:620px){.weg{grid-template-columns:repeat(3,minmax(0,1fr))}#mis,#mis.neben{grid-template-rows:auto 330px 1fr}.kopf h2{order:2;flex:1 0 100%}.kopf .kn[data-lex]{margin-left:auto}.kopf .kn[data-gross]{display:none}.phasen{order:3;width:100%}.phasen button{flex:1 1 auto;padding:6px 4px}.rede{gap:6px 14px;grid-template-columns:72px minmax(0,1fr)}.rede .satz{min-height:6em}.steuer span{display:none}.steuer .kn{flex:1}}
+@media(max-width:620px){.weg{grid-template-columns:repeat(3,minmax(0,1fr))}#mis,#mis.neben{grid-template-rows:auto 330px 1fr}.kopf h2{order:2;flex:1 0 100%}.kopf{gap:8px 6px}.kopf .kn{padding:6px 9px;font-size:.88em}.kopf .kn[data-leicht]{margin-left:auto}.kopf .kn[data-gross]{display:none}.phasen{order:3;width:100%}.phasen button{flex:1 1 auto;padding:6px 4px}.rede{gap:6px 14px;grid-template-columns:72px minmax(0,1fr)}.rede .satz{min-height:6em}.steuer span{display:none}.steuer .kn{flex:1}}
 </style>
 <main id="mis" hidden>
-  <header class="kopf"><button class="kn" data-geh="">Zum Haus</button><h2 id="titel"></h2><nav class="phasen" id="phasen" aria-label="Abschnitte"></nav><button class="kn" data-lex="">Lexikon</button><button class="kn" data-gross>Große Schrift</button></header>
+  <header class="kopf"><button class="kn" data-geh="">Zum Haus</button><h2 id="titel"></h2><nav class="phasen" id="phasen" aria-label="Abschnitte"></nav><button class="kn" data-leicht>Leichte Sprache</button><button class="kn" data-lex="">Lexikon</button><button class="kn" data-gross>Große Schrift</button></header>
   <div id="buehne"></div>
   <section id="feld" aria-live="polite"></section>
 </main>
@@ -111,7 +112,7 @@ dialog{background:var(--tief);color:var(--ink);border:2px solid var(--linie);bor
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--linie)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;color:var(--leise);font-size:.82em;font-weight:400}}
 </style>
 <main id="lk" hidden>
-  <header class="kopf"><button class="kn" data-geh="">Zum Haus</button><h2>Für Lehrkräfte</h2></header>
+  <header class="kopf"><button class="kn" data-geh="">Zum Haus</button><h2>Für Lehrkräfte</h2><button class="kn" data-leicht>Leichte Sprache</button></header>
   <section class="teil"><h3>Lernbereich 1 in sieben Räumen</h3>
     <p>LehrplanPLUS Mittelschule, Informatik 9 Regelklasse, Lernbereich 1 „Digitaler Informationsaustausch“. Pflicht sind dort Router, Access Point, Switch, IP-Adresse ohne Subnetz, DNS, HTTP mit Request und Response sowie HTTPS mit Verschlüsselung und Authentifizierung. Provider, Webserver und Inkognito-Modus nennt der Lehrplan nicht. Sie sind dabei, weil Pakos Weg und die scheinbare Anonymität sonst schwer zu verstehen sind.</p><br>
     <table class="stack"><thead><tr><th>Raum</th><th>Was der Lehrplan erwartet</th><th>Wo es passiert</th><th>Vorschlag</th></tr></thead><tbody id="lptab"></tbody></table>
@@ -134,6 +135,7 @@ dialog{background:var(--tief);color:var(--ink);border:2px solid var(--linie);bor
       <li><b>Kurze Texte.</b> Eine Sprechblase bringt höchstens einen neuen Gedanken. Die Sätze sind kurz, neue Fachwörter werden beim ersten Mal erklärt.</li>
       <li><b>Ein Bild, das sich verwandelt.</b> Die Zeichnung wächst mit jedem Satz weiter, statt neu zu starten. Farben bedeuten immer dasselbe: Blau ist Technik, Gelb ist gerade wichtig, Rot ist ein Problem, Grün ist sicher.</li>
       <li><b>Kein Zeitdruck.</b> Sterne gibt es für richtige erste Versuche. Wiederholen ist immer möglich.</li>
+      <li><b>Leichte Sprache.</b> Mit einem Knopf wechselt das ganze Spiel die Fassung: Dialoge, Aufgaben, Fragen, Hefteintrag und Lexikon. Inhalt, Punkte und Reihenfolge bleiben gleich, alle können also gemeinsam arbeiten. Im Lexikon steht dann auch, wie man die englischen Wörter spricht. Die Texte folgen den üblichen Regeln, sind aber noch nicht von einer Prüfgruppe getestet. Offiziell gehört das Prüfen durch Menschen mit Lernschwierigkeiten dazu.</li>
       <li><b>Sprachhilfe.</b> Blau markierte Wörter öffnen das Lexikon. Beim Schreiben helfen Satzanfänge und ein Wortspeicher.</li>
       <li><b>Berufsbezug.</b> Juna ist Azubi zur Fachinformatikerin für Systemintegration. Die Ränge folgen einer Ausbildung.</li>
     </ul>
@@ -147,7 +149,7 @@ dialog{background:var(--tief);color:var(--ink);border:2px solid var(--linie);bor
     </ul>
   </section>
   <section class="teil"><h3>Alle Dialoge zum Lesen und Sprechen</h3>
-    <p>Jeder Satz hat eine Nummer. Unter dieser Nummer kann später eine Tonaufnahme liegen.</p>
+    <p>Hier stehen die Dialoge in der Sprache, die gerade eingestellt ist. Jeder Satz hat eine Nummer. Unter dieser Nummer kann später eine Tonaufnahme liegen.</p>
     <div class="reihe" style="margin-block:14px"><button class="kn" id="kop">Alle Dialoge kopieren</button><span id="kopm" role="status"></span></div>
     <div id="skripte"></div>
   </section>
@@ -164,7 +166,7 @@ dialog{background:var(--tief);color:var(--ink);border:2px solid var(--linie);bor
 
 <dialog id="sp" aria-labelledby="spt"><div class="reihe" style="justify-content:space-between"><h2 id="spt">Spielstand</h2><button class="kn" id="spzu">Schließen</button></div>
   <p id="spjetzt" style="margin-block:14px"></p>
-  <p>Speichere eine Datei, wenn du an einem anderen Computer weiterspielen willst. Darin sind deine Punkte, Sterne und deine eigenen Texte.</p>
+  <p data-l="Willst du an einem anderen Computer weiter-spielen? Dann speichere eine Datei. In der Datei sind deine Punkte. Dort sind auch deine Sterne und deine Texte.">Speichere eine Datei, wenn du an einem anderen Computer weiterspielen willst. Darin sind deine Punkte, Sterne und deine eigenen Texte.</p>
   <div class="reihe" style="margin-block:16px"><button class="kn haupt" id="spaus">Datei speichern</button><button class="kn" id="spein">Datei laden</button><input type="file" id="spdatei" accept=".json,application/json" aria-label="Speicherdatei auswählen" hidden></div>
   <p id="spmeld" role="status"></p><div class="reihe" id="spfrage" style="margin-top:12px" hidden><button class="kn haupt" id="spja">Ja, laden</button><button class="kn" id="spnein">Abbrechen</button></div>
 </dialog>
@@ -174,7 +176,7 @@ dialog{background:var(--tief);color:var(--ink);border:2px solid var(--linie);bor
    Dialogzeile: [Figur, Text, Zeichnung, Frage?]
    [[Wort]] öffnet das Lexikon, **Text** wird fett.
    Frage: Liste aus [Antwort, Rückmeldung, richtig?]                                      */
-const LEXIKON={
+let LEXIKON={
 'Netzwerk':'Geräte, die miteinander verbunden sind und Daten austauschen.',
 'LAN':'Local Area Network. Ein lokales Netzwerk, also ein Netz an einem Ort. Zum Beispiel in einem Haus.',
 'Datenpaket':'Ein kleines Stück Daten auf dem Weg durch das Netz. Pako ist eins.',
@@ -200,7 +202,7 @@ const LEXIKON={
 };
 const FIG={juna:'Juna',mila:'Mila',deniz:'Deniz',pako:'Pako'};
 /* bruecke: Überleitung zum nächsten Raum. kann: Was Pako nach dem Raum kann. */
-const RAUM=[
+let RAUM=[
 {id:'keller',ort:'Kabelraum',thema:'Switch und Access Point',frage:'Wie viele Kabel braucht ein Netzwerk?',kann:'ist verbunden',ico:'sw',
  lp:'Lokale Netzwerke mit gängigen Komponenten darstellen: Switch und Access Point',wo:'Regler von 2 bis 12 PCs, Kabel zählen',zeit:'1. Stunde',
  bruecke:'Die Kabel liegen. Aber woher weiß Pako, zu welchem Gerät er soll?',
@@ -396,6 +398,288 @@ const RAUM=[
  heft:['**Drinnen mit Kabel:** Switch','**Drinnen per Funk:** Access Point','**Nach draußen:** Router','**Vom Namen zur IP-Adresse:** DNS-Server','**Sicher unterwegs:** HTTPS'],
  schreib:'Denk dir selbst eine Störung aus. Jemand aus deiner Klasse soll die Ursache finden.',satz:['Im Dock geht … nicht.','Aber … funktioniert.'],worte:['Switch','Access Point','Router']}
 ];
+/* ===================== LEICHTE SPRACHE =====================
+   Gleicher Aufbau wie oben: gleiche Räume, gleiche Reihenfolge der Sätze, Fragen und Antworten.
+   Regeln: 1 Aussage pro Satz, kurze Sätze, keine Bilder-Sprache, lange Wörter mit Bindestrich.
+   Dialog: "Text" oder ["Text", [[Antwort, Rückmeldung], …]]. Jeder Satz kommt automatisch in eine eigene Zeile. */
+const LEXIKON_L={
+'Netzwerk':'Mehrere Geräte sind verbunden. Sie schicken sich Daten.',
+'LAN':'So spricht man es: Lann. Ein LAN ist ein Netzwerk in einem Haus.',
+'Daten-Paket':'Daten sind zum Beispiel Texte und Bilder. Die Daten reisen in kleinen Paketen. Pako ist ein Daten-Paket.',
+'Switch':'So spricht man es: Switsch. Ein Switch verbindet Geräte mit Kabeln.',
+'Access Point':'So spricht man es: Äksess Peunt. Ein Access Point macht WLAN.',
+'WLAN':'So spricht man es: We-Lann. WLAN ist eine Verbindung ohne Kabel.',
+'Router':'So spricht man es: Ruter. Ein Router verbindet das Haus mit dem Internet.',
+'IP-Adresse':'So spricht man es: I-Pe-Adresse. Das ist die Nummer von einem Gerät. Zum Beispiel: 192.168.0.14',
+'Provider':'So spricht man es: Prowaider. Das ist eine Firma. Sie gibt dir das Internet. Du bezahlst dafür Geld.',
+'Internet':'Das Internet verbindet Computer auf der ganzen Welt.',
+'Browser':'So spricht man es: Brauser. Ein Browser ist ein Programm. Damit siehst du Webseiten. Zum Beispiel: Firefox oder Chrome.',
+'URL':'So spricht man es: U-Er-El. Das ist die Adresse von einer Webseite. Zum Beispiel: https://www.dock.example',
+'DNS-Server':'So spricht man es: De-En-Es-Sörwer. Das ist ein Computer im Internet. Er kennt die Nummern von Webseiten.',
+'Webserver':'So spricht man es: Web-Sörwer. Das ist ein Computer im Internet. Dort sind Webseiten gespeichert.',
+'Anfrage':'Der Browser fragt nach einer Webseite. Das englische Wort ist: Request. So spricht man es: Ri-kwest.',
+'Antwort':'Der Webserver schickt die Webseite. Das englische Wort ist: Response. So spricht man es: Ris-pons.',
+'HTTP':'Das sind Regeln für Computer. So schicken sie sich Webseiten. HTTP ist nicht sicher.',
+'HTTPS':'Das S bedeutet: sicher. Bei HTTPS kann unterwegs niemand mitlesen.',
+'verschlüsselt':'Der Text ist in Geheim-Schrift. Nur der Empfänger kann den Text lesen.',
+'Ausweis':'Der Webserver hat auch einen Ausweis. Der Ausweis heißt: Zertifikat. Der Browser prüft den Ausweis. Das Prüfen heißt: Authentifizierung.',
+'Inkognito-Modus':'Das ist ein besonderes Fenster im Browser. Dein Gerät merkt sich dann nicht deine Webseiten.',
+'anonym':'Das bedeutet: Niemand weiß, wer du bist.'
+};
+const LEICHT={
+keller:{ort:'Kabel-Raum',kann:'ist verbunden',
+ bruecke:'Die Kabel sind fertig. Aber wohin soll Pako gehen? Das lernst du im Büro.',
+ dialog:[
+ 'Hallo, ich bin Juna. Ihr macht hier ein Praktikum. Das Netzwerk ist kaputt. Am Freitag ist LAN-Abend. Da spielen alle zusammen am Computer.',
+ 'Ich bin Pako. Ich bin ein [[Daten-Paket]]. Ich bringe eure Nachrichten ans Ziel. Aber hier ist kein Kabel. Ich komme nicht weiter.',
+ 'Das ist einfach. Wir nehmen 2 PCs. Wir verbinden sie mit 1 Kabel.',
+ 'Richtig. Das ist ein [[Netzwerk]]. Netzwerk bedeutet: Geräte sind verbunden. Sie schicken sich Daten.',
+ ['Jetzt haben wir 5 PCs. Jeder PC soll mit jedem PC verbunden sein. Wie viele Kabel brauchen wir? Du darfst raten.',[
+  ['5 Kabel','Es sind mehr Kabel. Wir zählen jetzt zusammen.'],
+  ['10 Kabel','Richtig. Es sind 10 Kabel. Wir zählen jetzt zusammen.'],
+  ['20 Kabel','Es sind weniger Kabel. Es sind 10 Kabel. Wir zählen jetzt zusammen.']]],
+ 'Wir fangen mit 1 PC an. Der PC braucht 4 Kabel. Denn es gibt 4 andere PCs.',
+ 'Der nächste PC braucht 3 neue Kabel. Dann kommen 2 Kabel. Dann kommt 1 Kabel. Zusammen sind es 10 Kabel.',
+ 'Am Freitag haben wir 12 PCs. Dann brauchen wir 66 Kabel. Das ist zu viel!',
+ 'In der Schule gibt es ein Sekretariat. Dort gibst du einen Brief ab. Das Sekretariat gibt den Brief weiter. So etwas brauchen wir auch.',
+ 'Das gibt es. Es heißt [[Switch]]. Jeder PC hat 1 Kabel zum Switch. Der Switch gibt Pako weiter.',
+ 'Und mein Handy? In mein Handy passt kein Netzwerk-Kabel.',
+ 'Dafür gibt es den [[Access Point]]. Er macht [[WLAN]]. WLAN ist eine Verbindung ohne Kabel. So kommt dein Handy ins Netzwerk.',
+ 'Jetzt ist alles im Haus verbunden. So ein Netzwerk heißt [[LAN]]. Daher kommt der Name LAN-Abend.'],
+ check:[
+ ['Was macht der Switch?',[['Er verbindet Geräte mit Kabeln.','Richtig. Er gibt auch die Daten weiter.'],['Er macht WLAN.','Nein. Der Access Point macht WLAN.'],['Er speichert Webseiten.','Nein. Der Switch gibt Daten nur weiter.']]],
+ ['Du hast 4 PCs und 1 Switch. Wie viele Kabel brauchst du?',[['4','Richtig. Jeder PC braucht 1 Kabel.'],['6','Nein. Jeder PC braucht nur 1 Kabel.'],['8','Nein. Jeder PC braucht nur 1 Kabel.']]],
+ ['Du bist im Garten. Dein Handy hat keine Verbindung. Was hilft?',[['Ein Access Point','Richtig. Er macht WLAN im Garten.'],['Ein langes Netzwerk-Kabel','Nein. Das Kabel passt nicht ins Handy.'],['Noch ein Switch','Nein. Der Switch verbindet nur mit Kabeln.']]],
+ ['Was ist ein LAN?',[['Ein Netzwerk in einem Haus','Richtig.'],['Das ganze Internet','Nein. Das Internet ist auf der ganzen Welt.'],['Ein langes Kabel','Nein. Ein LAN ist das ganze Netzwerk im Haus.']]]],
+ heft:['Ein **LAN** ist ein Netzwerk in einem Haus.','Der **Switch** verbindet Geräte mit Kabeln.','Der **Access Point** macht WLAN.'],
+ schreib:'Was macht der Switch? Schreibe 2 Sätze.',satz:['Der Switch verbindet …','Jeder PC hat …'],worte:['Switch','Kabel']},
+
+buero:{frage:'Woher kennt Pako den Weg?',kann:'hat eine Adresse',
+ bruecke:'Pako findet jetzt jedes Gerät im Haus. Aber kommt Pako auch nach draußen? Das lernst du im Eingang.',
+ dialog:[
+ ['Weißt du es noch? Welches Gerät verbindet die PCs mit Kabeln?',[
+  ['Der Access Point','Nein. Der Access Point macht WLAN. Der Switch verbindet mit Kabeln.'],
+  ['Der Switch','Richtig. Der Switch verbindet mit Kabeln.'],
+  ['Der Drucker','Nein. Der Drucker druckt nur. Der Switch verbindet mit Kabeln.']]],
+ 'Ich soll zum Drucker. Aber wo ist der Drucker? Ich weiß es nicht.',
+ 'Pako braucht eine Adresse. Ein Brief braucht auch eine Adresse. Sonst kommt der Brief nicht an.',
+ 'Genau. Jedes Gerät hat eine Nummer. Die Nummer ist die Adresse. Sie heißt [[IP-Adresse]]. Jede Nummer gibt es hier nur 1 Mal.',
+ 'Der Drucker hat die Nummer 192.168.0.14. Jetzt finde ich den Drucker!',
+ 'Eine IP-Adresse hat 4 Zahlen. Dazwischen sind Punkte. Die kleinste Zahl ist 0. Die größte Zahl ist 255.',
+ 'Die ersten 3 Zahlen sind hier immer gleich. Achte nur auf die letzte Zahl.',
+ ['Ich habe 3 IP-Adressen. Eine Adresse ist falsch. Welche ist falsch?',[
+  ['192.168.0.20','Nein. Diese Adresse ist richtig. Falsch ist die Adresse mit 300. 300 ist zu groß.'],
+  ['192.168.0.300','Genau. 300 ist zu groß. Die größte Zahl ist 255.'],
+  ['192.168.0.200','Nein. Diese Adresse ist richtig. Falsch ist die Adresse mit 300. 300 ist zu groß.']]],
+ 'Auf mir stehen 2 Adressen. Zum Empfänger soll ich gehen. Vom Absender komme ich.',
+ 'Warum brauchst du den Absender?',
+ 'Der Drucker will antworten. Dafür braucht er den Absender. So findet die Antwort zurück.'],
+ check:[
+ ['Warum braucht ein Gerät eine IP-Adresse?',[['Damit Pako das Gerät findet','Richtig. Die IP-Adresse ist die Nummer vom Gerät.'],['Damit das Gerät schneller ist','Nein. Die Adresse macht das Gerät nicht schneller.'],['Damit das Gerät sicher ist','Nein. Dafür gibt es Passwörter.']]],
+ ['Welche IP-Adresse ist richtig?',[['192.168.0.45','Richtig. Es sind 4 Zahlen. Keine Zahl ist zu groß.'],['192.168.0.450','Nein. 450 ist zu groß. Die größte Zahl ist 255.'],['192.168.45','Nein. Es fehlt 1 Zahl.']]],
+ ['2 Geräte haben die gleiche IP-Adresse. Was passiert?',[['Es gibt Probleme.','Richtig. Pako kennt dann den Weg nicht.'],['Die Geräte sind schneller.','Nein. Es gibt Probleme. Pako kennt den Weg nicht.'],['Nichts passiert.','Doch. Es gibt Probleme. Pako kennt den Weg nicht.']]],
+ ['Welche 2 Adressen stehen auf Pako?',[['Empfänger und Absender','Richtig.'],['Empfänger und Empfänger','Nein. Es gibt 1 Empfänger und 1 Absender.'],['Switch und Drucker','Nein. Dort stehen Empfänger und Absender.']]]],
+ heft:['Jedes Gerät hat eine **IP-Adresse**. Zum Beispiel: 192.168.0.14','Eine IP-Adresse hat **4 Zahlen**. Die größte Zahl ist 255.','Auf Pako stehen **Empfänger** und **Absender**.'],
+ schreib:'Wie findet Pako den Drucker? Schreibe 2 Sätze.',satz:['Der Drucker hat …','Auf Pako steht …'],worte:['IP-Adresse','Empfänger']},
+
+eingang:{thema:'Router und Plan',kann:'kommt nach draußen',
+ bruecke:'Pako kommt jetzt ins Internet. Jetzt soll Pako eine Webseite holen. Das lernst du im Café.',
+ dialog:[
+ ['Weißt du es noch? Wie erkennt Pako das richtige Gerät?',[
+  ['An der IP-Adresse','Richtig. Jedes Gerät hat eine eigene IP-Adresse.'],
+  ['An der Farbe vom Kabel','Nein. Pako achtet auf die IP-Adresse.'],
+  ['Am Ort im Haus','Nein. Pako achtet auf die IP-Adresse.']]],
+ 'Das Drucken geht jetzt. Aber ich kann keine Videos sehen.',
+ 'Ja. Unser Netzwerk ist nur im Haus. Es gibt noch keinen Weg nach draußen.',
+ 'Draußen ist das [[Internet]]. Viele Leute malen es als Wolke.',
+ 'Das Internet ist keine Wolke. Das Internet besteht aus vielen Netzwerken. Diese Netzwerke sind verbunden.',
+ ['Pako will nach draußen. Was brauchen wir?',[
+  ['Noch einen Switch','Nein. Der Switch verbindet nur Geräte im Haus. Wir brauchen eine Verbindung zum Internet.'],
+  ['Mehr WLAN','Nein. Das WLAN ist nur im Haus. Wir brauchen eine Verbindung zum Internet.'],
+  ['Ein Gerät für 2 Netzwerke','Richtig. Es verbindet unser Haus mit dem Internet.']]],
+ 'Das Gerät heißt [[Router]]. Der Router verbindet unser Haus mit dem Internet. Pako muss durch den Router gehen.',
+ 'Draußen komme ich zuerst zum [[Provider]]. Das ist eine Firma. Sie gibt uns das Internet. Dafür bezahlen wir Geld.',
+ 'Dann gehe ich durch viele andere Router. Am Ende bin ich am Ziel.',
+ 'Zu Hause haben wir nur 1 Kasten. Wo sind die anderen Geräte?',
+ 'In dem Kasten sind alle 3 Geräte. Dort sind Router, Switch und Access Point.',
+ 'Ich sage es noch einmal. Switch: im Haus mit Kabel. Access Point: im Haus ohne Kabel. Router: der Weg ins Internet.'],
+ check:[
+ ['Was macht der Router?',[['Er verbindet das Haus mit dem Internet.','Richtig.'],['Er druckt.','Nein. Der Drucker druckt.'],['Er macht aus Kabel WLAN.','Nein. Das macht der Access Point.']]],
+ ['Was ist das Internet?',[['Viele Netzwerke. Sie sind verbunden.','Richtig.'],['Eine Wolke','Nein. Die Wolke ist nur ein Zeichen.'],['1 großer Computer','Nein. Es sind sehr viele Computer.']]],
+ ['Das Internet ist kaputt. Kannst du im Haus drucken?',[['Ja. Drucken geht ohne Internet.','Richtig. Pako bleibt dann im Haus.'],['Nein. Drucken geht nicht.','Doch. Drucken im Haus geht ohne Internet.'],['Ja, aber nur mit dem Handy.','Nein. Es geht auch mit dem PC.']]],
+ ['Was ist in dem Kasten zu Hause?',[['Router, Switch und Access Point','Richtig. Es sind 3 Geräte in 1 Kasten.'],['Nur ein Router','Nein. Dort sind auch Switch und Access Point.'],['Das ganze Internet','Nein. Der Kasten verbindet dich nur mit dem Internet.']]]],
+ heft:['Der **Router** verbindet das Haus mit dem Internet.','Das **Internet** sind viele verbundene Netzwerke.','Zu Hause sind oft **3 Geräte in 1 Kasten**.'],
+ schreib:'Male den Plan vom Netzwerk in dein Heft. Schreibe die Namen von den Geräten dazu.',satz:['Das Handy ist verbunden mit …','Der Router ist verbunden mit …'],worte:['Switch','Router','Internet']},
+
+cafe:{frage:'Wie kommt eine Webseite zu dir?',kann:'holt Webseiten',
+ bruecke:'Pako kann jetzt Webseiten holen. Mila braucht ein Passwort für eine Webseite. Ist das sicher? Das lernst du im Tresor-Raum.',
+ dialog:[
+ ['Weißt du es noch? Durch welches Gerät kommt Pako ins Internet?',[
+  ['Durch den Switch','Nein. Der Switch verbindet nur im Haus. Pako geht durch den Router.'],
+  ['Durch den Router','Richtig.'],
+  ['Durch den Access Point','Nein. Der Access Point macht WLAN im Haus. Pako geht durch den Router.']]],
+ 'Der Router geht wieder! Ich will die Webseite vom Dock sehen. Dort steht das Programm für Freitag.',
+ 'Öffne den [[Browser]]. Tippe dort die Adresse von der Webseite. Diese Adresse heißt [[URL]]. Dann drückst du Enter.',
+ 'Stopp! Dort steht ein Name. Ich brauche aber eine Nummer. Ich brauche die IP-Adresse.',
+ ['Du willst einen Freund anrufen. Du weißt seine Nummer nicht. Was machst du?',[
+  ['Ich suche seinen Namen im Handy.','Richtig. Im Handy steht die Nummer beim Namen. Im Internet geht es so ähnlich.'],
+  ['Ich probiere viele Nummern.','Das dauert sehr lange. Suche lieber den Namen im Handy. Dort steht die Nummer.'],
+  ['Ich frage eine andere Person.','Gute Idee. Der Browser fragt auch.']]],
+ 'Der Browser fragt den [[DNS-Server]]. Das ist ein Computer im Internet. Er kennt die Namen von Webseiten. Er kennt auch die IP-Adressen dazu.',
+ 'Die IP-Adresse ist 203.0.113.80. Jetzt kenne ich mein Ziel!',
+ 'Dort ist der [[Webserver]]. Das ist auch ein Computer. Auf ihm ist die Webseite gespeichert.',
+ 'Ich gehe zum Webserver. Ich bringe eine [[Anfrage]]. Sie bedeutet: Bitte schick mir die Webseite. Auf Englisch heißt sie Request.',
+ 'Der Webserver gibt mir die [[Antwort]]. Die Antwort ist die Webseite. Ich bringe sie zu dir. Auf Englisch heißt sie Response.',
+ 'Der Browser zeigt dir die Webseite. Du siehst Texte und Bilder. Das alles geht sehr schnell.'],
+ check:[
+ ['Was macht der DNS-Server?',[['Er kennt die IP-Adresse von einer Webseite.','Richtig.'],['Er zeigt die Webseite.','Nein. Der Browser zeigt die Webseite.'],['Er macht WLAN.','Nein. Der Access Point macht WLAN.']]],
+ ['Wo ist die Webseite gespeichert?',[['Auf dem Webserver','Richtig.'],['Auf dem Switch','Nein. Der Switch gibt Daten nur weiter.'],['Auf dem DNS-Server','Nein. Der DNS-Server kennt nur die IP-Adresse.']]],
+ ['Du drückst Enter. Was passiert zuerst?',[['Der Browser fragt nach der IP-Adresse.','Richtig. Pako braucht zuerst die IP-Adresse.'],['Der Webserver schickt die Webseite.','Nein. Das passiert später. Pako braucht zuerst die IP-Adresse.'],['Du siehst die Webseite.','Nein. Das passiert am Ende.']]],
+ ['Was ist die Antwort vom Webserver?',[['Die Webseite','Richtig.'],['Die Bitte um eine Webseite','Nein. Das ist die Anfrage.'],['Die IP-Adresse','Nein. Die IP-Adresse kommt vom DNS-Server.']]]],
+ heft:['Der **DNS-Server** kennt die IP-Adresse von einer Webseite.','Der Browser schickt eine **Anfrage** an den Webserver. Anfrage heißt auf Englisch Request.','Der Webserver schickt die **Antwort**. Das ist die Webseite. Antwort heißt auf Englisch Response.'],
+ schreib:'Wie kommt die Webseite zu dir? Schreibe 4 Sätze.',satz:['Zuerst tippe ich …','Dann fragt der Browser …','Dann schickt der Webserver …','Am Ende sehe ich …'],worte:['URL','DNS-Server','Webserver','Webseite']},
+
+tresor:{ort:'Tresor-Raum',frage:'Kann unterwegs jemand mitlesen?',kann:'reist sicher',
+ bruecke:'Unterwegs kann niemand mehr mitlesen. Aber weiß trotzdem jemand etwas über dich? Das lernst du im Studio.',
+ dialog:[
+ ['Weißt du es noch? Pako war beim Webserver. Was hat Pako gebracht?',[
+  ['Zuerst die Anfrage. Dann die Antwort.','Richtig. Die Antwort war die Webseite.'],
+  ['Zuerst die Webseite. Dann die Anfrage.','Nein. Zuerst kommt die Anfrage. Dann kommt die Antwort.'],
+  ['Immer nur die IP-Adresse','Nein. Zuerst kommt die Anfrage. Dann kommt die Antwort.']]],
+ 'Ich melde mich für den LAN-Abend an. Dafür brauche ich ein Passwort. Ist das sicher?',
+ 'Lies den Anfang von der Adresse. Steht dort http? Oder steht dort https? Der Buchstabe s ist wichtig.',
+ 'Hier steht [[HTTP]]. Das ist nicht sicher. Du kennst Post-Karten. Jeder kann eine Post-Karte lesen. So ist es auch bei HTTP.',
+ 'Kann jemand auch mein Passwort lesen?',
+ 'Ja. Bei HTTP kann jemand dein Passwort lesen. Nimm lieber [[HTTPS]]. HTTPS macht 2 Dinge.',
+ 'Nummer 1: Der Text ist [[verschlüsselt]]. Das bedeutet: Der Text ist in Geheim-Schrift. Unterwegs kann ihn niemand lesen.',
+ 'Nummer 2: Der Webserver zeigt einen [[Ausweis]]. Der Browser prüft den Ausweis. So weiß er: Der Webserver ist echt.',
+ ['Ist jede Webseite mit https ehrlich?',[
+  ['Ja. Der Ausweis ist echt.','Nein. Auch Betrüger haben eigene Webseiten mit https. Der Ausweis sagt nur: Die Adresse ist echt.'],
+  ['Nein. Auch Betrüger haben https.','Richtig. Der Ausweis sagt nur: Die Adresse ist echt.']]],
+ 'Prüfe immer 2 Dinge. Steht dort https? Ist der Name richtig geschrieben?'],
+ check:[
+ ['Was stimmt bei HTTP?',[['Unterwegs kann jemand mitlesen.','Richtig. HTTP ist nicht sicher.'],['Niemand kann mitlesen.','Nein. Das stimmt nur bei HTTPS.'],['Das Passwort ist sicher.','Nein. Bei HTTP kann jemand das Passwort lesen.']]],
+ ['Welche 2 Dinge macht HTTPS?',[['Text verschlüsseln und Ausweis prüfen','Richtig.'],['Schneller laden und Strom sparen','Nein. HTTPS verschlüsselt den Text. Und der Browser prüft den Ausweis.'],['WLAN machen und Kabel sparen','Nein. Das macht der Access Point.']]],
+ ['Auf einer Webseite steht http. Du sollst dein Passwort tippen. Was machst du?',[['Ich tippe das Passwort nicht.','Richtig. HTTP ist nicht sicher.'],['Ich tippe es ganz schnell.','Nein. Auch dann kann jemand mitlesen.'],['Ich tippe es. Das s ist egal.','Nein. Das s ist wichtig. Ohne s kann jemand mitlesen.']]],
+ ['Die richtige Webseite heißt www.dock.example. Welche Adresse ist falsch?',[['https://www.d0ck.example','Richtig. Dort ist eine Null. Dort muss ein o stehen.'],['https://www.dock.example','Nein. Diese Adresse ist richtig. Lies die andere Adresse genau.']]]],
+ heft:['**HTTP** ist nicht sicher. Unterwegs kann jemand mitlesen.','**HTTPS** ist sicher. Der Text ist **verschlüsselt**.','Bei HTTPS prüft der Browser den **Ausweis** vom Webserver.'],
+ schreib:'Du willst ein Passwort tippen. Was prüfst du vorher? Schreibe 2 Sätze.',satz:['Ich prüfe, ob …','Ohne https …'],worte:['https','Passwort']},
+
+studio:{frage:'Weiß im Internet jemand, wer du bist?',kann:'kennt seine Spuren',
+ bruecke:'Du kennst jetzt den ganzen Weg von Pako. Heute ist Freitag. Der LAN-Abend beginnt!',
+ dialog:[
+ ['Weißt du es noch? Der Text ist jetzt verschlüsselt. Was können andere noch sehen?',[
+  ['Mein Passwort','Nein. Das Passwort ist verschlüsselt. Andere sehen Empfänger und Absender.'],
+  ['Nichts','Doch. Andere sehen Empfänger und Absender. Pako braucht die Adressen.'],
+  ['Empfänger und Absender','Richtig. Pako braucht die Adressen.']]],
+ 'Das ist mir egal. Im Internet heiße ich shadow07. Niemand weiß, wer ich bin.',
+ 'shadow07 ist ein falscher Name. Aber auf Pako steht immer der Absender.',
+ 'Dort steht nicht Deniz. Dort steht nur eine Nummer.',
+ 'Das ist die IP-Adresse vom Router. Der Router ist für das ganze Haus da. Alle Geräte im Haus zeigen draußen diese Nummer.',
+ 'Die Webseite kennt nur die Nummer vom Haus. Sie weiß nicht: Welches Gerät ist es?',
+ ['Wer weiß, welches Haus diese Nummer hat?',[
+  ['Niemand','Doch. Der Provider weiß es. Er hat dem Haus die Nummer gegeben.'],
+  ['Der Provider','Richtig. Er hat dem Haus die Nummer gegeben.'],
+  ['Alle Menschen im Internet','Nein. Andere sehen nur die Nummer. Der Provider kennt das Haus.']]],
+ 'Manche Menschen drohen anderen im Chat. Das ist verboten. Die Polizei kann dann den Provider fragen.',
+ 'Ich nehme den [[Inkognito-Modus]]. Dann sieht mich niemand!',
+ 'Nein, das stimmt nicht. Nur dein Gerät merkt sich nichts. Der Provider weiß es trotzdem. Die Webseite weiß es auch.',
+ 'Manchmal meldest du dich auf einer Webseite an. Dann weiß die Webseite: Das bist du.',
+ '[[anonym]] bedeutet: Niemand kennt mich. Im Internet stimmt das meistens nicht. Ich bleibe im Internet immer fair.'],
+ check:[
+ ['Was macht der Inkognito-Modus?',[['Mein Gerät merkt sich keine Webseiten.','Richtig. Mehr macht der Inkognito-Modus nicht.'],['Niemand sieht mich im Internet.','Nein. Der Provider sieht trotzdem etwas. Die Webseite auch.'],['Ich habe keine IP-Adresse mehr.','Nein. Pako braucht die IP-Adresse immer.']]],
+ ['Eine IP-Adresse gehört zu einem Haus. Wer kennt das Haus?',[['Der Provider','Richtig.'],['Der Access Point','Nein. Der Access Point macht nur WLAN.'],['Niemand','Doch. Der Provider kennt das Haus.']]],
+ ['Jemand beleidigt andere im Internet. Er benutzt einen falschen Namen. Er sagt: Mich findet niemand. Stimmt das?',[['Nein. Es gibt Spuren.','Richtig. Zum Beispiel die IP-Adresse.'],['Ja. Niemand kennt seinen Namen.','Nein. Es gibt trotzdem Spuren. Zum Beispiel die IP-Adresse.'],['Ja, wenn er WLAN benutzt.','Nein. Auch bei WLAN gibt es Spuren.']]],
+ ['Pako reist mit HTTPS. Was können andere noch sehen?',[['Den Empfänger','Richtig. Pako braucht die Adresse.'],['Das Passwort','Nein. Das Passwort ist verschlüsselt.'],['Die ganze Nachricht','Nein. Die Nachricht ist verschlüsselt.']]]],
+ heft:['Im Internet bist du meistens **nicht anonym**.','Der **Provider** kennt das Haus zu einer IP-Adresse.','Der **Inkognito-Modus** hilft nur auf deinem Gerät.'],
+ schreib:'Deniz sagt: Niemand kennt mich im Internet. Stimmt das? Schreibe 2 Sätze.',satz:['Das stimmt nicht. Denn …','Der Provider kennt …'],worte:['Provider','IP-Adresse']},
+
+dach:{frage:'Es gibt 7 Probleme. Findest du die Lösung?',
+ dialog:[
+ 'Heute ist Freitag. Es ist 19 Uhr. Viele Leute sind da. Funktioniert unser Netzwerk?',
+ 'Oh nein! Es gibt Probleme.',
+ 'Ihr schafft das. Ihr kennt meinen Weg. Überlegt immer: Wo komme ich nicht weiter?'],
+ ende:[
+ 'Alle 12 PCs funktionieren! Es gibt keine Probleme mehr. Wir haben es geschafft!',
+ 'Am Anfang kannte ich keinen Switch. Jetzt weiß ich sehr viel.',
+ 'Ich komme jetzt überall hin. Ich gehe durch das Haus. Ich gehe durch den Router. Ich gehe zum Webserver. Dann komme ich zurück.',
+ 'Ihr habt ein echtes Netzwerk gebaut. Das lerne ich in meiner Ausbildung. Vielleicht gefällt euch dieser Beruf auch.'],
+ tickets:[
+ ['12 PCs brauchen ein Kabel. Aber der Router hat nur 4 Anschlüsse. Was hilft?',[['Ein Switch','Richtig. Alle PCs kommen an den Switch. Der Switch kommt an den Router.'],['Ein Drucker','Nein. Der Drucker braucht auch einen Anschluss.'],['Ein DNS-Server','Nein. Er hat keine Anschlüsse für uns.']]],
+ ['Alle PCs mit Kabel funktionieren. Aber kein Handy hat WLAN. Welches Gerät ist kaputt?',[['Der Access Point','Richtig. Er macht das WLAN.'],['Der Webserver','Nein. Er ist im Internet. Er macht kein WLAN.'],['Der Switch','Nein. Die PCs funktionieren. Also funktioniert der Switch.']]],
+ ['Der Drucker hat die Nummer 192.168.0.14. Die Konsole hat auch die Nummer 192.168.0.14. Was ist falsch?',[['Die Nummer gibt es 2 Mal.','Richtig. Ein Gerät braucht eine andere Nummer.'],['Die Nummer ist zu lang.','Nein. 4 Zahlen sind richtig.'],['Die Nummer ist zu kurz.','Nein. 4 Zahlen sind richtig.']]],
+ ['Das Drucken im Haus geht. Aber niemand sieht Webseiten. Welches Gerät prüfst du zuerst?',[['Den Router','Richtig. Er verbindet das Haus mit dem Internet.'],['Den Switch','Nein. Das Drucken geht. Also funktioniert der Switch.'],['Den Drucker','Nein. Der Drucker funktioniert.']]],
+ ['Du tippst den Namen von einer Webseite. Der Browser findet keine IP-Adresse dazu. Wer hilft dem Browser sonst?',[['Der DNS-Server','Richtig. Er kennt die IP-Adressen. Prüfe auch den Namen. Vielleicht ist er falsch.'],['Der Access Point','Nein. Er macht nur WLAN.'],['Der Drucker','Nein. Er druckt nur.']]],
+ ['Auf einer Webseite steht http. Mila soll dort ihr Passwort tippen. Was sagst du?',[['Mach das nicht.','Richtig. HTTP ist nicht sicher.'],['Nimm den Inkognito-Modus.','Nein. Das hilft nur auf deinem Gerät. Unterwegs kann trotzdem jemand mitlesen.'],['Tippe ganz schnell.','Nein. Auch dann kann jemand mitlesen.']]],
+ ['Jemand droht einem anderen im Chat. Er sagt: Ich bin im WLAN. Niemand kennt mich. Stimmt das?',[['Nein. Es gibt Spuren.','Richtig. Drohen ist verboten. Mach ein Foto vom Chat. Hol einen Erwachsenen.'],['Ja. Im WLAN sieht ihn niemand.','Nein. Auch im WLAN gibt es Spuren.'],['Ja, mit einem falschen Namen.','Nein. Es gibt trotzdem Spuren.']]]],
+ heft:['**Im Haus mit Kabel:** Switch','**Im Haus ohne Kabel:** Access Point','**Ins Internet:** Router','**IP-Adresse von Webseiten:** DNS-Server','**Sicher im Internet:** HTTPS'],
+ schreib:'Denk dir ein Problem im Netzwerk aus. Eine andere Person soll die Lösung finden.',satz:['… funktioniert nicht.','… funktioniert.'],worte:['Switch','Router']}
+};
+/* Texte in den Aufgaben: links Alltagssprache, rechts Leichte Sprache */
+const WORTE_L={
+'Wie viele Kabel spart der Switch, wenn 12 PCs kommen?':'Es kommen 12 PCs. Wie viele Kabel spart der Switch?',
+'Anzahl der PCs:':'So viele PCs:','Jeder mit jedem':'Ohne Switch','Gespart bei 12 PCs:':'So viele Kabel spart der Switch:',
+'Richtig: 66 minus 12 sind 54 Kabel weniger.':'Richtig. 66 minus 12 ist 54.',
+'66 Kabel braucht man ohne Switch. Zieh die 12 Kabel mit Switch davon ab.':'Nein. 66 Kabel brauchst du ohne Switch. Mit Switch brauchst du 12 Kabel. Rechne: 66 minus 12.',
+'12 Kabel braucht man mit Switch. Schieb den Regler auf 12 und vergleiche.':'Nein. 12 Kabel brauchst du mit Switch. Ohne Switch brauchst du 66 Kabel. Rechne: 66 minus 12.',
+'Paketdienst: Auftrag':'Aufgabe','Klick auf das Gerät, zu dem das Paket soll.':'Wohin soll das Paket? Klick auf das Gerät.',
+'Und dieses Paket? Klick auf das Ziel.':'Das ist ein neues Paket. Wohin soll es? Klick auf das Gerät.',
+'Pako ist schon bei der Konsole angekommen. Jetzt will die Konsole antworten. Klick auf das Gerät, das die Antwort bekommt.':'Pako ist jetzt bei der Konsole. Die Konsole will antworten. Wer bekommt die Antwort? Klick auf das Gerät.',
+'Störung! Ein Gerät hat eine Adresse, die es schon gibt. Klick auf eines der beiden Geräte.':'Es gibt ein Problem. 2 Geräte haben die gleiche Nummer. Klick auf 1 von diesen Geräten.',
+'Auf dem angekommenen Paket steht:':'Das steht auf dem Paket:','Auf dem Paket steht:':'Das steht auf dem Paket:','Auf dem Antwort-Paket steht:':'Das steht auf der Antwort:',
+'Der Switch leitet nur weiter. Das Ziel ist ein anderes Gerät.':'Nein. Der Switch gibt nur weiter. Das Ziel ist ein anderes Gerät.',
+'Gefunden! PC 2 und der Drucker haben beide 192.168.0.14. PC 2 bekommt jetzt die 12.':'Richtig. PC 2 und der Drucker haben die 14. PC 2 bekommt jetzt die 12.',
+'Richtig. Das Paket kam von 192.168.0.12. Dorthin geht die Antwort. An und Von sind jetzt vertauscht.':'Richtig. Das Paket kam von 192.168.0.12. Dorthin geht die Antwort.',
+'Richtig. Die Adresse passt genau.':'Richtig. Die Nummer ist gleich.','Nächster Auftrag':'Nächste Aufgabe',
+'gibt es nur einmal. Vergleiche die letzten Zahlen.':'gibt es nur 1 Mal. Achte auf die letzte Zahl.',
+'Die Konsole hat das Paket schon. Sie schickt jetzt die Antwort. ':'Nein. Die Konsole schickt die Antwort. ','Dieses Gerät ist es nicht. ':'Nein. Das ist das falsche Gerät. ',
+'Woher kam das Paket? Schau bei „Von“ nach.':'Woher kam das Paket? Lies die Nummer bei: Von.','Vergleiche die letzte Zahl.':'Das ist die falsche Nummer. Achte auf die letzte Zahl.',
+'Zeichne den Netzwerkplan für das Dock':'Mach einen Plan vom Netzwerk',
+'Hol zuerst die Geräte auf den Plan. Klick dann zwei Geräte nacheinander an, um sie zu verbinden. Du kannst die Geräte auch verschieben.':'Klick zuerst auf die Namen. Dann siehst du die Geräte auf dem Plan. Klick dann auf 2 Geräte. So verbindest du sie.',
+'Der Switch hängt am Router.':'Der Switch ist mit dem Router verbunden.','Beide PCs und der Drucker hängen am Switch.':'Die 2 PCs und der Drucker sind mit dem Switch verbunden.','Der Access Point hängt am Switch.':'Der Access Point ist mit dem Switch verbunden.','Das Handy ist per Funk am Access Point.':'Das Handy ist mit dem Access Point verbunden.',
+'Pako losschicken':'Pako starten','Der Plan ist fertig! Pako läuft vom Handy bis ins Internet.':'Der Plan ist fertig! Pako kommt ins Internet.',
+'ist gewählt. Klick jetzt auf das zweite Gerät.':'ist gewählt. Klick jetzt auf ein anderes Gerät.','Auswahl aufgehoben.':'Kein Gerät ist gewählt.','Verbindung entfernt.':'Die Verbindung ist weg.','Verbunden.':'Die Geräte sind verbunden.',
+'Ins Internet geht es nur über den Router. Er verbindet drinnen mit draußen.':'Das geht nicht. Nur der Router verbindet mit dem Internet.',
+'Das Handy hat keine Netzwerkbuchse. Es braucht Funk. Welches Gerät macht WLAN?':'Das geht nicht. Das Handy braucht WLAN. Welches Gerät macht WLAN?',
+'So bräuchte jeder ein Kabel zu jedem. Verbinde beide lieber mit dem Switch.':'Das geht hier nicht. Verbinde die Geräte mit dem Switch.',
+'Das geht, weil in vielen Routern ein kleiner Switch steckt. Hier üben wir es mit dem eigenen Switch.':'Das geht auch. Aber hier brauchen wir den Switch. Verbinde das Gerät mit dem Switch.',
+'Per Funk ginge das. Im Dock sollen diese Geräte aber mit Kabel an den Switch.':'Das geht auch. Aber hier brauchen wir ein Kabel. Verbinde das Gerät mit dem Switch.',
+'Das geht auch. Auf unserem Plan soll der Access Point an den Switch.':'Das geht auch. Aber hier brauchen wir den Switch. Verbinde den Access Point mit dem Switch.',
+'liegt auf dem Plan.':'ist auf dem Plan.','Pako startet am Handy. Hol zuerst das Handy auf den Plan.':'Pako startet beim Handy. Das Handy fehlt noch. Klick auf: Handy.',
+'Pako kommt vom Handy bis ins Internet.':'Pako kommt ins Internet.','Pako kommt nicht durch. Auf dem Weg vom Handy zum Internet fehlt eine Verbindung.':'Pako kommt nicht ins Internet. Es fehlt eine Verbindung.',
+'Bring die sechs Schritte in die richtige Reihenfolge':'Was passiert zuerst? Was passiert dann? Klick auf die Sätze.',
+'Ich tippe die URL ein und drücke Enter.':'Ich tippe die URL. Ich drücke Enter.','Der Browser fragt den DNS-Server nach der IP-Adresse.':'Der Browser fragt den DNS-Server.','Der Browser schickt dem Webserver eine Anfrage.':'Der Browser schickt eine Anfrage an den Webserver.','Der Webserver schickt die Antwort: die Webseite.':'Der Webserver schickt die Webseite.','Der Browser zeigt die Webseite an.':'Der Browser zeigt die Webseite.',
+'Noch ist nichts passiert. Was machst du als Erstes?':'Was machst du zuerst?','Der Browser kennt nur den Namen. Wen fragt er?':'Der Browser kennt nur den Namen. Er braucht die IP-Adresse. Wen fragt er?','Der DNS-Server wurde gefragt. Was macht er?':'Der Browser hat gefragt. Was macht der DNS-Server?','Jetzt kennt der Browser die IP-Adresse. Was macht er damit?':'Der Browser kennt jetzt die IP-Adresse. Was macht der Browser?','Der Webserver hat die Anfrage bekommen. Was macht er?':'Der Webserver hat die Anfrage. Was macht der Webserver?','Die Webseite ist angekommen. Was fehlt noch?':'Die Webseite ist da. Was macht der Browser?',
+'Das kommt noch nicht.':'Nein. Das passiert später.','Geschafft. Das alles passiert oft in weniger als einer Sekunde.':'Geschafft! Das alles geht sehr schnell.',
+'Adresse prüfen:':'Aufgabe','Du sollst dein Passwort eingeben.':'Du sollst dein Passwort tippen.','Schau dir die Adresse genau an.':'Lies die Adresse genau. Ist das sicher?','Das ist in Ordnung':'Ja, das ist gut','Lieber nicht':'Nein, das mache ich nicht',
+'Richtig, lieber nicht. HTTP ist wie eine Postkarte. Das Passwort könnte unterwegs jemand lesen.':'Richtig. Dort steht nur http. Unterwegs kann jemand dein Passwort lesen.',
+'Schau ganz vorne: Da fehlt das s. Unterwegs könnte jemand dein Passwort lesen.':'Nein. Dort steht nur http. Das s fehlt. Jemand kann dein Passwort lesen.',
+'Richtig. Mit https ist der Inhalt verschlüsselt, und der Name stimmt.':'Richtig. Dort steht https. Der Name ist auch richtig.','Doch, hier passt alles: Vorne steht https, und der Name ist richtig geschrieben.':'Doch, das ist gut. Dort steht https. Der Name ist auch richtig.',
+'Gut aufgepasst. Da steht eine Null statt eines o. Das ist eine fremde Seite.':'Richtig. Im Namen ist eine Null. Dort muss ein o stehen. Das ist die falsche Webseite.','Lies den Namen genau. Im Wort dock steht eine Null statt eines o.':'Nein. Im Namen ist eine Null. Dort muss ein o stehen. Das ist die falsche Webseite.',
+'Du willst nur lesen, wann der LAN-Abend beginnt.':'Du willst nur etwas lesen.','Richtig. Du gibst nichts Geheimes ein. Mit https wäre es trotzdem besser.':'Richtig. Du tippst nichts Geheimes. Aber https ist immer besser.','Hier geht es ausnahmsweise. Du liest nur und gibst nichts Geheimes ein.':'Doch, das ist gut. Du liest nur. Du tippst nichts Geheimes.','Nächste Adresse':'Nächste Aufgabe',
+'Spuren-Simulator: Wer sieht was?':'Wer weiß etwas über dich?','Du schreibst im WLAN vom Dock auf einer Webseite den Kommentar „Bin am Freitag da“. Probier die Schalter aus.':'Du schreibst auf einer Webseite: Bin am Freitag da. Klick auf die Kästchen. Was ändert sich?',
+'HTTPS benutzen':'Mit HTTPS','Inkognito-Fenster':'Mit Inkognito-Modus','Mit Konto eingeloggt':'Ich bin angemeldet',
+'Kein Verlauf gespeichert':'Dein Handy merkt sich nichts.','Verlauf: www.dock.example':'Dein Handy merkt sich: www.dock.example',
+'Dein Handy war auf www.dock.example.':'Es weiß: Dein Handy war bei www.dock.example.','Das Dock war auf www.dock.example.':'Er weiß: Jemand im Dock war bei www.dock.example.',
+'Inhalt: verschlossen':'Der Text ist in Geheim-Schrift.','Inhalt: lesbar':'Der Text ist nicht geschützt.','Besuch von der IP-Adresse vom Dock.':'Sie kennt die IP-Adresse vom Dock.','Konto: shadow07':'Sie weiß: Das ist shadow07.','Konto: keins':'Sie kennt keinen Namen.',
+'Unterwegs soll niemand den Inhalt lesen.':'Unterwegs kann niemand den Text lesen.','Auf dem Handy soll kein Verlauf bleiben.':'Das Handy merkt sich nichts.','Es sollen so wenig Spuren bleiben wie möglich.':'Es gibt sehr wenige Spuren.',
+'Weniger geht nicht. Bist du jetzt unsichtbar?':'Jetzt gibt es wenige Spuren. Bist du anonym?','Ja, komplett':'Ja','Nein, es bleiben Spuren':'Nein, es gibt noch Spuren',
+'Richtig. Das Netz im Dock, der Provider und die Webseite wissen immer noch etwas. Du bist nur scheinbar anonym.':'Richtig. Der Provider weiß noch etwas. Die Webseite weiß auch etwas. Du bist nicht anonym.','Lies noch einmal, was der Provider und die Webseite sehen.':'Nein. Lies noch einmal: Was weiß der Provider? Was weiß die Webseite?',
+'Zum Check':'Zu den Fragen',
+'Der LAN-Abend läuft!':'Der LAN-Abend beginnt!',': Das Licht ist an!':' ist fertig!','beim ersten Versuch richtig.':'sofort richtig.','Mach es noch einmal, wenn du alle Sterne willst.':'Willst du alle Sterne? Dann mach es noch einmal.',
+'Schreib das in dein Heft':'Schreibe das in dein Heft','Mit eigenen Worten':'Jetzt schreibst du selbst','So kannst du anfangen:':'So fängst du an:','Hier kannst du üben. Benutze die Wörter von oben.':'Hier kannst du schreiben.','So geht es weiter':'Und dann?',
+'Öffnet, wenn alle anderen Räume Licht haben.':'Mach zuerst alle anderen Räume.'
+};
+/* ===== Beide Fassungen zusammensetzen ===== */
+const RAUM_N=RAUM,LEXIKON_N=LEXIKON;
+const zeilen=s=>s.replace(/([.!?:]) (?=[A-ZÄÖÜ„0-9…])/g,'$1\n').replace(/(\b[0-9]\.|spricht man es:|Zum Beispiel:|Das bedeutet:)\n/g,'$1 ');
+for(const k in LEXIKON_L)LEXIKON_L[k]=zeilen(LEXIKON_L[k]);
+const WL=Object.entries(WORTE_L).map(([a,b])=>[a,zeilen(b)]).sort((a,b)=>b[0].length-a[0].length);
+const RAUM_L=RAUM_N.map(r=>{const l=LEICHT[r.id],
+  antw=(n,x)=>n.map((a,i)=>[x[i][0],zeilen(x[i][1]),a[2]]),
+  reden=(n,x)=>n.map((z,i)=>{const e=x[i],f=Array.isArray(e);return[z[0],zeilen(f?e[0]:e),z[2],f?antw(z[3],e[1]):undefined,z[4]]});
+  return{...r,...l,bruecke:l.bruecke&&zeilen(l.bruecke),schreib:zeilen(l.schreib),heft:l.heft.map(zeilen),dialog:reden(r.dialog,l.dialog),...(r.ende?{ende:reden(r.ende,l.ende)}:{}),
+    ...(r.check?{check:r.check.map((q,i)=>[zeilen(l.check[i][0]),antw(q[1],l.check[i][1])])}:{}),...(r.tickets?{tickets:r.tickets.map((q,i)=>[zeilen(l.tickets[i][0]),q[1],antw(q[2],l.tickets[i][1])])}:{})}});
 const ANALOGIEN=[
 ['Datenpaket','Pako, ein Paket mit der Post','Eine Webseite besteht aus sehr vielen Paketen. Im Spiel trägt Pako alles allein.'],
 ['Switch','Sekretariat mit Fächern','Ein Switch liest keine Namen. Er merkt sich, an welcher Buchse welches Gerät hängt.'],
@@ -548,8 +832,9 @@ pako:`<svg viewBox="0 0 100 100"><path fill="#33404f" d="M0 0h100v100H0z"/><path
 {
 /* ===================== SPIEL ===================== */
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const KEY='dock1';let st={r:{},frei:false,gross:false,txt:{}};try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const KEY='dock1';let st={r:{},frei:false,gross:false,leicht:false,txt:{}};try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const sichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const ueb=t=>{if(st.leicht)for(const[a,b]of WL)if(t.includes(a))t=t.replaceAll(a,b);return t},sag=t=>{$('feld').querySelector('.meld').textContent=st.leicht?zeilen(ueb(t)):t};
 const rs=id=>st.r[id]??={d:0,l:0,q:0,x:0};
 const text=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<mark>$1</mark>').replace(/\[\[(.+?)\]\]/g,'<button class="wort" data-lex="$1">$1</button>');
 const stern=(n,max=3)=>`<span class="st" role="img" aria-label="${n} von ${max} Sternen">${Array.from({length:max},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<n?'an':''}"><path d="M12 1.500l3.200 6.900 7.500.9-5.500 5.200 1.400 7.400L12 18.200l-6.600 3.700 1.400-7.400L1.300 9.300l7.500-.9z"/></svg>`).join('')}</span>`;
@@ -579,7 +864,7 @@ function hub(){
   <path d="M124 208h652v486H124z" fill="#a5503f"/><path d="M700 208h76v486h-76z" fill="#8b4133"/><path d="M96 216L450 24l354 192z" fill="#6e3329"/><path d="M450 24l354 192h-60L450 56z" fill="#592820"/>
   ${RAUM.map(r=>{const[d,x,y]=PL[r.id],an=rs(r.id).q;return`<g class="raum ${an?'an':''} ${r.id===naechst?'neu':''}" data-geh="${r.id}"><path class="wand" d="${d}"/><g class="ding" fill="currentColor">${MOEBEL[r.id]}</g><path class="rahmen" d="${d}"/>${r.id==='dach'?'':`<text x="${x}" y="${y}">${r.ort}</text>`}</g>`}).join('')}
   <path class="leit ${rs('keller').q?'an':''}" d="M432 640h18V540"/><path class="leit ${rs('tresor').q?'an':''}" d="M450 640h18"/><path class="leit ${rs('buero').q?'an':''}" d="M450 540V460h-18"/><path class="leit ${rs('eingang').q?'an':''}" d="M450 460h18"/><path class="leit ${rs('cafe').q?'an':''}" d="M450 460V300h-18"/><path class="leit ${rs('studio').q?'an':''}" d="M450 300h18"/><path class="leit ${rs('dach').q?'an':''}" d="M450 300V190"/></svg>`;
-  $('jobs').innerHTML=RAUM.map((r,i)=>{const zu=i===LETZT&&!dachAuf();return`<li><button class="job ${r.id===naechst?'neu':''}" data-geh="${r.id}" ${zu?'disabled':''}><b>${r.ort}: ${r.thema}</b><small>${zu?'Öffnet, wenn alle anderen Räume Licht haben.':r.frage}</small>${stern(rs(r.id).q)}</button></li>`}).join('');
+  $('jobs').innerHTML=RAUM.map((r,i)=>{const zu=i===LETZT&&!dachAuf();return`<li><button class="job ${r.id===naechst?'neu':''}" data-geh="${r.id}" ${zu?'disabled':''}><b>${r.ort}: ${r.thema}</b><small>${zu?ueb('Öffnet, wenn alle anderen Räume Licht haben.'):r.frage}</small>${stern(rs(r.id).q)}</button></li>`}).join('');
   const x=xp(),k=RANG.findLastIndex(a=>x>=a[0]);$('rang').textContent=RANG[k][1];$('xp').textContent=`${x} von ${XPMAX} Punkten`;$('xpb').style.width=x/XPMAX*100+'%';
 }
 
@@ -590,7 +875,7 @@ function zeig(){const h=location.hash.slice(1),raum=RAUM.find(r=>r.id===h);B?.ro
   if(raum){if(ui.r!==raum.id)ui={r:raum.id,p:0,i:0};phase(ui.p,ui.i)}else if(h==='lehrkraft')lehr();else{ui.r='';hub()}}
 const PH=id=>id==='dach'?['Dialog','Störungen','Party','Heft']:['Dialog','Ausprobieren','Check','Heft'];
 const jetzt=()=>RAUM.find(r=>r.id===ui.r);
-function phase(p,i=0){const r=jetzt(),f=rs(r.id),namen=PH(r.id),n=namen[p];ui.p=p;ui.i=i;$('titel').textContent=`${r.ort}: ${r.thema}`;
+function phase(p,i=0,q=null){ui.q=q;const r=jetzt(),f=rs(r.id),namen=PH(r.id),n=namen[p];ui.p=p;ui.i=i;$('titel').textContent=`${r.ort}: ${r.thema}`;
   const fertig={Dialog:f.d,Ausprobieren:f.l,Check:f.q,'Störungen':f.q,Heft:f.h,Party:f.h};
   $('phasen').innerHTML=namen.map((t,j)=>`<button data-ph="${j}" class="${j===p?'da':''} ${fertig[t]?'fertig':''}" ${j===p?'aria-current="step"':''}>${t}</button>`).join('');
   const ohne=n==='Check'||n==='Heft';$('mis').classList.toggle('ohne',ohne);$('mis').classList.toggle('neben',n==='Ausprobieren'||n==='Störungen');$('buehne').hidden=ohne;$('feld').className=ohne?'blatt':'';$('feld').style.background=ohne?'none':'';
@@ -606,54 +891,54 @@ function dialog(){const r=jetzt(),namen=PH(r.id),dl=namen[ui.p]==='Party'?r.ende
   if(frage)for(const b of $('feld').querySelectorAll('[data-w]'))b.onclick=()=>{const a=frage[b.dataset.w];for(const c of $('feld').querySelectorAll('[data-w]')){c.disabled=true;if(c!==b&&!frage[c.dataset.w][2])c.style.opacity=.35;else c.style.opacity=1}b.classList.add(a[2]?'ja':'nein');const h=$('feld').querySelector('.hin');h.textContent=a[1];h.hidden=false;if(danach)B.set(SZ[danach]());$('wei').disabled=false;$('wei').focus({preventScroll:true})}}
 
 /* Check und Störungen */
-function quiz(fragen,ticket){const r=jetzt();let nr=0;const erg=[];
-  const runde=()=>{const f=fragen[nr],[t]=f,antw=misch(f[ticket?2:1]);let erster=true;if(ticket)B.set(SZ.f0());
+function quiz(fragen,ticket){const r=jetzt();let nr=ui.q?.nr||0;const erg=ui.q?.erg||[];
+  const runde=()=>{ui.q={nr,erg:[...erg]};const f=fragen[nr],[t]=f,antw=misch(f[ticket?2:1]);let erster=true;if(ticket)B.set(SZ.f0());
     $('feld').innerHTML=`<div class="frage"><div class="punkte" role="img" aria-label="Frage ${nr+1} von ${fragen.length}">${fragen.map((_,i)=>`<i class="${erg[i]===undefined?'':erg[i]?'ja':'nein'}"></i>`).join('')}</div><h3>${esc(t)}</h3><div class="antw">${antw.map((a,i)=>`<button class="kn" data-a="${i}">${esc(a[0])}</button>`).join('')}</div><p class="meld" role="status"></p><div class="steuer"><button class="kn haupt" id="wei" disabled>${nr<fragen.length-1?'Weiter':'Fertig'}</button></div></div>`;
-    for(const b of $('feld').querySelectorAll('[data-a]'))b.onclick=()=>{const a=antw[b.dataset.a];b.classList.add(a[2]?'ja':'nein');b.disabled=true;$('feld').querySelector('.meld').textContent=a[1]+(a[2]?'':' Versuch es noch einmal.');
+    for(const b of $('feld').querySelectorAll('[data-a]'))b.onclick=()=>{const a=antw[b.dataset.a];b.classList.add(a[2]?'ja':'nein');b.disabled=true;$('feld').querySelector('.meld').textContent=a[1]+(a[2]?'':(st.leicht?'\n':' ')+'Versuch es noch einmal.');
       if(a[2]){erg[nr]=erster;for(const c of $('feld').querySelectorAll('[data-a]'))c.disabled=true;$('wei').disabled=false;$('wei').focus({preventScroll:true});if(ticket)B.set(netz(f[1]))}erster=false};
     $('wei').onclick=()=>{if(++nr<fragen.length)return runde();const x=erg.filter(Boolean).length,s=x===fragen.length?3:x>=fragen.length/2?2:1,q=rs(r.id);q.q=Math.max(q.q,s);q.x=Math.max(q.x,x);sichern();ui.erg=[x,fragen.length,s];phase(ui.p+1)}};
   runde()}
 
 /* Heft */
-function heft(){const r=jetzt(),e=ui.erg;ui.erg=null;const i=RAUM.indexOf(r),n=RAUM[i+1],off=n&&(i<LETZT-1||dachAuf());rs(r.id).h=1;sichern();
-  $('feld').innerHTML=`<div>${e?`<div class="lohn">${stern(e[2])}<div><h3>${r.id==='dach'?'Der LAN-Abend läuft!':r.ort+': Das Licht ist an!'}</h3><p>${e[0]} von ${e[1]} beim ersten Versuch richtig.${e[2]<3?' Mach es noch einmal, wenn du alle Sterne willst.':''}</p></div></div>`:''}
+function heft(){const r=jetzt(),e=ui.erg;const i=RAUM.indexOf(r),n=RAUM[i+1],off=n&&(i<LETZT-1||dachAuf());rs(r.id).h=1;sichern();
+  $('feld').innerHTML=ueb(`<div>${e?`<div class="lohn">${stern(e[2])}<div><h3>${r.id==='dach'?'Der LAN-Abend läuft!':r.ort+': Das Licht ist an!'}</h3><p>${e[0]} von ${e[1]} beim ersten Versuch richtig.${e[2]<3?' Mach es noch einmal, wenn du alle Sterne willst.':''}</p></div></div>`:''}
   <h2>Pakos Weg</h2><ol class="weg"></ol>
   <h2>Schreib das in dein Heft</h2><div class="heft"><h3>${r.thema}</h3>${r.heft.map(h=>`<p>${text(h)}</p>`).join('')}</div>
-  <label for="eig"><b>Mit eigenen Worten</b><br>${esc(r.schreib)}</label><p class="satza">So kannst du anfangen:<br>${r.satz.map(esc).join('<br>')}</p><div class="chips">${r.worte.map(w=>`<span>${w}</span>`).join('')}</div><textarea id="eig" placeholder="Hier kannst du üben. Benutze die Wörter von oben."></textarea>${r.bruecke?`<p class="bru"><b>So geht es weiter</b><br>${esc(r.bruecke)}</p>`:''}
-  <div class="steuer"><button class="kn" data-geh="">Zum Haus</button>${off?`<button class="kn haupt" data-geh="${n.id}">Weiter: ${n.ort}</button>`:''}</div></div>`;
+  <label for="eig"><b>Mit eigenen Worten</b><br><span class="eig">${esc(r.schreib)}</span></label><p class="satza">So kannst du anfangen:<br>${r.satz.map(esc).join('<br>')}</p><div class="chips">${r.worte.map(w=>`<span>${w}</span>`).join('')}</div><textarea id="eig" placeholder="Hier kannst du üben. Benutze die Wörter von oben."></textarea>${r.bruecke?`<p class="bru"><b>So geht es weiter</b><br>${esc(r.bruecke)}</p>`:''}
+  <div class="steuer"><button class="kn" data-geh="">Zum Haus</button>${off?`<button class="kn haupt" data-geh="${n.id}">Weiter: ${n.ort}</button>`:''}</div></div>`);
   $('feld').querySelector('.weg').innerHTML=RAUM.slice(0,-1).map((x,j)=>`<li class="${rs(x.id).q?'an':''} ${x===r?'da':''}"><svg viewBox="-60 -48 120 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${ICO[x.ico]}</g></svg><span>${x.kann}</span></li>`).join('');
   const ta=$('eig'),pr=()=>{const v=ta.value.toLowerCase();for(const c of $('feld').querySelectorAll('.chips span'))c.classList.toggle('ok',v.includes(c.textContent.toLowerCase()))};ta.value=st.txt[r.id]||'';pr();ta.oninput=()=>{st.txt[r.id]=ta.value;sichern();pr()}}
 
 /* Ausprobieren */
 const labFertig=()=>{const id=ui.r;rs(id).l=1;sichern();const w=$('wei');if(w){w.disabled=false}};
 const labFuss='<div class="steuer"><button class="kn haupt" id="wei" disabled>Zum Check</button></div>';
-const labRahmen=h=>{$('feld').innerHTML=`<div class="lab">${h}${labFuss}</div>`;$('wei').onclick=()=>phase(2);if(rs(ui.r).l)$('wei').disabled=false};
+const labRahmen=h=>{$('feld').innerHTML=`<div class="lab">${ueb(h+labFuss)}</div>`;$('wei').onclick=()=>phase(2);if(rs(ui.r).l)$('wei').disabled=false};
 const LAB={
 keller(){let mit=false;labRahmen(`<h3>Wie viele Kabel spart der Switch, wenn 12 PCs kommen?</h3><div class="zwei"><div><label for="anz">Anzahl der PCs: <b id="an"></b></label><input type="range" id="anz" min="2" max="12" value="4"><div class="reihe"><button class="kn" id="o1">Jeder mit jedem</button><button class="kn" id="o2">Mit Switch</button></div></div><div><div class="zwei" style="grid-template-columns:1fr 1fr"><div><div class="zahl" id="k1"></div><p>Kabel ohne Switch</p></div><div><div class="zahl" id="k2"></div><p>Kabel mit Switch</p></div></div></div></div><div class="reihe" id="spar"><span>Gespart bei 12 PCs:</span>${[12,54,66].map(v=>`<button class="kn" data-v="${v}">${v} Kabel</button>`).join('')}</div><p class="meld" role="status"></p>`);
   const m=()=>{const n=+$('anz').value;$('an').textContent=n;$('k1').textContent=n*(n-1)/2;$('k2').textContent=n;$('k1').style.color='var(--rot)';$('k2').style.color='var(--gruen)';$('o1').classList.toggle('haupt',!mit);$('o2').classList.toggle('haupt',mit);B.set(ring(n,mit))};
   $('anz').oninput=m;$('o1').onclick=()=>{mit=false;m()};$('o2').onclick=()=>{mit=true;m()};m();
-  for(const b of $('spar').querySelectorAll('button'))b.onclick=()=>{const v=+b.dataset.v,g=v===54;b.classList.add(g?'ja':'nein');$('feld').querySelector('.meld').textContent=g?'Richtig: 66 minus 12 sind 54 Kabel weniger.':v===66?'66 Kabel braucht man ohne Switch. Zieh die 12 Kabel mit Switch davon ab.':'12 Kabel braucht man mit Switch. Schieb den Regler auf 12 und vergleiche.';if(g)labFertig()}},
+  for(const b of $('spar').querySelectorAll('button'))b.onclick=()=>{const v=+b.dataset.v,g=v===54;b.classList.add(g?'ja':'nein');sag(g?'Richtig: 66 minus 12 sind 54 Kabel weniger.':v===66?'66 Kabel braucht man ohne Switch. Zieh die 12 Kabel mit Switch davon ab.':'12 Kabel braucht man mit Switch. Schieb den Regler auf 12 und vergleiche.');if(g)labFertig()}},
 buero(){const A={p1:'192.168.0.11',p2:'192.168.0.12',ko:'192.168.0.13',dr:'192.168.0.14'};let nr=0;
   const AUF=[{an:'192.168.0.13',von:'192.168.0.11',z:'ko',s:'p1',f:'Klick auf das Gerät, zu dem das Paket soll.'},{an:'192.168.0.12',von:'192.168.0.14',z:'p2',s:'dr',f:'Und dieses Paket? Klick auf das Ziel.'},{an:'192.168.0.13',von:'192.168.0.12',z:'p2',s:'ko',f:'Pako ist schon bei der Konsole angekommen. Jetzt will die Konsole antworten. Klick auf das Gerät, das die Antwort bekommt.',ant:1},{dop:1,f:'Störung! Ein Gerät hat eine Adresse, die es schon gibt. Klick auf eines der beiden Geräte.'}];
   const sc=()=>{const a=AUF[nr],l=buero(1);if(a?.dop)l.find(x=>x.id==='p2').u='192.168.0.14';return l};
   const zettel=(t,an,von)=>`<p id="zettel">${t}<br><b>An:</b> ${an}<br><b>Von:</b> ${von}</p>`;
   const auf=()=>{const a=AUF[nr];B.set(a.ant?[...sc(),P(['ko','ko'],'angekommen',{halt:1})]:sc());labRahmen(`<h3>Paketdienst: Auftrag ${nr+1} von 4</h3><div class="zwei"><p>${a.f}</p>${a.dop?'':zettel(a.ant?'Auf dem angekommenen Paket steht:':'Auf dem Paket steht:',a.an,a.von)}</div><p class="meld" role="status"></p>`);B.klick(tipp)};
-  const meld=t=>$('feld').querySelector('.meld').textContent=t;let zu=false;
+  const meld=sag;let zu=false;
   const tipp=id=>{const a=AUF[nr];if(zu)return;if(id==='sw')return meld('Der Switch leitet nur weiter. Das Ziel ist ein anderes Gerät.');
     if(a.dop?(id==='p2'||id==='dr'):id===a.z){zu=true;meld(a.dop?'Gefunden! PC 2 und der Drucker haben beide 192.168.0.14. PC 2 bekommt jetzt die 12.':a.ant?'Richtig. Das Paket kam von 192.168.0.12. Dorthin geht die Antwort. An und Von sind jetzt vertauscht.':'Richtig. Die Adresse passt genau.');
-      if(a.ant)$('zettel').outerHTML=zettel('Auf dem Antwort-Paket steht:',a.von,a.an);
+      if(a.ant)$('zettel').outerHTML=ueb(zettel('Auf dem Antwort-Paket steht:',a.von,a.an));
       B.set(a.dop?buero(1):[...sc(),P([a.s,'sw',a.z],'',{halt:1,c:'gruen',nr})]);
-      if(nr===3)return labFertig();const w=$('wei');w.disabled=false;w.textContent='Nächster Auftrag';w.onclick=()=>{nr++;zu=false;auf()}}
+      if(nr===3)return labFertig();const w=$('wei');w.disabled=false;w.textContent=ueb('Nächster Auftrag');w.onclick=()=>{nr++;zu=false;auf()}}
     else meld(a.dop?`${A[id]} gibt es nur einmal. Vergleiche die letzten Zahlen.`:a.ant?(id===a.s?'Die Konsole hat das Paket schon. Sie schickt jetzt die Antwort. ':'Dieses Gerät ist es nicht. ')+'Woher kam das Paket? Schau bei „Von“ nach.':`Dieses Gerät hat ${A[id]}. Vergleiche die letzte Zahl.`)};auf()},
 eingang(){const VOR={sw:['sw','Switch',44,34],p1:['pc','PC 1',15,14],p2:['pc','PC 2',13,44],dr:['drucker','Drucker',16,76],ap:['ap','Access Point',46,78],hy:['handy','Handy',76,78]};
   let g={ro:['router','Router',63,34],in:['wolke','Internet',88,34]},k=[],wahl=null,alt=[],lauf=false,erst=true;
   const hat=(a,b)=>k.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
   const ZIEL=[['Internet und Router sind verbunden.',()=>hat('in','ro')],['Der Switch hängt am Router.',()=>hat('sw','ro')],['Beide PCs und der Drucker hängen am Switch.',()=>['p1','p2','dr'].every(d=>hat(d,'sw'))],['Der Access Point hängt am Switch.',()=>hat('ap','sw')],['Das Handy ist per Funk am Access Point.',()=>hat('hy','ap')]];
   labRahmen(`<h3>Zeichne den Netzwerkplan für das Dock</h3><p>Hol zuerst die Geräte auf den Plan. Klick dann zwei Geräte nacheinander an, um sie zu verbinden. Du kannst die Geräte auch verschieben.</p><div class="reihe" id="pal">${Object.entries(VOR).map(([i,v])=>`<button class="kn" data-g="${i}">${v[1]}</button>`).join('')}</div><div class="zwei"><ul class="liste" id="zl"></ul><div><p class="meld" role="status"></p><div class="reihe"><button class="kn" id="test">Pako losschicken</button><button class="kn" id="undo">Rückgängig</button><button class="kn" id="leer">Neu anfangen</button></div></div></div>`);
-  const meld=t=>$('feld').querySelector('.meld').textContent=t,merk=()=>alt.push(JSON.stringify([g,k]));
+  const meld=sag,merk=()=>alt.push(JSON.stringify([g,k]));
   const weg=()=>{const q=[['hy']],s=new Set(['hy']);while(q.length){const w=q.shift(),e=w.at(-1);if(e==='in')return w;for(const[a,b]of k)for(const[x,y]of[[a,b],[b,a]])if(x===e&&!s.has(y)){s.add(y);q.push([...w,y])}}};
   const mal=()=>{const w=lauf&&g.hy&&weg();B.set([...k.map(([a,b])=>L(a,b,a==='hy'||b==='hy'?wlan:{})),...Object.entries(g).map(([i,v])=>N(i,v[0],v[2],v[3],v[1],'',{c:i===wahl?'gelb':i==='in'?'grau':'blau',s:i===wahl?1.12:1})),...(w?[P(w,'',{c:'gruen'})]:[])]);B.klick(tipp,(i,x,y)=>{g[i][2]=x;g[i][3]=y});
-    $('zl').innerHTML=ZIEL.map(([t,f])=>`<li class="${f()?'ok':''}">${t}</li>`).join('');for(const b of $('pal').children)b.disabled=!!g[b.dataset.g];$('undo').disabled=!alt.length;
+    $('zl').innerHTML=ueb(ZIEL.map(([t,f])=>`<li class="${f()?'ok':''}">${t}</li>`).join(''));for(const b of $('pal').children)b.disabled=!!g[b.dataset.g];$('undo').disabled=!alt.length;
     if(ZIEL.every(z=>z[1]())&&erst){erst=false;lauf=true;meld('Der Plan ist fertig! Pako läuft vom Handy bis ins Internet.');labFertig();mal()}};
   const tipp=i=>{lauf=false;if(!wahl){wahl=i;meld(`${g[i][1]} ist gewählt. Klick jetzt auf das zweite Gerät.`);return mal()}
     const a=wahl;wahl=null;if(a===i){meld('Auswahl aufgehoben.');return mal()}
@@ -667,22 +952,22 @@ eingang(){const VOR={sw:['sw','Switch',44,34],p1:['pc','PC 1',15,14],p2:['pc','P
   $('undo').onclick=()=>{[g,k]=JSON.parse(alt.pop());wahl=null;lauf=false;meld('');mal()};
   $('leer').onclick=()=>{merk();g={ro:g.ro,in:g.in};k=[];wahl=null;lauf=false;erst=true;meld('');mal()};
   $('test').onclick=()=>{lauf=true;meld(!g.hy?'Pako startet am Handy. Hol zuerst das Handy auf den Plan.':weg()?'Pako kommt vom Handy bis ins Internet.':'Pako kommt nicht durch. Auf dem Weg vom Handy zum Internet fehlt eine Verbindung.');mal()};mal()},
-cafe(){const S=['Ich tippe die URL ein und drücke Enter.','Der Browser fragt den DNS-Server nach der IP-Adresse.','Der DNS-Server schickt die IP-Adresse.','Der Browser schickt dem Webserver eine Anfrage.','Der Webserver schickt die Antwort: die Webseite.','Der Browser zeigt die Webseite an.'],Z=['c2','c3','c4','c5','c6','c9'],H=['Noch ist nichts passiert. Was machst du als Erstes?','Der Browser kennt nur den Namen. Wen fragt er?','Der DNS-Server wurde gefragt. Was macht er?','Jetzt kennt der Browser die IP-Adresse. Was macht er damit?','Der Webserver hat die Anfrage bekommen. Was macht er?','Die Webseite ist angekommen. Was fehlt noch?'];let n=0;const o=misch(S);B.set(SZ.c0());
+cafe(){const S=['Ich tippe die URL ein und drücke Enter.','Der Browser fragt den DNS-Server nach der IP-Adresse.','Der DNS-Server schickt die IP-Adresse.','Der Browser schickt dem Webserver eine Anfrage.','Der Webserver schickt die Antwort: die Webseite.','Der Browser zeigt die Webseite an.'].map(t=>ueb(t).replace(/\n/g,' ')),Z=['c2','c3','c4','c5','c6','c9'],H=['Noch ist nichts passiert. Was machst du als Erstes?','Der Browser kennt nur den Namen. Wen fragt er?','Der DNS-Server wurde gefragt. Was macht er?','Jetzt kennt der Browser die IP-Adresse. Was macht er damit?','Der Webserver hat die Anfrage bekommen. Was macht er?','Die Webseite ist angekommen. Was fehlt noch?'].map(ueb);let n=0;const o=misch(S);B.set(SZ.c0());
   labRahmen(`<h3>Bring die sechs Schritte in die richtige Reihenfolge</h3><p id="hz"></p><div class="wahl">${o.map(t=>`<button class="kn" data-s="${S.indexOf(t)}">${t}</button>`).join('')}</div><p class="meld" role="status"></p>`);$('hz').textContent=H[0];
-  for(const b of $('feld').querySelectorAll('[data-s]'))b.onclick=()=>{const m=$('feld').querySelector('.meld');if(+b.dataset.s!==n){m.textContent='Das kommt noch nicht. '+H[n];return}b.classList.add('ja');b.disabled=true;b.style.opacity=1;b.textContent=`${n+1}. ${S[n]}`;B.set(SZ[Z[n]]());n++;m.textContent='';$('hz').textContent=H[n]||'Geschafft. Das alles passiert oft in weniger als einer Sekunde.';if(n===6)labFertig()}},
+  for(const b of $('feld').querySelectorAll('[data-s]'))b.onclick=()=>{const m=$('feld').querySelector('.meld');if(+b.dataset.s!==n){m.textContent=ueb('Das kommt noch nicht.')+' '+H[n];return}b.classList.add('ja');b.disabled=true;b.style.opacity=1;b.textContent=`${n+1}. ${S[n]}`;B.set(SZ[Z[n]]());n++;m.textContent='';$('hz').textContent=H[n]||ueb('Geschafft. Das alles passiert oft in weniger als einer Sekunde.');if(n===6)labFertig()}},
 tresor(){const F=[['http://www.dock.example','Du sollst dein Passwort eingeben.',0,'Richtig, lieber nicht. HTTP ist wie eine Postkarte. Das Passwort könnte unterwegs jemand lesen.','Schau ganz vorne: Da fehlt das s. Unterwegs könnte jemand dein Passwort lesen.'],['https://www.dock.example','Du sollst dein Passwort eingeben.',1,'Richtig. Mit https ist der Inhalt verschlüsselt, und der Name stimmt.','Doch, hier passt alles: Vorne steht https, und der Name ist richtig geschrieben.'],['https://www.d0ck.example','Du sollst dein Passwort eingeben.',0,'Gut aufgepasst. Da steht eine Null statt eines o. Das ist eine fremde Seite.','Lies den Namen genau. Im Wort dock steht eine Null statt eines o.'],['http://www.dock.example','Du willst nur lesen, wann der LAN-Abend beginnt.',1,'Richtig. Du gibst nichts Geheimes ein. Mit https wäre es trotzdem besser.','Hier geht es ausnahmsweise. Du liest nur und gibst nichts Geheimes ein.']];let nr=0;
-  const auf=()=>{const[u,t,ok,ja,ne]=F[nr];B.set([...zeile(0,24,u,'weiss'),T('t0',50,64,t,24,{c:'gelb'})]);labRahmen(`<h3>Adresse prüfen: ${nr+1} von ${F.length}</h3><p>${t} Schau dir die Adresse genau an.</p><div class="wahl"><button class="kn" data-o="1">Das ist in Ordnung</button><button class="kn" data-o="0">Lieber nicht</button></div><p class="meld" role="status"></p>`);
-    for(const b of $('feld').querySelectorAll('[data-o]'))b.onclick=()=>{const g=+b.dataset.o===ok;b.classList.add(g?'ja':'nein');b.disabled=true;$('feld').querySelector('.meld').textContent=g?ja:ne;if(!g)return;for(const c of $('feld').querySelectorAll('[data-o]'))c.disabled=true;
+  const auf=()=>{const[u,t,ok,ja,ne]=F[nr];B.set([...zeile(0,24,u,'weiss'),T('t0',50,64,ueb(t).replace(/\n/g,' '),24,{c:'gelb'})]);labRahmen(`<h3>Adresse prüfen: ${nr+1} von ${F.length}</h3><p>${t}${st.leicht?'<br>':' '}Schau dir die Adresse genau an.</p><div class="wahl"><button class="kn" data-o="1">Das ist in Ordnung</button><button class="kn" data-o="0">Lieber nicht</button></div><p class="meld" role="status"></p>`);
+    for(const b of $('feld').querySelectorAll('[data-o]'))b.onclick=()=>{const g=+b.dataset.o===ok;b.classList.add(g?'ja':'nein');b.disabled=true;sag(g?ja:ne);if(!g)return;for(const c of $('feld').querySelectorAll('[data-o]'))c.disabled=true;
       const s=u.startsWith('https');B.set([...zeile(0,14,u,nr===3?'gelb':ok?'gruen':'rot'),L('la','se'),N('la','laptop',16,60,'Browser'),N('se','server',84,60,u.includes('d0')?'fremde Seite':'Webserver','',{c:u.includes('d0')?'rot':'blau'}),...(nr===2?[]:[P(['la','se'],s?'verschlüsselt':nr?'Wann geht es los?':'Passwort: pizza123',{c:s?'gruen':nr?'gelb':'rot',auf:!s})])]);
-      if(nr===F.length-1)return labFertig();const w=$('wei');w.disabled=false;w.textContent='Nächste Adresse';w.onclick=()=>{nr++;auf()}}};auf()},
+      if(nr===F.length-1)return labFertig();const w=$('wei');w.disabled=false;w.textContent=ueb('Nächste Adresse');w.onclick=()=>{nr++;auf()}}};auf()},
 studio(){const s={h:false,i:false,l:true},auf=[false,false,false];
   labRahmen(`<h3>Spuren-Simulator: Wer sieht was?</h3><p>Du schreibst im WLAN vom Dock auf einer Webseite den Kommentar „Bin am Freitag da“. Probier die Schalter aus.</p><div class="schalt">${[['h','HTTPS benutzen'],['i','Inkognito-Fenster'],['l','Mit Konto eingeloggt']].map(([k,t])=>`<label><input type="checkbox" id="s-${k}" ${s[k]?'checked':''}>${t}</label>`).join('')}</div><div class="seher" id="se"></div><div class="zwei"><ul class="liste" id="zl"></ul><div id="fr"></div></div>`);
   const m=()=>{const inh=s.h?'<br>Inhalt: verschlossen':'<br>Inhalt: lesbar';
     B.set([L('hy','ro',wlan),L('ro','pr'),L('pr','se'),N('hy','handy',10,48,'Dein Handy',s.i?'kein Verlauf':'Verlauf',{c:s.i?'gruen':'gelb'}),N('ro','router',36,48,'Netz im Dock',s.h?'sieht das Ziel':'liest mit',{c:s.h?'gelb':'rot'}),N('pr','provider',63,48,'Provider',s.h?'sieht das Ziel':'liest mit',{c:s.h?'gelb':'rot'}),N('se','server',89,48,'Webseite',s.l?'kennt Konto':'sieht die IP',{c:s.l?'rot':'gelb'}),P(['hy','ro','pr','se'],s.h?'verschlüsselt':'Bin am Freitag da',{c:s.h?'gruen':'rot',auf:!s.h})]);
-    $('se').innerHTML=[['Dein Handy',s.i?'Kein Verlauf gespeichert':'Verlauf: www.dock.example',s.i],['Netz im Dock','Dein Handy war auf www.dock.example.'+inh],['Provider','Das Dock war auf www.dock.example.'+inh],['Webseite','Besuch von der IP-Adresse vom Dock.<br>Konto: '+(s.l?'shadow07':'keins')]].map(([a,b,z])=>`<div><b>${a}</b><p class="${z?'zu':''}">${b}</p></div>`).join('');
+    $('se').innerHTML=ueb([['Dein Handy',s.i?'Kein Verlauf gespeichert':'Verlauf: www.dock.example',s.i],['Netz im Dock','Dein Handy war auf www.dock.example.'+inh],['Provider','Das Dock war auf www.dock.example.'+inh],['Webseite','Besuch von der IP-Adresse vom Dock.<br>Konto: '+(s.l?'shadow07':'keins')]].map(([a,b,z])=>`<div><b>${a}</b><p class="${z?'zu':''}">${b}</p></div>`).join(''));
     if(s.h)auf[0]=true;if(s.i)auf[1]=true;if(s.h&&s.i&&!s.l)auf[2]=true;
-    $('zl').innerHTML=['Unterwegs soll niemand den Inhalt lesen.','Auf dem Handy soll kein Verlauf bleiben.','Es sollen so wenig Spuren bleiben wie möglich.'].map((t,i)=>`<li class="${auf[i]?'ok':''}">${t}</li>`).join('');
-    if(auf[2]&&!$('fr').innerHTML){$('fr').innerHTML='<p><b>Weniger geht nicht. Bist du jetzt unsichtbar?</b></p><div class="wahl"><button class="kn" data-j="1">Ja, komplett</button><button class="kn" data-j="0">Nein, es bleiben Spuren</button></div><p class="meld" role="status"></p>';for(const b of $('fr').querySelectorAll('button'))b.onclick=()=>{const n=b.dataset.j==='0';b.classList.add(n?'ja':'nein');$('fr').querySelector('.meld').textContent=n?'Richtig. Das Netz im Dock, der Provider und die Webseite wissen immer noch etwas. Du bist nur scheinbar anonym.':'Lies noch einmal, was der Provider und die Webseite sehen.';if(n)labFertig()}}};
+    $('zl').innerHTML=ueb(['Unterwegs soll niemand den Inhalt lesen.','Auf dem Handy soll kein Verlauf bleiben.','Es sollen so wenig Spuren bleiben wie möglich.'].map((t,i)=>`<li class="${auf[i]?'ok':''}">${t}</li>`).join(''));
+    if(auf[2]&&!$('fr').innerHTML){$('fr').innerHTML=ueb('<p><b>Weniger geht nicht. Bist du jetzt unsichtbar?</b></p><div class="wahl"><button class="kn" data-j="1">Ja, komplett</button><button class="kn" data-j="0">Nein, es bleiben Spuren</button></div><p class="meld" role="status"></p>');for(const b of $('fr').querySelectorAll('button'))b.onclick=()=>{const n=b.dataset.j==='0';b.classList.add(n?'ja':'nein');$('fr').querySelector('.meld').textContent=ueb(n?'Richtig. Das Netz im Dock, der Provider und die Webseite wissen immer noch etwas. Du bist nur scheinbar anonym.':'Lies noch einmal, was der Provider und die Webseite sehen.');if(n)labFertig()}}};
   for(const k of['h','i','l'])$('s-'+k).onchange=e=>{s[k]=e.target.checked;m()};m()}
 };
 
@@ -695,25 +980,25 @@ function lehr(){
   $('skripte').innerHTML=RAUM.map(r=>`<details><summary>${r.ort}: ${r.frage}</summary><div>${alle(r).map((z,i)=>`<p><b>${nummer(r,i)} ${FIG[z[0]]}:</b> ${esc(roh(z[1]))}${z[3]?'<br>'+z[3].map(a=>`Antwort „${esc(a[0])}“: ${esc(a[1])}`).join('<br>'):''}</p>`).join('')}</div></details>`).join('');freiT()}
 const freiT=()=>$('frei').textContent=st.frei?'Dachboden wieder sperren':'Dachboden sofort freischalten';
 $('frei').onclick=()=>{st.frei=!st.frei;sichern();freiT()};
-let sicher=0;$('weg').onclick=()=>{if(!sicher){sicher=1;$('weg').textContent='Wirklich löschen? Noch einmal klicken';setTimeout(()=>{sicher=0;$('weg').textContent='Spielstand löschen'},4000);return}st={r:{},frei:st.frei,gross:st.gross,txt:{}};sichern();sicher=0;$('weg').textContent='Spielstand ist gelöscht'};
+let sicher=0;$('weg').onclick=()=>{if(!sicher){sicher=1;$('weg').textContent='Wirklich löschen? Noch einmal klicken';setTimeout(()=>{sicher=0;$('weg').textContent='Spielstand löschen'},4000);return}st={...st,r:{},txt:{}};sichern();sicher=0;$('weg').textContent='Spielstand ist gelöscht'};
 $('kop').onclick=async()=>{const t=RAUM.map(r=>`${r.ort}: ${r.frage}\n\n`+alle(r).map((z,i)=>`${nummer(r,i)} ${FIG[z[0]]}: ${roh(z[1])}`+(z[3]?'\n'+z[3].map(a=>`   Antwort „${a[0]}“: ${a[1]}`).join('\n'):'')).join('\n')).join('\n\n\n');try{await navigator.clipboard.writeText(t);$('kopm').textContent='Kopiert.'}catch{$('kopm').textContent='Kopieren klappt hier nicht. Öffne die Räume unten und markiere den Text.'}};
 
 /* Speicherdatei */
 const punkteIn=x=>RAUM.reduce((s,r)=>{const q=x.r[r.id];return q?s+q.d*10+q.l*20+q.x*(r.id==='dach'?10:5):s},0),raeumeIn=x=>RAUM.filter(r=>x.r[r.id]?.q).length;
 const standText=x=>`${raeumeIn(x)} von ${RAUM.length} Räumen geschafft, ${punkteIn(x)} Punkte`;
 // Eine geladene Datei wird geprüft: nur bekannte Räume, nur gültige Zahlen, nur Text.
-const pruefe=d=>{if(d?.spiel!=='das-dock'||typeof d.stand!=='object'||!d.stand)throw 0;const z=(v,m)=>Math.max(0,Math.min(m,Math.floor(Number(v))||0)),neu={r:{},txt:{}};
+const pruefe=d=>{if(d?.spiel!=='das-dock'||typeof d.stand!=='object'||!d.stand)throw 0;const z=(v,m)=>Math.max(0,Math.min(m,Math.floor(Number(v))||0)),neu={r:{},txt:{}};if(typeof d.stand.leicht==='boolean')neu.leicht=d.stand.leicht;
   for(const r of RAUM){const q=d.stand.r?.[r.id],t=d.stand.txt?.[r.id];if(q&&typeof q==='object')neu.r[r.id]={d:z(q.d,1),l:z(q.l,1),q:z(q.q,3),x:z(q.x,(r.check||r.tickets).length),h:z(q.h,1)};if(typeof t==='string')neu.txt[r.id]=t.slice(0,20000)}return neu};
 let kandidat=null;const spMeld=t=>$('spmeld').textContent=t,spFrage=an=>{$('spfrage').hidden=!an;if(!an)kandidat=null};
 const spAuf=()=>{spFrage(false);spMeld('');$('spjetzt').textContent='Jetzt: '+standText(st)+'.';$('sp').showModal()};
 const laden=window.claude?.use?window.claude.use('downloads').catch(()=>null):null;
-$('spaus').onclick=async()=>{spFrage(false);const n=new Date(),zz=v=>String(v).padStart(2,'0'),tag=`${n.getFullYear()}-${zz(n.getMonth()+1)}-${zz(n.getDate())}`,filename=`das-dock-spielstand-${tag}.json`,data=JSON.stringify({spiel:'das-dock',version:1,gespeichert:tag,stand:{r:st.r,txt:st.txt}},null,1);
+$('spaus').onclick=async()=>{spFrage(false);const n=new Date(),zz=v=>String(v).padStart(2,'0'),tag=`${n.getFullYear()}-${zz(n.getMonth()+1)}-${zz(n.getDate())}`,filename=`das-dock-spielstand-${tag}.json`,data=JSON.stringify({spiel:'das-dock',version:1,gespeichert:tag,stand:{r:st.r,txt:st.txt,leicht:!!st.leicht}},null,1);
   try{if(laden){const d=await Promise.race([laden,new Promise(f=>setTimeout(f,5000,null))]);if(!d)return spMeld('Speichern klappt in dieser Ansicht nicht. Öffne das Spiel als eigene Webseite.');await d.save({filename,data})}
     else{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
     spMeld(`Die Datei heißt ${filename}. Schau in deinen Downloads nach.`)}catch{spMeld('Die Datei wurde nicht gespeichert. Versuch es noch einmal.')}};
 $('spein').onclick=()=>{spFrage(false);spMeld('');$('spdatei').value='';$('spdatei').click()};
 $('spdatei').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>500000)throw 0;const d=JSON.parse(await f.text());kandidat=pruefe(d);spMeld(`In der Datei: ${standText(kandidat)}. Dein jetziger Spielstand wird dadurch ersetzt. Laden?`);$('spfrage').hidden=false;$('spja').focus()}catch{spFrage(false);spMeld('Das ist keine Speicherdatei von Das Dock. Dein Spielstand bleibt, wie er ist.')}};
-$('spja').onclick=()=>{if(!kandidat)return;st={...st,r:kandidat.r,txt:kandidat.txt};sichern();spFrage(false);hub();$('spjetzt').textContent='Jetzt: '+standText(st)+'.';spMeld('Geladen. Viel Spaß beim Weiterspielen!')};
+$('spja').onclick=()=>{if(!kandidat)return;st={...st,...kandidat};sichern();sprache();spFrage(false);hub();$('spjetzt').textContent='Jetzt: '+standText(st)+'.';spMeld('Geladen. Viel Spaß beim Weiterspielen!')};
 $('spnein').onclick=()=>{spFrage(false);spMeld('Nichts geändert.')};$('spzu').onclick=()=>$('sp').close();document.querySelector('[data-sp]').onclick=spAuf;
 
 /* Neueste Version */
@@ -727,16 +1012,19 @@ $('neuk').onclick=async()=>{const m=$('neum'),k=$('neuk');k.disabled=true;m.text
   catch{m.textContent='Das hat nicht geklappt. Prüfe dein Internet und versuch es noch einmal.'}finally{k.disabled=false}};
 
 /* Allgemeines */
+const sprache=()=>{RAUM=st.leicht?RAUM_L:RAUM_N;LEXIKON=st.leicht?LEXIKON_L:LEXIKON_N;document.documentElement.classList.toggle('leicht',!!st.leicht);for(const b of document.querySelectorAll('[data-leicht]'))b.textContent=st.leicht?'Alltags-Sprache':'Leichte Sprache';for(const e of document.querySelectorAll('[data-l]')){e.dataset.n??=e.textContent;e.textContent=st.leicht?zeilen(e.dataset.l):e.dataset.n}};
+const wechsel=()=>{st.leicht=!st.leicht;sichern();sprache();if(!$('mis').hidden)phase(ui.p,ui.i,ui.q);else if(!$('lk').hidden)lehr();else hub()};
 const gross=()=>{document.documentElement.classList.toggle('gross',st.gross);for(const b of document.querySelectorAll('[data-gross]')){b.textContent=st.gross?'Normale Schrift':'Große Schrift'}};
-addEventListener('click',e=>{const t=e.target.closest('[data-geh],[data-lex],[data-ph],[data-gross]');if(!t)return;const d=t.dataset;
+addEventListener('click',e=>{const t=e.target.closest('[data-geh],[data-lex],[data-ph],[data-gross],[data-leicht]');if(!t)return;const d=t.dataset;
   if('geh'in d){if(d.geh==='dach'&&!dachAuf())return;if(location.hash.slice(1)===d.geh)zeig();else location.hash=d.geh}
-  else if('ph'in d)phase(+d.ph);
+  else if('ph'in d){ui.erg=null;phase(+d.ph)}
+  else if('leicht'in d)wechsel();
   else if('gross'in d){st.gross=!st.gross;sichern();gross()}
   else{$('lexl').innerHTML=Object.entries(LEXIKON).sort((a,b)=>a[0].localeCompare(b[0],'de')).map(([w,t])=>`<dt class="${w===d.lex?'da':''}">${w}</dt><dd>${t}</dd>`).join('');$('lex').showModal();const x=$('lexl').querySelector('.da');if(x)x.scrollIntoView({block:'center'});else $('lex').scrollTop=0}});
 $('lexzu').onclick=()=>$('lex').close();
 addEventListener('keydown',e=>{if($('mis').hidden||$('lex').open||!['Dialog','Party'].includes(PH(ui.r)[ui.p])||/INPUT|TEXTAREA/.test(e.target.tagName))return;const b=e.key==='ArrowRight'?$('wei'):e.key==='ArrowLeft'?$('zur'):null;if(b&&!b.disabled)b.click()});
 addEventListener('hashchange',zeig);
-const start=d=>{if(d?.r)ui={r:d.r,p:d.p|0,i:d.i|0};gross();zeig()};
+const start=d=>{if(d?.r)ui={r:d.r,p:d.p|0,i:d.i|0};gross();sprache();zeig()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({r:ui.r,p:ui.p,i:ui.i}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
