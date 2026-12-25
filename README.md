@@ -1,0 +1,22 @@
+# Das Dock
+
+Lernspiel zu Netzwerken für Informatik 9, Mittelschule Bayern (Regelklasse), Lernbereich 1 „Digitaler Informationsaustausch“.
+
+Mila, Deniz, Juna und das Datenpaket Pako reparieren das Netz eines Jugendzentrums. In fünf Räumen geht es um Switch und Access Point, IP-Adresse, Router, den Weg von der URL zur Webseite und scheinbare Anonymität. Im Dachboden kommt alles zusammen.
+
+## Starten
+
+`index.html` im Browser öffnen. Es braucht keine Installation und keine Internetverbindung. Der Spielstand liegt nur im jeweiligen Browser.
+
+## Dateien
+
+- `index.html`: das fertige Spiel, eine einzige Datei
+- `quelle.html`: die Datei zum Bearbeiten
+- `bau.py`: baut aus `quelle.html` die `index.html` und bettet die Schrift ein
+- `schrift/`: Schrift Lexend mit Lizenz
+
+## Texte ändern
+
+Alle Dialoge, Fragen, Hefteinträge und das Lexikon stehen in `quelle.html` unter „INHALTE“. Danach `python3 bau.py` ausführen.
+
+Jede Dialogzeile hat auf der Seite „Für Lehrkräfte“ eine feste Nummer, zum Beispiel `keller-01`. Darunter können später Tonaufnahmen abgelegt werden.
