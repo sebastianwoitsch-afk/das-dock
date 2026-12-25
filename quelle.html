@@ -24,8 +24,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <body>
 
 <style>
-#hub{min-height:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);}
-#haus{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;padding:12px}
+#neu{position:absolute;left:18px;bottom:8px;width:min(50%,640px);display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;font-size:.88em;color:var(--leise)}#neu button{color:var(--blau);text-decoration:underline;text-underline-offset:3px;padding:0}#neu p{flex-basis:100%;color:var(--ink)}#neu p:empty{display:none}
+#hub{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);}
+#haus{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;padding:12px 12px 62px}
 #haus svg{width:100%;height:100%;overflow:visible;display:block}
 .raum{cursor:pointer}.raum .wand{fill:#232a34;transition:fill .6s}.raum .ding{color:#46515f;transition:color .6s}.raum text{fill:#c5ced8;font:600 21px Lexend,sans-serif}
 .raum.an .wand{fill:#ffd980}.raum.an .ding{color:#7a4a35}.raum.an text{fill:#3a2412}
@@ -39,7 +40,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 #unten{gap:7px}#unten .kn{padding:8px 11px;font-size:.92em}
 .stufe{display:grid;gap:6px}.stufe div:first-child{display:flex;justify-content:space-between;gap:12px}.balk{height:12px;border-radius:6px;background:var(--tief);overflow:hidden}.balk i{display:block;height:100%;background:var(--gelb);border-radius:6px;transition:width .8s}
 .reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-@media(max-width:820px){#hub{grid-template-columns:minmax(0,1fr);}#haus{position:relative;height:auto;aspect-ratio:9/7;padding:8px 8px 0}.raum text{display:none}#auf{justify-content:start}}
+@media(max-width:820px){#hub{grid-template-columns:minmax(0,1fr);}#haus{position:relative;height:auto;aspect-ratio:9/7;padding:8px 8px 0}.raum text{display:none}#neu{position:static;width:auto;padding:0 16px 24px}#auf{justify-content:start}}
 </style>
 <main id="hub">
   <div id="haus"></div>
@@ -50,6 +51,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     <ol id="jobs"></ol>
     <div class="reihe" id="unten"><button class="kn" data-geh="lehrkraft">Lehrkräfte</button><button class="kn" data-lex="">Lexikon</button><button class="kn" data-sp>Spielstand</button><button class="kn" data-gross>Große Schrift</button></div>
   </div>
+  <div id="neu"><span>Version vom {{VERSION}}</span><button id="neuk">Neueste Version laden</button><p id="neum" role="status"></p></div>
 </main>
 
 <style>
@@ -61,7 +63,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .phasen{display:flex;gap:4px}.phasen button{padding:6px 12px;border-bottom:4px solid var(--linie);color:var(--leise);font-size:.92em}.phasen button.fertig{border-color:var(--gruen)}.phasen button.da{border-color:var(--gelb);color:var(--ink);font-weight:600}
 #buehne{position:relative;overflow:hidden}#buehne svg{position:absolute;inset:0;width:100%;height:100%}
 #buehne text{font-family:Lexend,sans-serif;fill:currentColor;paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round}
-#buehne .klick{cursor:pointer}#buehne .zieh{cursor:grab;touch-action:none}
+#buehne svg>g:last-child{pointer-events:none}#buehne .klick{cursor:pointer}#buehne .zieh{cursor:grab;touch-action:none}
 .weich{transition:color .5s}
 #feld{background:var(--tief);padding:18px clamp(16px,4vw,56px) 22px}
 #feld>*{max-width:1120px;margin-inline:auto}
@@ -121,7 +123,7 @@ dialog{background:var(--tief);color:var(--ink);border:2px solid var(--linie);bor
   </section>
   <section class="teil"><h3>Einstellungen für diesen Browser</h3>
     <div class="reihe"><button class="kn" id="frei"></button><button class="kn" id="weg">Spielstand löschen</button></div><br>
-    <p>Der Spielstand liegt nur in diesem Browser. Wer den Computer wechselt, speichert auf der Startseite unter „Spielstand“ eine Datei und lädt sie am anderen Gerät. Darin stehen Punkte, Sterne und die eigenen Texte. Es gibt keine Anmeldung, und es werden keine Namen abgefragt. Mit den Pfeiltasten blätterst du am Beamer durch die Dialoge. Die Abschnitte oben im Raum lassen sich jederzeit direkt anklicken.</p>
+    <p>Der Spielstand liegt nur in diesem Browser. Er bleibt auch erhalten, wenn du auf der Startseite die neueste Version lädst. Wer den Computer wechselt, speichert auf der Startseite unter „Spielstand“ eine Datei und lädt sie am anderen Gerät. Darin stehen Punkte, Sterne und die eigenen Texte. Es gibt keine Anmeldung, und es werden keine Namen abgefragt. Mit den Pfeiltasten blätterst du am Beamer durch die Dialoge. Die Abschnitte oben im Raum lassen sich jederzeit direkt anklicken.</p>
   </section>
   <section class="teil"><h3>Die Bilder im Kopf und ihre Grenzen</h3>
     <table class="stack"><thead><tr><th>Begriff</th><th>Bild im Spiel</th><th>Wo das Bild hinkt</th></tr></thead><tbody id="anatab"></tbody></table>
@@ -632,15 +634,17 @@ keller(){let mit=false;labRahmen(`<h3>Wie viele Kabel spart der Switch, wenn 12 
   $('anz').oninput=m;$('o1').onclick=()=>{mit=false;m()};$('o2').onclick=()=>{mit=true;m()};m();
   for(const b of $('spar').querySelectorAll('button'))b.onclick=()=>{const v=+b.dataset.v,g=v===54;b.classList.add(g?'ja':'nein');$('feld').querySelector('.meld').textContent=g?'Richtig: 66 minus 12 sind 54 Kabel weniger.':v===66?'66 Kabel braucht man ohne Switch. Zieh die 12 Kabel mit Switch davon ab.':'12 Kabel braucht man mit Switch. Schieb den Regler auf 12 und vergleiche.';if(g)labFertig()}},
 buero(){const A={p1:'192.168.0.11',p2:'192.168.0.12',ko:'192.168.0.13',dr:'192.168.0.14'};let nr=0;
-  const AUF=[{an:'192.168.0.13',von:'192.168.0.11',z:'ko',s:'p1',f:'Klick auf das Gerät, zu dem das Paket soll.'},{an:'192.168.0.12',von:'192.168.0.14',z:'p2',s:'dr',f:'Und dieses Paket? Klick auf das Ziel.'},{an:'192.168.0.13',von:'192.168.0.12',z:'p2',s:'ko',f:'Dieses Paket ist angekommen. Wohin geht die Antwort?',ant:1},{dop:1,f:'Störung! Ein Gerät hat eine Adresse, die es schon gibt. Klick auf eines der beiden Geräte.'}];
+  const AUF=[{an:'192.168.0.13',von:'192.168.0.11',z:'ko',s:'p1',f:'Klick auf das Gerät, zu dem das Paket soll.'},{an:'192.168.0.12',von:'192.168.0.14',z:'p2',s:'dr',f:'Und dieses Paket? Klick auf das Ziel.'},{an:'192.168.0.13',von:'192.168.0.12',z:'p2',s:'ko',f:'Pako ist schon bei der Konsole angekommen. Jetzt will die Konsole antworten. Klick auf das Gerät, das die Antwort bekommt.',ant:1},{dop:1,f:'Störung! Ein Gerät hat eine Adresse, die es schon gibt. Klick auf eines der beiden Geräte.'}];
   const sc=()=>{const a=AUF[nr],l=buero(1);if(a?.dop)l.find(x=>x.id==='p2').u='192.168.0.14';return l};
-  const auf=()=>{const a=AUF[nr];B.set(sc());labRahmen(`<h3>Paketdienst: Auftrag ${nr+1} von 4</h3><div class="zwei"><p>${a.f}</p>${a.dop?'':`<p><b>An:</b> ${a.an}<br><b>Von:</b> ${a.von}</p>`}</div><p class="meld" role="status"></p>`);B.klick(tipp)};
+  const zettel=(t,an,von)=>`<p id="zettel">${t}<br><b>An:</b> ${an}<br><b>Von:</b> ${von}</p>`;
+  const auf=()=>{const a=AUF[nr];B.set(a.ant?[...sc(),P(['ko','ko'],'angekommen',{halt:1})]:sc());labRahmen(`<h3>Paketdienst: Auftrag ${nr+1} von 4</h3><div class="zwei"><p>${a.f}</p>${a.dop?'':zettel(a.ant?'Auf dem angekommenen Paket steht:':'Auf dem Paket steht:',a.an,a.von)}</div><p class="meld" role="status"></p>`);B.klick(tipp)};
   const meld=t=>$('feld').querySelector('.meld').textContent=t;let zu=false;
   const tipp=id=>{const a=AUF[nr];if(zu)return;if(id==='sw')return meld('Der Switch leitet nur weiter. Das Ziel ist ein anderes Gerät.');
-    if(a.dop?(id==='p2'||id==='dr'):id===a.z){zu=true;meld(a.dop?'Gefunden! PC 2 und der Drucker haben beide 192.168.0.14. PC 2 bekommt jetzt die 12.':a.ant?'Richtig. Der Absender war 192.168.0.12, also geht die Antwort dorthin.':'Richtig. Die Adresse passt genau.');
+    if(a.dop?(id==='p2'||id==='dr'):id===a.z){zu=true;meld(a.dop?'Gefunden! PC 2 und der Drucker haben beide 192.168.0.14. PC 2 bekommt jetzt die 12.':a.ant?'Richtig. Das Paket kam von 192.168.0.12. Dorthin geht die Antwort. An und Von sind jetzt vertauscht.':'Richtig. Die Adresse passt genau.');
+      if(a.ant)$('zettel').outerHTML=zettel('Auf dem Antwort-Paket steht:',a.von,a.an);
       B.set(a.dop?buero(1):[...sc(),P([a.s,'sw',a.z],'',{halt:1,c:'gruen',nr})]);
       if(nr===3)return labFertig();const w=$('wei');w.disabled=false;w.textContent='Nächster Auftrag';w.onclick=()=>{nr++;zu=false;auf()}}
-    else meld(a.dop?`${A[id]} gibt es nur einmal. Vergleiche die letzten Zahlen.`:a.ant&&id===a.s?'Dort ist das Paket schon. Die Antwort geht an den Absender. Schau bei „Von“ nach.':`Dieses Gerät hat ${A[id]}. Vergleiche die letzte Zahl.`)};auf()},
+    else meld(a.dop?`${A[id]} gibt es nur einmal. Vergleiche die letzten Zahlen.`:a.ant?(id===a.s?'Die Konsole hat das Paket schon. Sie schickt jetzt die Antwort. ':'Dieses Gerät ist es nicht. ')+'Woher kam das Paket? Schau bei „Von“ nach.':`Dieses Gerät hat ${A[id]}. Vergleiche die letzte Zahl.`)};auf()},
 eingang(){const VOR={sw:['sw','Switch',44,34],p1:['pc','PC 1',15,14],p2:['pc','PC 2',13,44],dr:['drucker','Drucker',16,76],ap:['ap','Access Point',46,78],hy:['handy','Handy',76,78]};
   let g={ro:['router','Router',63,34],in:['wolke','Internet',88,34]},k=[],wahl=null,alt=[],lauf=false,erst=true;
   const hat=(a,b)=>k.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
@@ -711,6 +715,16 @@ $('spein').onclick=()=>{spFrage(false);spMeld('');$('spdatei').value='';$('spdat
 $('spdatei').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>500000)throw 0;const d=JSON.parse(await f.text());kandidat=pruefe(d);spMeld(`In der Datei: ${standText(kandidat)}. Dein jetziger Spielstand wird dadurch ersetzt. Laden?`);$('spfrage').hidden=false;$('spja').focus()}catch{spFrage(false);spMeld('Das ist keine Speicherdatei von Das Dock. Dein Spielstand bleibt, wie er ist.')}};
 $('spja').onclick=()=>{if(!kandidat)return;st={...st,r:kandidat.r,txt:kandidat.txt};sichern();spFrage(false);hub();$('spjetzt').textContent='Jetzt: '+standText(st)+'.';spMeld('Geladen. Viel Spaß beim Weiterspielen!')};
 $('spnein').onclick=()=>{spFrage(false);spMeld('Nichts geändert.')};$('spzu').onclick=()=>$('sp').close();document.querySelector('[data-sp]').onclick=spAuf;
+
+/* Neueste Version */
+const VERSION='{{VERSION}}',SEITE='https://sebastianwoitsch-afk.github.io/das-dock/';
+$('neuk').onclick=async()=>{const m=$('neum'),k=$('neuk');k.disabled=true;m.textContent='Ich schaue nach …';
+  try{if(window.claude){m.textContent='Hier in Claude ist immer die neueste Version zu sehen.';return}
+    if(location.protocol==='file:'){m.innerHTML=`Du spielst eine gespeicherte Datei. Die neueste Version liegt im Internet: <a href="${SEITE}" style="color:var(--blau)">Das Dock öffnen</a>`;return}
+    // cache:'reload' holt die Seite frisch vom Server und erneuert dabei auch die Kopie im Browser
+    const a=await fetch(location.href.split('#')[0],{cache:'reload'});if(!a.ok)throw 0;const v=(await a.text()).match(/const VERSION='([^']+)'/)?.[1];if(!v)throw 0;
+    if(v===VERSION)m.textContent='Du hast schon die neueste Version.';else{m.textContent=`Neue Version vom ${v} gefunden. Sie wird geladen, dein Spielstand bleibt.`;setTimeout(()=>location.reload(),1500)}}
+  catch{m.textContent='Das hat nicht geklappt. Prüfe dein Internet und versuch es noch einmal.'}finally{k.disabled=false}};
 
 /* Allgemeines */
 const gross=()=>{document.documentElement.classList.toggle('gross',st.gross);for(const b of document.querySelectorAll('[data-gross]')){b.textContent=st.gross?'Normale Schrift':'Große Schrift'}};

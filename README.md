@@ -12,7 +12,7 @@ Mila, Deniz, Juna und das Datenpaket Pako reparieren das Netz eines Jugendzentru
 
 - `index.html`: das fertige Spiel, eine einzige Datei
 - `quelle.html`: die Datei zum Bearbeiten
-- `bau.py`: baut aus `quelle.html` die `index.html` und bettet die Schrift ein
+- `bau.py`: baut aus `quelle.html` die `index.html`, bettet die Schrift ein und trägt die Version ein
 - `schrift/`: Schrift Lexend mit Lizenz
 
 ## Texte ändern
