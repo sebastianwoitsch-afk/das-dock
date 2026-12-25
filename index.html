@@ -26,7 +26,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <style>
 #neu{position:absolute;left:18px;bottom:8px;width:min(50%,640px);display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;font-size:.88em;color:var(--leise)}#neu button{color:var(--blau);text-decoration:underline;text-underline-offset:3px;padding:0}#neu p{flex-basis:100%;color:var(--ink)}#neu p:empty{display:none}
 #hub{position:relative;min-height:100%;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);}
-#haus{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;padding:12px 12px 62px}
+#haus{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:12px 12px 62px}
 #haus svg{width:100%;height:100%;overflow:visible;display:block}
 .raum{cursor:pointer}.raum .wand{fill:#232a34;transition:fill .6s}.raum .ding{color:#46515f;transition:color .6s}.raum text{fill:#c5ced8;font:600 21px Lexend,sans-serif}
 .raum.an .wand{fill:#ffd980}.raum.an .ding{color:#7a4a35}.raum.an text{fill:#3a2412}
@@ -51,7 +51,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
     <ol id="jobs"></ol>
     <div class="reihe" id="unten"><button class="kn" data-geh="lehrkraft">Lehrkräfte</button><button class="kn" data-lex="">Lexikon</button><button class="kn" data-sp>Spielstand</button><button class="kn" data-gross>Große Schrift</button></div>
   </div>
-  <div id="neu"><span>Version vom 26.12.2026, 00:36:44</span><button id="neuk">Neueste Version laden</button><p id="neum" role="status"></p></div>
+  <div id="neu"><span>Version vom 26.12.2026, 00:38:13</span><button id="neuk">Neueste Version laden</button><p id="neum" role="status"></p></div>
 </main>
 
 <style>
@@ -717,7 +717,7 @@ $('spja').onclick=()=>{if(!kandidat)return;st={...st,r:kandidat.r,txt:kandidat.t
 $('spnein').onclick=()=>{spFrage(false);spMeld('Nichts geändert.')};$('spzu').onclick=()=>$('sp').close();document.querySelector('[data-sp]').onclick=spAuf;
 
 /* Neueste Version */
-const VERSION='26.12.2026, 00:36:44',SEITE='https://sebastianwoitsch-afk.github.io/das-dock/';
+const VERSION='26.12.2026, 00:38:13',SEITE='https://sebastianwoitsch-afk.github.io/das-dock/';
 $('neuk').onclick=async()=>{const m=$('neum'),k=$('neuk');k.disabled=true;m.textContent='Ich schaue nach …';
   try{if(window.claude){m.textContent='Hier in Claude ist immer die neueste Version zu sehen.';return}
     if(location.protocol==='file:'){m.innerHTML=`Du spielst eine gespeicherte Datei. Die neueste Version liegt im Internet: <a href="${SEITE}" style="color:var(--blau)">Das Dock öffnen</a>`;return}
