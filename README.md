@@ -6,7 +6,7 @@ Mila, Deniz, Juna und das Datenpaket Pako reparieren das Netz eines Jugendzentru
 
 ## Starten
 
-`index.html` im Browser öffnen. Es braucht keine Installation und keine Internetverbindung. Der Spielstand liegt nur im jeweiligen Browser.
+`index.html` im Browser öffnen. Es braucht keine Installation und keine Internetverbindung. Der Spielstand liegt nur im jeweiligen Browser. Unter „Spielstand“ lässt er sich als Datei speichern und an einem anderen Computer laden.
 
 ## Dateien
 
