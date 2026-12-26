@@ -1,6 +1,6 @@
 # Das Dock: Konzept zum Gegenprüfen
 
-Stand: Version vom 26.12.2026, 01:27:32. Lernspiel zu Netzwerken für Informatik 9, Mittelschule Bayern, Regelklasse, Lernbereich 1 „Digitaler Informationsaustausch“. Zum Ausprobieren: https://sebastianwoitsch-afk.github.io/das-dock/
+Stand: Version vom 26.12.2026, 01:39:18. Lernspiel zu Netzwerken für Informatik 9, Mittelschule Bayern, Regelklasse, Lernbereich 1 „Digitaler Informationsaustausch“. Zum Ausprobieren: https://sebastianwoitsch-afk.github.io/das-dock/
 
 ## 1. Auftrag an die prüfende KI
 
@@ -11,6 +11,8 @@ Du prüfst dieses Konzept für eine Lehrkraft. Die Schülerinnen und Schüler si
 3. **Verständlichkeit:** Ist etwas zu schwer, zweideutig oder unnötig lang?
 4. **Leichte Sprache:** Sagt die Fassung in Leichter Sprache dasselbe wie die normale Fassung? Hält sie die üblichen Regeln ein?
 5. **Roter Faden:** Bauen die Räume aufeinander auf? Wird ein Fachwort benutzt, bevor es erklärt ist?
+
+Bei Schätzfragen im Dialog dürfen mehrere Antworten richtig sein, sie geben keine Punkte. Im Check ist immer genau eine Antwort richtig.
 
 Bewusste Vereinfachungen stehen in Abschnitt 4. Bitte melde sie nur, wenn sie zu einem falschen Verständnis führen.
 
@@ -134,7 +136,7 @@ Lehrplan: Lokale Netzwerke mit gängigen Komponenten darstellen: Switch und Acce
 
 **keller-12** Juna: Dafür gibt es den Access Point. Er hängt mit einem Kabel am Switch. Für Handys macht er Funk, also WLAN.
 
-**keller-12-L** (Leichte Sprache): Dafür gibt es den Access Point. Er macht WLAN. WLAN ist eine Verbindung ohne Kabel. So kommt dein Handy ins Netzwerk.
+**keller-12-L** (Leichte Sprache): Dafür gibt es den Access Point. Ein Kabel verbindet ihn mit dem Switch. Er macht WLAN. WLAN ist eine Verbindung ohne Kabel. So kommt dein Handy ins Netzwerk.
 
 **keller-13** Juna: Alles zusammen ist unser Netz im Haus. Es heißt lokales Netzwerk, kurz LAN. Daher kommt der Name LAN-Abend.
 
@@ -428,11 +430,11 @@ Lehrplan: Inhalt IP-Adresse (ohne Subnetz)
 **buero-08-L** (Leichte Sprache): Ich habe 3 IP-Adressen. Eine Adresse ist falsch. Welche ist falsch?
 
 - falsch: 192.168.0.20  
-  Rückmeldung: Nein. Diese Adresse ist richtig. Falsch ist die Adresse mit 300. 300 ist zu groß.
+  Rückmeldung: Nein. Diese Adresse ist in Ordnung. Schau auf die Adresse mit 300. 300 ist zu groß.
 - **RICHTIG:** 192.168.0.300  
   Rückmeldung: Genau. 300 ist zu groß. Die größte Zahl ist 255.
 - falsch: 192.168.0.200  
-  Rückmeldung: Nein. Diese Adresse ist richtig. Falsch ist die Adresse mit 300. 300 ist zu groß.
+  Rückmeldung: Nein. Diese Adresse ist in Ordnung. Schau auf die Adresse mit 300. 300 ist zu groß.
 
 **buero-09** Pako: Auf mir stehen immer zwei Adressen. Beim Empfänger soll ich hin. Vom Absender komme ich.
 
@@ -632,14 +634,14 @@ Netz mit PC 1 (192.168.0.11), PC 2 (192.168.0.12), Konsole (192.168.0.13), Druck
 - falsch: 192.168.0.99  
   Rückmeldung: Die ist in Ordnung. 99 liegt zwischen 0 und 255.
 
-**buero-F10-L** (Leichte Sprache) Welche IP-Adresse ist falsch?
+**buero-F10-L** (Leichte Sprache) Welche IP-Adresse kann es nicht geben?
 
 - **RICHTIG:** 192.168.0.256  
   Rückmeldung: Richtig. 256 ist zu groß.
 - falsch: 192.168.0.1  
-  Rückmeldung: Nein. Diese Adresse ist richtig.
+  Rückmeldung: Nein. Diese Adresse ist in Ordnung.
 - falsch: 192.168.0.99  
-  Rückmeldung: Nein. Diese Adresse ist richtig.
+  Rückmeldung: Nein. Diese Adresse ist in Ordnung.
 
 ### Hefteintrag
 
@@ -980,7 +982,7 @@ Netzwerkplan zeichnen. Router und Internet liegen schon da, die anderen Geräte 
 **eingang-H-L** (Leichte Sprache)
 
 - Der **Router** verbindet das Haus mit dem Internet.
-- Das **Internet** sind viele verbundene Netzwerke.
+- Das **Internet** besteht aus vielen Netzwerken. Diese Netzwerke sind verbunden.
 - Zu Hause sind oft **3 Geräte in 1 Kasten**.
 
 ### Arbeitsblatt
@@ -1032,15 +1034,19 @@ Lehrplan: Angeleitet beschreiben, was von der Eingabe der URL bis zur Webseite p
 
 **cafe-02-L** (Leichte Sprache): Der Router geht wieder! Ich will die Webseite vom Dock sehen. Dort steht das Programm für Freitag.
 
-**cafe-03** Juna: Du tippst die Adresse der Webseite in den Browser. Diese Adresse heißt URL. Dann drückst du Enter.
+**cafe-03** Juna: Dafür brauchst du einen Browser. So heißt das Programm für Webseiten, zum Beispiel Chrome, Firefox oder Safari.
 
-**cafe-03-L** (Leichte Sprache): Öffne den Browser. Tippe dort die Adresse von der Webseite. Diese Adresse heißt URL. Dann drückst du Enter.
+**cafe-03-L** (Leichte Sprache): Dafür brauchst du einen Browser. Das ist ein Programm. Es zeigt Webseiten. Zum Beispiel: Chrome, Firefox oder Safari.
 
-**cafe-04** Pako: Stopp! Mit dem Namen www.dock.example finde ich nicht hin. Ich brauche eine IP-Adresse.
+**cafe-04** Juna: Dort tippst du die Adresse der Webseite ein. Sie heißt URL. Dann drückst du Enter.
 
-**cafe-04-L** (Leichte Sprache): Stopp! Dort steht ein Name. Ich brauche aber eine Nummer. Ich brauche die IP-Adresse.
+**cafe-04-L** (Leichte Sprache): Tippe dort die Adresse von der Webseite. Diese Adresse heißt URL. Dann drückst du Enter.
 
-**cafe-05** Mila: Das ist wie am Handy. Du willst jemanden anrufen, kennst aber die Nummer nicht. Was machst du?
+**cafe-05** Pako: Stopp! Mit dem Namen www.dock.example finde ich nicht hin. Ich brauche eine IP-Adresse.
+
+**cafe-05-L** (Leichte Sprache): Stopp! Dort steht ein Name. Ich brauche aber eine Nummer. Ich brauche die IP-Adresse.
+
+**cafe-06** Mila: Das ist wie am Handy. Du willst jemanden anrufen, kennst aber die Nummer nicht. Was machst du?
 
 - **RICHTIG:** Ich suche den Namen in den Kontakten.  
   Rückmeldung: Genau. Zum Namen gibt es dort die Nummer. So etwas gibt es auch im Internet.
@@ -1049,7 +1055,7 @@ Lehrplan: Angeleitet beschreiben, was von der Eingabe der URL bis zur Webseite p
 - **RICHTIG:** Ich frage jemanden, der sie kennt.  
   Rückmeldung: Gute Idee. Genau so macht es der Browser auch.
 
-**cafe-05-L** (Leichte Sprache): Du willst einen Freund anrufen. Du weißt seine Nummer nicht. Was machst du?
+**cafe-06-L** (Leichte Sprache): Du willst einen Freund anrufen. Du weißt seine Nummer nicht. Was machst du?
 
 - **RICHTIG:** Ich suche seinen Namen im Handy.  
   Rückmeldung: Richtig. Im Handy steht die Nummer beim Namen. Im Internet geht es so ähnlich.
@@ -1058,29 +1064,29 @@ Lehrplan: Angeleitet beschreiben, was von der Eingabe der URL bis zur Webseite p
 - **RICHTIG:** Ich frage eine andere Person.  
   Rückmeldung: Gute Idee. Der Browser fragt auch.
 
-**cafe-06** Juna: Der Browser fragt den DNS-Server. Er ist wie die Kontakte im Handy. Der Name geht rein, die IP-Adresse kommt raus.
+**cafe-07** Juna: Der Browser fragt den DNS-Server. Er ist wie die Kontakte im Handy. Der Name geht rein, die IP-Adresse kommt raus. Das nennt man Namensauflösung.
 
-**cafe-06-L** (Leichte Sprache): Der Browser fragt den DNS-Server. Das ist ein Computer im Internet. Er kennt die Namen von Webseiten. Er kennt auch die IP-Adressen dazu.
+**cafe-07-L** (Leichte Sprache): Der Browser fragt den DNS-Server. Das ist ein Computer im Internet. Er kennt zum Namen die IP-Adresse. Das heißt Namens-Auflösung.
 
-**cafe-07** Pako: 203.0.113.80! Jetzt weiß ich, wohin.
+**cafe-08** Pako: 203.0.113.80! Jetzt weiß ich, wohin.
 
-**cafe-07-L** (Leichte Sprache): Die IP-Adresse ist 203.0.113.80. Jetzt kenne ich mein Ziel!
+**cafe-08-L** (Leichte Sprache): Die IP-Adresse ist 203.0.113.80. Jetzt kenne ich mein Ziel!
 
-**cafe-08** Juna: Dort steht der Webserver. Das ist ein Computer, auf dem die Webseite liegt.
+**cafe-09** Juna: Dort steht der Webserver. Das ist ein Computer, auf dem die Webseite liegt.
 
-**cafe-08-L** (Leichte Sprache): Dort ist der Webserver. Das ist auch ein Computer. Auf ihm ist die Webseite gespeichert.
+**cafe-09-L** (Leichte Sprache): Dort ist der Webserver. Das ist auch ein Computer. Auf ihm ist die Webseite gespeichert.
 
-**cafe-09** Pako: Ich bringe ihm eine Anfrage: Schick mir bitte die Seite! Auf Englisch heißt das Request.
+**cafe-10** Pako: Ich bringe ihm eine Anfrage: Schick mir bitte die Seite! Auf Englisch heißt das Request.
 
-**cafe-09-L** (Leichte Sprache): Ich gehe zum Webserver. Ich bringe eine Anfrage. Sie bedeutet: Bitte schick mir die Webseite. Auf Englisch heißt sie Request.
+**cafe-10-L** (Leichte Sprache): Ich gehe zum Webserver. Ich bringe eine Anfrage. Sie bedeutet: Bitte schick mir die Webseite. Auf Englisch heißt sie Request.
 
-**cafe-10** Pako: Dann reise ich mit der Antwort zurück. Darin ist die Webseite. Auf Englisch heißt das Response.
+**cafe-11** Pako: Dann reise ich mit der Antwort zurück. Darin ist die Webseite. Auf Englisch heißt das Response.
 
-**cafe-10-L** (Leichte Sprache): Der Webserver gibt mir die Antwort. Die Antwort ist die Webseite. Ich bringe sie zu dir. Auf Englisch heißt sie Response.
+**cafe-11-L** (Leichte Sprache): Der Webserver gibt mir die Antwort. Die Antwort ist die Webseite. Ich bringe sie zu dir. Auf Englisch heißt sie Response.
 
-**cafe-11** Juna: Der Browser baut daraus die Seite mit Text und Bildern. Das alles dauert oft nicht einmal eine Sekunde.
+**cafe-12** Juna: Der Browser baut daraus die Seite mit Text und Bildern. Das alles dauert oft nicht einmal eine Sekunde.
 
-**cafe-11-L** (Leichte Sprache): Der Browser zeigt dir die Webseite. Du siehst Texte und Bilder. Das alles geht sehr schnell.
+**cafe-12-L** (Leichte Sprache): Der Browser zeigt dir die Webseite. Du siehst Texte und Bilder. Das alles geht sehr schnell.
 
 ### Ausprobieren
 
@@ -1275,13 +1281,13 @@ Sechs Schritte in die richtige Reihenfolge bringen.
 
 **cafe-H**
 
-- Der **DNS-Server** kennt zum Namen die IP-Adresse.
+- Der **DNS-Server** kennt zum Namen die IP-Adresse. Das nennt man **Namensauflösung**.
 - Der Browser schickt eine **Anfrage (Request)** an den Webserver.
 - Der **Webserver** schickt die **Antwort (Response)**. Das ist die Webseite.
 
 **cafe-H-L** (Leichte Sprache)
 
-- Der **DNS-Server** kennt die IP-Adresse von einer Webseite.
+- Der **DNS-Server** kennt die IP-Adresse von einer Webseite. Das heißt **Namens-Auflösung**.
 - Der Browser schickt eine **Anfrage** an den Webserver. Anfrage heißt auf Englisch Request.
 - Der Webserver schickt die **Antwort**. Das ist die Webseite. Antwort heißt auf Englisch Response.
 
@@ -1320,8 +1326,8 @@ Sechs Schritte in die richtige Reihenfolge bringen.
 - Der Browser schickt eine Anfrage an den Webserver.  
   **RICHTIG:** 4
 - Schreibaufgabe: Wie kommt die Webseite zu dir? Schreibe 4 Sätze.  
-  Satzanfänge: Zuerst tippe ich … / Dann fragt der Browser … / Dann schickt der Webserver … / Am Ende sehe ich …  
-  **Musterlösung:** Zuerst tippe ich die URL. Dann fragt der Browser den DNS-Server. Dann schickt der Webserver die Webseite. Am Ende sehe ich die Webseite.
+  Satzanfänge: Zuerst tippe ich … / Dann fragt der Browser … / Dann schickt der Browser eine Anfrage an … / Am Ende sehe ich …  
+  **Musterlösung:** Zuerst tippe ich die URL. Dann fragt der Browser den DNS-Server. Dann schickt der Browser eine Anfrage an den Webserver. Am Ende sehe ich die Webseite.
 
 **Überleitung:** Die Webseite ist da. Mila will sich dort mit Passwort anmelden. Kann unterwegs jemand mitlesen?  
 **Leichte Sprache:** Pako kann jetzt Webseiten holen. Mila braucht ein Passwort für eine Webseite. Ist das sicher? Das lernst du im Tresor-Raum.
@@ -1343,7 +1349,7 @@ Lehrplan: Kommunikation über den Browser mit HTTP und HTTPS: Verschlüsselung u
 - falsch: Beide Male die IP-Adresse  
   Rückmeldung: Die kam vom DNS-Server. Zum Webserver ging die Anfrage. Zurück kam die Antwort.
 
-**tresor-01-L** (Leichte Sprache): Weißt du es noch? Pako war beim Webserver. Was hat Pako gebracht?
+**tresor-01-L** (Leichte Sprache): Weißt du es noch? Pako war beim Webserver. Was hat Pako zuerst gebracht? Was hat Pako danach gebracht?
 
 - **RICHTIG:** Zuerst die Anfrage. Dann die Antwort.  
   Rückmeldung: Richtig. Die Antwort war die Webseite.
@@ -1356,13 +1362,13 @@ Lehrplan: Kommunikation über den Browser mit HTTP und HTTPS: Verschlüsselung u
 
 **tresor-02-L** (Leichte Sprache): Ich melde mich für den LAN-Abend an. Dafür brauche ich ein Passwort. Ist das sicher?
 
-**tresor-03** Juna: Schau ganz vorne in die Adresse. Steht da http oder https? Ein kleines s macht einen großen Unterschied.
+**tresor-03** Juna: Schau ganz vorne in die Adresse. Steht da http oder https? So heißen die Regeln für Anfrage und Antwort.
 
-**tresor-03-L** (Leichte Sprache): Lies den Anfang von der Adresse. Steht dort http? Oder steht dort https? Der Buchstabe s ist wichtig.
+**tresor-03-L** (Leichte Sprache): Lies den Anfang von der Adresse. Steht dort http? Oder steht dort https? Das sind Regeln für Anfrage und Antwort.
 
 **tresor-04** Juna: HTTP ist wie eine Postkarte. Wer sie unterwegs in die Hand bekommt, kann alles lesen.
 
-**tresor-04-L** (Leichte Sprache): Hier steht HTTP. Das ist nicht sicher. Du kennst Post-Karten. Jeder kann eine Post-Karte lesen. So ist es auch bei HTTP.
+**tresor-04-L** (Leichte Sprache): HTTP ist nicht sicher. Du kennst Post-Karten. Jeder kann eine Post-Karte lesen. So ist es auch bei HTTP.
 
 **tresor-05** Deniz: Auch mein Passwort?
 
@@ -1376,23 +1382,23 @@ Lehrplan: Kommunikation über den Browser mit HTTP und HTTPS: Verschlüsselung u
 
 **tresor-07-L** (Leichte Sprache): Nummer 1: Der Text ist verschlüsselt. Das bedeutet: Der Text ist in Geheim-Schrift. Unterwegs kann ihn niemand lesen.
 
-**tresor-08** Juna: Zweitens zeigt der Webserver seinen Ausweis. Der Browser prüft: Gehört der wirklich zu dieser Adresse?
+**tresor-08** Juna: Zweitens zeigt der Webserver seinen Ausweis. Der Browser prüft: Gehört der wirklich zu dieser Adresse? Das heißt Authentifizierung.
 
-**tresor-08-L** (Leichte Sprache): Nummer 2: Der Webserver zeigt einen Ausweis. Der Browser prüft den Ausweis. So weiß er: Der Webserver ist echt.
+**tresor-08-L** (Leichte Sprache): Nummer 2: Der Webserver zeigt einen Ausweis. Der Browser prüft den Ausweis. Das Prüfen heißt Authentifizierung. So erkennt er echte Webserver.
 
 **tresor-09** Mila: Ist dann jede Seite mit https ehrlich?
 
 - falsch: Ja, der Ausweis stimmt ja.  
-  Rückmeldung: Vorsicht. Der Ausweis sagt nur: Die Adresse ist echt. Auch Betrüger können eine eigene Adresse mit Ausweis haben.
+  Rückmeldung: Vorsicht. Der Ausweis sagt nur: Der Webserver gehört wirklich zu dieser Adresse. Auch Betrüger können eine eigene Adresse mit Ausweis haben.
 - **RICHTIG:** Nein, auch Betrüger können https haben.  
-  Rückmeldung: Genau. Der Ausweis sagt nur: Die Adresse ist echt. Ob die Leute dahinter ehrlich sind, sagt er nicht.
+  Rückmeldung: Genau. Der Ausweis sagt nur: Der Webserver gehört wirklich zu dieser Adresse. Ob die Leute dahinter ehrlich sind, sagt er nicht.
 
 **tresor-09-L** (Leichte Sprache): Ist jede Webseite mit https ehrlich?
 
 - falsch: Ja. Der Ausweis ist echt.  
-  Rückmeldung: Nein. Auch Betrüger haben eigene Webseiten mit https. Der Ausweis sagt nur: Die Adresse ist echt.
+  Rückmeldung: Nein. Auch Betrüger haben eigene Webseiten mit https. Der Ausweis sagt nur: Der Webserver gehört zu dieser Adresse.
 - **RICHTIG:** Nein. Auch Betrüger haben https.  
-  Rückmeldung: Richtig. Der Ausweis sagt nur: Die Adresse ist echt.
+  Rückmeldung: Richtig. Der Ausweis sagt nur: Der Webserver gehört zu dieser Adresse.
 
 **tresor-10** Juna: Prüfe deshalb zwei Dinge. Steht da https? Und ist der Name genau richtig geschrieben?
 
@@ -1409,7 +1415,7 @@ Vier Adresszeilen beurteilen: „Das ist in Ordnung“ oder „Lieber nicht“.
 - **tresor-A3** https://www.d0ck.example, Passwort eingeben  
   **RICHTIG:** Lieber nicht, Null statt o
 - **tresor-A4** http://www.dock.example, nur lesen, wann der LAN-Abend beginnt  
-  **RICHTIG:** In Ordnung, weil nichts Geheimes eingegeben wird
+  **RICHTIG:** Beide Antworten gelten. „In Ordnung“, weil nichts Geheimes eingegeben wird. „Lieber nicht“ wird als Vorsicht gelobt.
 
 ### Check: zehn Fragen
 
@@ -1467,19 +1473,23 @@ Vier Adresszeilen beurteilen: „Das ist in Ordnung“ oder „Lieber nicht“.
 - falsch: Ich tippe es. Das s ist egal.  
   Rückmeldung: Nein. Das s ist wichtig. Ohne s kann jemand mitlesen.
 
-**tresor-F4** Die richtige Seite heißt www.dock.example. Welche Adresse ist gefälscht?
+**tresor-F4** Die echte Seite heißt www.dock.example. Wo gibst du dein Passwort ein?
 
-- **RICHTIG:** https://www.d0ck.example  
-  Rückmeldung: Richtig. Da steht eine Null statt eines o.
-- falsch: https://www.dock.example  
-  Rückmeldung: Die ist richtig geschrieben. Schau dir die andere genau an.
+- **RICHTIG:** https://www.dock.example  
+  Rückmeldung: Richtig. https ist da, und der Name stimmt genau.
+- falsch: https://www.d0ck.example  
+  Rückmeldung: Schau genau hin: Da steht eine Null statt eines o.
+- falsch: https://www.dock-login.example  
+  Rückmeldung: Vorsicht. Der Name ist anders. Das kann eine fremde Seite sein.
 
-**tresor-F4-L** (Leichte Sprache) Die richtige Webseite heißt www.dock.example. Welche Adresse ist falsch?
+**tresor-F4-L** (Leichte Sprache) Die richtige Webseite heißt www.dock.example. Wo tippst du dein Passwort?
 
-- **RICHTIG:** https://www.d0ck.example  
-  Rückmeldung: Richtig. Dort ist eine Null. Dort muss ein o stehen.
-- falsch: https://www.dock.example  
-  Rückmeldung: Nein. Diese Adresse ist richtig. Lies die andere Adresse genau.
+- **RICHTIG:** https://www.dock.example  
+  Rückmeldung: Richtig. Dort steht https. Der Name ist auch richtig.
+- falsch: https://www.d0ck.example  
+  Rückmeldung: Nein. Im Namen ist eine Null. Dort muss ein o stehen.
+- falsch: https://www.dock-login.example  
+  Rückmeldung: Nein. Der Name ist anders. Das ist vielleicht eine fremde Webseite.
 
 **tresor-F5** Wofür steht das S bei HTTPS?
 
@@ -1528,7 +1538,7 @@ Vier Adresszeilen beurteilen: „Das ist in Ordnung“ oder „Lieber nicht“.
 
 **tresor-F7-L** (Leichte Sprache) Der Browser prüft den Ausweis vom Webserver. Was weiß der Browser dann?
 
-- **RICHTIG:** Die Adresse ist echt.  
+- **RICHTIG:** Der Webserver gehört zu dieser Adresse.  
   Rückmeldung: Richtig. Mehr weiß der Browser nicht.
 - falsch: Die Menschen dort sind ehrlich.  
   Rückmeldung: Nein. Das weiß der Browser nicht.
@@ -1553,23 +1563,23 @@ Vier Adresszeilen beurteilen: „Das ist in Ordnung“ oder „Lieber nicht“.
 - falsch: Ich tippe dort mein Passwort.  
   Rückmeldung: Nein. Betrüger bekommen dann dein Passwort.
 
-**tresor-F9** Du liest auf einer Seite mit http nur das Wetter. Ist das ein Problem?
+**tresor-F9** Du bist auf einer Seite mit http. Was gilt dort?
 
-- **RICHTIG:** Nein, du gibst nichts Geheimes ein.  
-  Rückmeldung: Richtig. Bei Passwörtern wäre es anders.
-- falsch: Ja, das ist verboten.  
-  Rückmeldung: Nein, verboten ist es nicht. Du gibst ja nichts Geheimes ein.
-- falsch: Ja, dein PC geht davon kaputt.  
-  Rückmeldung: Nein. Gefährlich wird es, wenn du etwas Geheimes eingibst.
+- **RICHTIG:** Lesen geht, aber ich gebe nichts Geheimes ein.  
+  Rückmeldung: Richtig. Besser ist trotzdem immer eine Seite mit https.
+- falsch: Ich kann ruhig mein Passwort eingeben.  
+  Rückmeldung: Lieber nicht. Unterwegs könnte jemand mitlesen.
+- falsch: Schon das Lesen ist verboten.  
+  Rückmeldung: Nein, verboten ist es nicht. Gib dort nur nichts Geheimes ein.
 
-**tresor-F9-L** (Leichte Sprache) Du liest eine Webseite mit http. Du tippst nichts Geheimes. Ist das schlimm?
+**tresor-F9-L** (Leichte Sprache) Du bist auf einer Webseite mit http. Was ist richtig?
 
-- **RICHTIG:** Nein. Ich lese nur.  
-  Rückmeldung: Richtig. Aber tippe dort kein Passwort.
-- falsch: Ja. Das ist verboten.  
-  Rückmeldung: Nein. Lesen ist erlaubt.
-- falsch: Ja. Der PC geht kaputt.  
-  Rückmeldung: Nein. Der PC geht nicht kaputt.
+- **RICHTIG:** Ich lese dort nur. Ich tippe nichts Geheimes.  
+  Rückmeldung: Richtig. Aber https ist immer besser.
+- falsch: Ich tippe dort mein Passwort.  
+  Rückmeldung: Nein. Unterwegs kann jemand mitlesen.
+- falsch: Lesen ist verboten.  
+  Rückmeldung: Nein. Lesen ist erlaubt. Tippe dort aber kein Passwort.
 
 **tresor-F10** Wo siehst du, ob eine Seite HTTPS benutzt?
 
@@ -1595,13 +1605,13 @@ Vier Adresszeilen beurteilen: „Das ist in Ordnung“ oder „Lieber nicht“.
 
 - **HTTP** ist wie eine Postkarte: Unterwegs kann man mitlesen.
 - **HTTPS** ist wie ein verschlossener Umschlag: Der Inhalt ist **verschlüsselt**.
-- Bei HTTPS prüft der Browser auch den **Ausweis** des Webservers.
+- Bei HTTPS prüft der Browser auch den Ausweis des Webservers. Das heißt **Authentifizierung**.
 
 **tresor-H-L** (Leichte Sprache)
 
 - **HTTP** ist nicht sicher. Unterwegs kann jemand mitlesen.
 - **HTTPS** ist sicher. Der Text ist **verschlüsselt**.
-- Bei HTTPS prüft der Browser den **Ausweis** vom Webserver.
+- Bei HTTPS prüft der Browser den Ausweis vom Webserver. Das heißt **Authentifizierung**.
 
 ### Arbeitsblatt
 
@@ -1628,7 +1638,7 @@ Vier Adresszeilen beurteilen: „Das ist in Ordnung“ oder „Lieber nicht“.
 - https://www.d0ck.example  
   **RICHTIG:** nein, der Name ist falsch
 - http://www.dock-gewinn.example  
-  **RICHTIG:** nein, das s fehlt
+  **RICHTIG:** nein, das s fehlt und der Name ist falsch
 - Schreibaufgabe: Du willst ein Passwort tippen. Was prüfst du vorher? Schreibe 2 Sätze.  
   Satzanfänge: Ich prüfe, ob … / Ohne https …  
   **Musterlösung:** Ich prüfe, ob dort https steht. Ohne https kann jemand mein Passwort lesen.
@@ -1704,21 +1714,25 @@ Lehrplan: Verbindung zum Internet in einer Simulation nachbilden und erkennen, d
 
 **studio-08-L** (Leichte Sprache): Manche Menschen drohen anderen im Chat. Das ist verboten. Die Polizei kann dann den Provider fragen.
 
-**studio-09** Deniz: Dann nehme ich eben den Inkognito-Modus!
+**studio-09** Juna: Passiert dir das, mach einen Screenshot, also ein Foto vom Bildschirm. Hol dir dann Hilfe bei einer erwachsenen Person.
 
-**studio-09-L** (Leichte Sprache): Ich nehme den Inkognito-Modus. Dann sieht mich niemand!
+**studio-09-L** (Leichte Sprache): Passiert dir das? Mach ein Foto vom Chat. Geh dann zu einem Erwachsenen.
 
-**studio-10** Juna: Der räumt nur auf deinem eigenen Gerät auf. Draußen hat man dich trotzdem gesehen.
+**studio-10** Deniz: Dann nehme ich eben den Inkognito-Modus!
 
-**studio-10-L** (Leichte Sprache): Nein, das stimmt nicht. Nur dein Gerät merkt sich nichts. Der Provider weiß es trotzdem. Die Webseite weiß es auch.
+**studio-10-L** (Leichte Sprache): Ich nehme den Inkognito-Modus. Dann sieht mich niemand!
 
-**studio-11** Juna: Und wenn du dich einloggst, weiß die Webseite sowieso, wer da ist.
+**studio-11** Juna: Der räumt nur auf deinem eigenen Gerät auf. Draußen hat man dich trotzdem gesehen.
 
-**studio-11-L** (Leichte Sprache): Manchmal meldest du dich auf einer Webseite an. Dann weiß die Webseite: Das bist du.
+**studio-11-L** (Leichte Sprache): Nein, das stimmt nicht. Nur dein Gerät merkt sich nichts. Der Provider weiß es trotzdem. Die Webseite weiß es auch.
 
-**studio-12** Mila: Man fühlt sich also nur anonym. Ich schreibe nur noch, wozu ich auch mit meinem Namen stehe.
+**studio-12** Juna: Und wenn du dich einloggst, weiß die Webseite sowieso, wer da ist.
 
-**studio-12-L** (Leichte Sprache): anonym bedeutet: Niemand kennt mich. Im Internet stimmt das meistens nicht. Ich bleibe im Internet immer fair.
+**studio-12-L** (Leichte Sprache): Manchmal meldest du dich auf einer Webseite an. Dann weiß die Webseite: Das bist du.
+
+**studio-13** Mila: Man fühlt sich also nur anonym. Ich schreibe nur noch, wozu ich auch mit meinem Namen stehe.
+
+**studio-13-L** (Leichte Sprache): Das Wort anonym bedeutet: Niemand kennt mich. Im Internet stimmt das meistens nicht. Ich bleibe im Internet immer fair.
 
 ### Ausprobieren
 
@@ -2035,10 +2049,10 @@ Lehrplan: Alles zusammen anwenden
 - falsch: Beim Switch  
   Rückmeldung: Der läuft. Sonst gingen die PCs mit Kabel auch nicht.
 
-**dach-F2-L** (Leichte Sprache) Alle PCs mit Kabel funktionieren. Aber kein Handy hat WLAN. Welches Gerät ist kaputt?
+**dach-F2-L** (Leichte Sprache) Alle PCs mit Kabel funktionieren. Aber kein Handy hat WLAN. Welches Gerät prüfst du?
 
 - **RICHTIG:** Der Access Point  
-  Rückmeldung: Richtig. Er macht das WLAN.
+  Rückmeldung: Richtig. Er macht das WLAN. Vielleicht hat er keinen Strom.
 - falsch: Der Webserver  
   Rückmeldung: Nein. Er ist im Internet. Er macht kein WLAN.
 - falsch: Der Switch  
@@ -2080,10 +2094,10 @@ Lehrplan: Alles zusammen anwenden
 - falsch: Den Drucker  
   Rückmeldung: Nein. Der Drucker funktioniert.
 
-**dach-F5** Der Browser meldet: Zu diesem Namen wurde keine IP-Adresse gefunden. Wer kann da nicht helfen?
+**dach-F5** Der Browser meldet: Zu diesem Namen wurde keine IP-Adresse gefunden. Wer ist normalerweise dafür zuständig?
 
 - **RICHTIG:** Der DNS-Server  
-  Rückmeldung: Genau. Er kennt sonst zum Namen die IP-Adresse. Vielleicht ist auch der Name falsch getippt.
+  Rückmeldung: Genau. Er kennt zum Namen die IP-Adresse. Vielleicht hat er eine Störung, oder der Name ist falsch getippt.
 - falsch: Der Access Point  
   Rückmeldung: Der macht das WLAN. Mit Namen hat er nichts zu tun.
 - falsch: Der Drucker  
@@ -2140,21 +2154,25 @@ Lehrplan: Alles zusammen anwenden
 
 - **Drinnen mit Kabel:** Switch
 - **Drinnen per Funk:** Access Point
+- **Nummer von einem Gerät:** IP-Adresse
 - **Nach draußen:** Router
 - **Vom Namen zur IP-Adresse:** DNS-Server
 - **Sicher unterwegs:** HTTPS
+- **Spuren im Netz:** Man ist nur scheinbar anonym.
 
 **dach-H-L** (Leichte Sprache)
 
 - **Im Haus mit Kabel:** Switch
 - **Im Haus ohne Kabel:** Access Point
+- **Nummer von einem Gerät:** IP-Adresse
 - **Ins Internet:** Router
 - **IP-Adresse von Webseiten:** DNS-Server
 - **Sicher im Internet:** HTTPS
+- **Spuren im Internet:** Du bist nicht anonym.
 
 ### Arbeitsblatt
 
-**dach-B** Welches Gerät oder welcher Dienst ist schuld?
+**dach-B** Was ist die Ursache der Störung?
 
 - PCs mit Kabel laufen, aber kein Handy hat WLAN.  
   **RICHTIG:** Access Point
@@ -2170,7 +2188,7 @@ Lehrplan: Alles zusammen anwenden
   Satzanfänge: Im Dock geht … nicht. / Aber … funktioniert.  
   **Musterlösung:** Zum Beispiel: Im Dock geht das WLAN nicht. Aber der PC mit Kabel funktioniert. Ursache: der Access Point.
 
-**dach-B-L** (Leichte Sprache) Welches Gerät ist kaputt? Oder was fehlt?
+**dach-B-L** (Leichte Sprache) Woran liegt das Problem?
 
 - Kein Handy hat WLAN. PCs mit Kabel gehen.  
   **RICHTIG:** Access Point
@@ -2180,8 +2198,8 @@ Lehrplan: Alles zusammen anwenden
   **RICHTIG:** Es fehlt ein Switch.
 - Der Browser findet keine IP-Adresse zu einem Namen.  
   **RICHTIG:** DNS-Server
-- 2 Geräte haben die Nummer 14.  
-  **RICHTIG:** 1 Gerät braucht eine neue Nummer.
+- 2 Geräte haben Probleme. Beide haben die Nummer 14.  
+  **RICHTIG:** Die Nummer ist doppelt.
 - Schreibaufgabe: Denk dir ein Problem im Netzwerk aus. Eine andere Person soll die Lösung finden.  
   Satzanfänge: … funktioniert nicht. / … funktioniert.  
   **Musterlösung:** Zum Beispiel: Das WLAN funktioniert nicht. Der PC mit Kabel funktioniert. Lösung: Der Access Point ist kaputt.
@@ -2202,45 +2220,49 @@ Lehrplan: Alles zusammen anwenden
 | Internet | Sehr viele Netzwerke auf der ganzen Welt, die miteinander verbunden sind. |
 | Browser | Das Programm, mit dem du Webseiten öffnest. Zum Beispiel Firefox, Chrome oder Safari. |
 | URL | Die Adresse einer Webseite, so wie du sie eintippst. Beispiel: https://www.dock.example |
-| DNS-Server | Kennt zu jedem Namen einer Webseite die IP-Adresse. DNS heißt Domain Name System. |
+| DNS-Server | Findet zum Namen einer Webseite die IP-Adresse. DNS heißt Domain Name System. |
+| Namensauflösung | Aus dem Namen einer Webseite wird ihre IP-Adresse. Das erledigt der DNS-Server. |
 | Webserver | Ein Computer, auf dem Webseiten liegen. |
 | Anfrage | Der Browser bittet den Webserver um eine Seite. Auf Englisch: Request. |
 | Antwort | Der Webserver schickt die Seite zurück. Auf Englisch: Response. |
 | HTTP | Die Regeln, nach denen Browser und Webserver miteinander reden. Solche Regeln heißen Protokoll. Bei HTTP ist nichts verschlüsselt. |
 | HTTPS | Wie HTTP, aber sicherer. Das S steht für secure, also sicher. Der Inhalt ist verschlüsselt, und der Webserver zeigt seinen Ausweis. |
 | verschlüsselt | In eine Geheimschrift verwandelt. Nur der Empfänger kann sie lesen. |
-| Ausweis | Der Ausweis eines Webservers heißt Zertifikat. Der Browser prüft ihn. Dieses Prüfen nennt man Authentifizierung. |
+| Ausweis | Der Ausweis eines Webservers heißt Zertifikat. Der Browser prüft ihn. |
+| Authentifizierung | Prüfen, ob jemand wirklich der ist, für den er sich ausgibt. Bei HTTPS prüft der Browser den Ausweis des Webservers. |
 | Inkognito-Modus | Ein Browserfenster, das nach dem Schließen keinen Verlauf auf deinem Gerät speichert. |
 | anonym | Niemand weiß, wer du bist. |
 
 | Wort | Leichte Sprache |
 |---|---|
 | Netzwerk | Mehrere Geräte sind verbunden. Sie schicken sich Daten. |
-| LAN | So spricht man es: Lann. Ein LAN ist ein Netzwerk in einem Haus. |
+| LAN | So spricht man es: Lahn. Ein LAN ist ein Netzwerk in einem Haus. |
 | Daten-Paket | Daten sind zum Beispiel Texte und Bilder. Die Daten reisen in kleinen Paketen. Pako ist ein Daten-Paket. |
 | Switch | So spricht man es: Switsch. Ein Switch verbindet Geräte mit Kabeln. |
 | Access Point | So spricht man es: Äksess Peunt. Ein Access Point macht WLAN. |
-| WLAN | So spricht man es: We-Lann. WLAN ist eine Verbindung ohne Kabel. |
+| WLAN | So spricht man es: We-Lahn. WLAN ist eine Verbindung ohne Kabel. |
 | Router | So spricht man es: Ruter. Ein Router verbindet das Haus mit dem Internet. |
 | IP-Adresse | So spricht man es: I-Pe-Adresse. Das ist die Nummer von einem Gerät. Zum Beispiel: 192.168.0.14 |
 | Provider | So spricht man es: Prowaider. Das ist eine Firma. Sie gibt dir das Internet. Du bezahlst dafür Geld. |
 | Internet | Das Internet verbindet Computer auf der ganzen Welt. |
 | Browser | So spricht man es: Brauser. Ein Browser ist ein Programm. Damit siehst du Webseiten. Zum Beispiel: Firefox oder Chrome. |
 | URL | So spricht man es: U-Er-El. Das ist die Adresse von einer Webseite. Zum Beispiel: https://www.dock.example |
-| DNS-Server | So spricht man es: De-En-Es-Sörwer. Das ist ein Computer im Internet. Er kennt die Nummern von Webseiten. |
+| DNS-Server | So spricht man es: De-En-Es-Sörwer. Das ist ein Computer im Internet. Er kennt die IP-Adressen von Webseiten. |
+| Namens-Auflösung | Der DNS-Server bekommt einen Namen. Er antwortet mit der IP-Adresse. |
 | Webserver | So spricht man es: Web-Sörwer. Das ist ein Computer im Internet. Dort sind Webseiten gespeichert. |
 | Anfrage | Der Browser fragt nach einer Webseite. Das englische Wort ist: Request. So spricht man es: Ri-kwest. |
 | Antwort | Der Webserver schickt die Webseite. Das englische Wort ist: Response. So spricht man es: Ris-pons. |
-| HTTP | Das sind Regeln für Computer. So schicken sie sich Webseiten. HTTP ist nicht sicher. |
-| HTTPS | Das S bedeutet: sicher. Bei HTTPS kann unterwegs niemand mitlesen. |
+| HTTP | So spricht man es: Ha-Te-Te-Pe. Das sind Regeln für Computer. So schicken sie sich Webseiten. HTTP ist nicht sicher. |
+| HTTPS | So spricht man es: Ha-Te-Te-Pe-Es. Das S bedeutet sicher. Bei HTTPS kann unterwegs niemand mitlesen. Der Browser prüft auch den Ausweis vom Webserver. |
 | verschlüsselt | Der Text ist in Geheim-Schrift. Nur der Empfänger kann den Text lesen. |
-| Ausweis | Der Webserver hat auch einen Ausweis. Der Ausweis heißt: Zertifikat. Der Browser prüft den Ausweis. Das Prüfen heißt: Authentifizierung. |
+| Ausweis | Der Webserver hat einen Ausweis. Der Ausweis heißt Zertifikat. Der Browser prüft den Ausweis. |
+| Authentifizierung | Das bedeutet: Der Browser prüft den Ausweis vom Webserver. So erkennt er echte Webserver. |
 | Inkognito-Modus | Das ist ein besonderes Fenster im Browser. Dein Gerät merkt sich dann nicht deine Webseiten. |
 | anonym | Das bedeutet: Niemand weiß, wer du bist. |
 
 ## 13. Kurze Texte in den Aufgaben
 
-Hinweise und Rückmeldungen beim Ausprobieren in beiden Fassungen. Manche sind Bausteine, die das Spiel mit einem Gerätenamen oder einer Zahl ergänzt.
+Hinweise und Rückmeldungen beim Ausprobieren in beiden Fassungen. Manche sind Bausteine, die das Spiel mit einem Gerätenamen oder einer Zahl ergänzt. Texte, die in beiden Fassungen gleich sind, stehen nicht in der Tabelle.
 
 | Nummer | Alltagssprache | Leichte Sprache |
 |---|---|---|
@@ -2316,8 +2338,8 @@ Hinweise und Rückmeldungen beim Ausprobieren in beiden Fassungen. Manche sind B
 | T70 | Gut aufgepasst. Da steht eine Null statt eines o. Das ist eine fremde Seite. | Richtig. Im Namen ist eine Null. Dort muss ein o stehen. Das ist die falsche Webseite. |
 | T71 | Lies den Namen genau. Im Wort dock steht eine Null statt eines o. | Nein. Im Namen ist eine Null. Dort muss ein o stehen. Das ist die falsche Webseite. |
 | T72 | Du willst nur lesen, wann der LAN-Abend beginnt. | Du willst nur etwas lesen. |
-| T73 | Richtig. Du gibst nichts Geheimes ein. Mit https wäre es trotzdem besser. | Richtig. Du tippst nichts Geheimes. Aber https ist immer besser. |
-| T74 | Hier geht es ausnahmsweise. Du liest nur und gibst nichts Geheimes ein. | Doch, das ist gut. Du liest nur. Du tippst nichts Geheimes. |
+| T73 | Das geht. Du gibst nichts Geheimes ein. Mit https wäre es trotzdem besser. | Das geht. Du tippst nichts Geheimes. Aber https ist immer besser. |
+| T74 | Vorsichtig sein ist immer gut, https ist besser. Weil du hier nur liest, ginge es aber. | Du bist vorsichtig. Das ist gut. https ist immer besser. Aber nur lesen geht hier auch. |
 | T75 | Nächste Adresse | Nächste Aufgabe |
 | T76 | Spuren-Simulator: Wer sieht was? | Wer weiß etwas über dich? |
 | T77 | Du schreibst im WLAN vom Dock auf einer Webseite den Kommentar „Bin am Freitag da“. Probier die Schalter aus. | Du schreibst auf einer Webseite: Bin am Freitag da. Klick auf die Kästchen. Was ändert sich? |
@@ -2333,9 +2355,9 @@ Hinweise und Rückmeldungen beim Ausprobieren in beiden Fassungen. Manche sind B
 | T87 | Besuch von der IP-Adresse vom Dock. | Sie kennt die IP-Adresse vom Dock. |
 | T88 | Konto: shadow07 | Sie weiß: Das ist shadow07. |
 | T89 | Konto: keins | Sie kennt keinen Namen. |
-| T90 | Unterwegs soll niemand den Inhalt lesen. | Unterwegs kann niemand den Text lesen. |
-| T91 | Auf dem Handy soll kein Verlauf bleiben. | Das Handy merkt sich nichts. |
-| T92 | Es sollen so wenig Spuren bleiben wie möglich. | Es gibt sehr wenige Spuren. |
+| T90 | Unterwegs soll niemand den Inhalt lesen. | Unterwegs soll niemand den Text lesen. |
+| T91 | Auf dem Handy soll kein Verlauf bleiben. | Das Handy soll sich nichts merken. |
+| T92 | Es sollen so wenig Spuren bleiben wie möglich. | Es soll nur wenige Spuren geben. |
 | T93 | Weniger geht nicht. Bist du jetzt unsichtbar? | Jetzt gibt es wenige Spuren. Bist du anonym? |
 | T94 | Ja, komplett | Ja |
 | T95 | Nein, es bleiben Spuren | Nein, es gibt noch Spuren |

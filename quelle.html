@@ -221,14 +221,16 @@ let LEXIKON={
 'Internet':'Sehr viele Netzwerke auf der ganzen Welt, die miteinander verbunden sind.',
 'Browser':'Das Programm, mit dem du Webseiten öffnest. Zum Beispiel Firefox, Chrome oder Safari.',
 'URL':'Die Adresse einer Webseite, so wie du sie eintippst. Beispiel: https://www.dock.example',
-'DNS-Server':'Kennt zu jedem Namen einer Webseite die IP-Adresse. DNS heißt Domain Name System.',
+'DNS-Server':'Findet zum Namen einer Webseite die IP-Adresse. DNS heißt Domain Name System.',
+'Namensauflösung':'Aus dem Namen einer Webseite wird ihre IP-Adresse. Das erledigt der DNS-Server.',
 'Webserver':'Ein Computer, auf dem Webseiten liegen.',
 'Anfrage':'Der Browser bittet den Webserver um eine Seite. Auf Englisch: Request.',
 'Antwort':'Der Webserver schickt die Seite zurück. Auf Englisch: Response.',
 'HTTP':'Die Regeln, nach denen Browser und Webserver miteinander reden. Solche Regeln heißen Protokoll. Bei HTTP ist nichts verschlüsselt.',
 'HTTPS':'Wie HTTP, aber sicherer. Das S steht für secure, also sicher. Der Inhalt ist verschlüsselt, und der Webserver zeigt seinen Ausweis.',
 'verschlüsselt':'In eine Geheimschrift verwandelt. Nur der Empfänger kann sie lesen.',
-'Ausweis':'Der Ausweis eines Webservers heißt Zertifikat. Der Browser prüft ihn. Dieses Prüfen nennt man Authentifizierung.',
+'Ausweis':'Der Ausweis eines Webservers heißt Zertifikat. Der Browser prüft ihn.',
+'Authentifizierung':'Prüfen, ob jemand wirklich der ist, für den er sich ausgibt. Bei HTTPS prüft der Browser den Ausweis des Webservers.',
 'Inkognito-Modus':'Ein Browserfenster, das nach dem Schließen keinen Verlauf auf deinem Gerät speichert.',
 'anonym':'Niemand weiß, wer du bist.'
 };
@@ -331,13 +333,14 @@ let RAUM=[
    ['Durch den Router','Genau. Er ist die Haustür von unserem Netz.',1],
    ['Durch den Access Point','Der macht das WLAN im Haus. Nach draußen geht es durch den Router.']]],
  ['deniz','Der Router läuft! Ich öffne jetzt die Webseite vom Dock. Da steht das Programm für Freitag.','c0'],
- ['juna','Du tippst die Adresse der Webseite in den [[Browser]]. Diese Adresse heißt [[URL]]. Dann drückst du Enter.','c0'],
+ ['juna','Dafür brauchst du einen [[Browser]]. So heißt das Programm für Webseiten, zum Beispiel Chrome, Firefox oder Safari.','c0'],
+ ['juna','Dort tippst du die Adresse der Webseite ein. Sie heißt [[URL]]. Dann drückst du Enter.','c0'],
  ['pako','Stopp! Mit dem Namen www.dock.example finde ich nicht hin. Ich brauche eine IP-Adresse.','c2'],
  ['mila','Das ist wie am Handy. Du willst jemanden anrufen, kennst aber die Nummer nicht. Was machst du?','c2',[
    ['Ich suche den Namen in den Kontakten.','Genau. Zum Namen gibt es dort die Nummer. So etwas gibt es auch im Internet.',1],
    ['Ich probiere Nummern durch.','Das dauert viel zu lange. Einfacher ist es in den Kontakten: Zum Namen gibt es dort die Nummer.'],
    ['Ich frage jemanden, der sie kennt.','Gute Idee. Genau so macht es der Browser auch.',1]],'c1'],
- ['juna','Der Browser fragt den [[DNS-Server]]. Er ist wie die Kontakte im Handy. Der Name geht rein, die IP-Adresse kommt raus.','c3'],
+ ['juna','Der Browser fragt den [[DNS-Server]]. Er ist wie die Kontakte im Handy. Der Name geht rein, die IP-Adresse kommt raus. Das nennt man [[Namensauflösung]].','c3'],
  ['pako','203.0.113.80! Jetzt weiß ich, wohin.','c4'],
  ['juna','Dort steht der [[Webserver]]. Das ist ein Computer, auf dem die Webseite liegt.','c5s'],
  ['pako','Ich bringe ihm eine [[Anfrage]]: Schick mir bitte die Seite! Auf Englisch heißt das Request.','c5'],
@@ -348,7 +351,7 @@ let RAUM=[
  ['Wo liegt die Webseite?',[['Auf dem Webserver','Richtig. Das ist ein Computer im Internet.',1],['Auf dem Switch','Der Switch gibt Daten nur weiter.'],['Auf dem DNS-Server','Der kennt nur Namen und IP-Adressen.']]],
  ['Du drückst Enter. Was passiert als Erstes?',[['Der Browser fragt nach der IP-Adresse.','Richtig. Ohne IP-Adresse findet Pako nicht hin.',1],['Der Webserver schickt die Seite.','Der weiß noch gar nichts von dir. Zuerst braucht der Browser die IP-Adresse.'],['Die Seite ist fertig zu sehen.','Das ist der letzte Schritt.']]],
  ['Was ist die Antwort (Response) vom Webserver?',[['Die Webseite','Richtig. Der Browser zeigt sie dann an.',1],['Die Bitte um eine Seite','Das ist die Anfrage, auf Englisch Request.'],['Die IP-Adresse','Die kommt vom DNS-Server.']]]],
- heft:['Der **DNS-Server** kennt zum Namen die IP-Adresse.','Der Browser schickt eine **Anfrage (Request)** an den Webserver.','Der **Webserver** schickt die **Antwort (Response)**. Das ist die Webseite.'],
+ heft:['Der **DNS-Server** kennt zum Namen die IP-Adresse. Das nennt man **Namensauflösung**.','Der Browser schickt eine **Anfrage (Request)** an den Webserver.','Der **Webserver** schickt die **Antwort (Response)**. Das ist die Webseite.'],
  schreib:'Beschreibe den Weg von der URL bis zur fertigen Webseite.',satz:['Zuerst tippe ich …','Dann fragt der Browser …','Danach schickt er …','Am Ende …'],worte:['URL','Browser','DNS-Server','Webserver','Anfrage','Antwort']},
 
 {id:'tresor',ort:'Tresorraum',thema:'HTTP und HTTPS',frage:'Kann unterwegs jemand mitlesen?',kann:'reist geschützt',ico:'schloss',
@@ -360,22 +363,22 @@ let RAUM=[
    ['Hin die Webseite, zurück die Anfrage','Andersherum. Hin geht die Anfrage. Zurück kommt die Webseite als Antwort.'],
    ['Beide Male die IP-Adresse','Die kam vom DNS-Server. Zum Webserver ging die Anfrage. Zurück kam die Antwort.']]],
  ['mila','Ich melde mich für den LAN-Abend an. Dafür brauche ich ein Passwort. Ist das sicher?','h0'],
- ['juna','Schau ganz vorne in die Adresse. Steht da http oder https? Ein kleines s macht einen großen Unterschied.','h1'],
+ ['juna','Schau ganz vorne in die Adresse. Steht da http oder https? So heißen die Regeln für Anfrage und Antwort.','h1'],
  ['juna','[[HTTP]] ist wie eine Postkarte. Wer sie unterwegs in die Hand bekommt, kann alles lesen.','c7'],
  ['deniz','Auch mein Passwort?','c7'],
  ['juna','Ja, auch das Passwort. [[HTTPS]] macht es besser, und zwar gleich doppelt.','h1'],
  ['juna','Erstens steckt der Inhalt in einem verschlossenen Umschlag. Man sagt: Er ist [[verschlüsselt]].','c8'],
- ['juna','Zweitens zeigt der Webserver seinen [[Ausweis]]. Der Browser prüft: Gehört der wirklich zu dieser Adresse?','h2'],
+ ['juna','Zweitens zeigt der Webserver seinen [[Ausweis]]. Der Browser prüft: Gehört der wirklich zu dieser Adresse? Das heißt [[Authentifizierung]].','h2'],
  ['mila','Ist dann jede Seite mit https ehrlich?','h2',[
-   ['Ja, der Ausweis stimmt ja.','Vorsicht. Der Ausweis sagt nur: Die Adresse ist echt. Auch Betrüger können eine eigene Adresse mit Ausweis haben.'],
-   ['Nein, auch Betrüger können https haben.','Genau. Der Ausweis sagt nur: Die Adresse ist echt. Ob die Leute dahinter ehrlich sind, sagt er nicht.',1]]],
+   ['Ja, der Ausweis stimmt ja.','Vorsicht. Der Ausweis sagt nur: Der Webserver gehört wirklich zu dieser Adresse. Auch Betrüger können eine eigene Adresse mit Ausweis haben.'],
+   ['Nein, auch Betrüger können https haben.','Genau. Der Ausweis sagt nur: Der Webserver gehört wirklich zu dieser Adresse. Ob die Leute dahinter ehrlich sind, sagt er nicht.',1]]],
  ['juna','Prüfe deshalb zwei Dinge. Steht da https? Und ist der Name genau richtig geschrieben?','h3']],
  check:[
  ['HTTP ist wie …',[['… eine Postkarte.','Richtig. Unterwegs kann man alles lesen.',1],['… ein verschlossener Umschlag.','Das ist HTTPS. Das S steht für sicher.'],['… ein Tresor.','Nein. Bei HTTP ist nichts geschützt.']]],
  ['Welche zwei Dinge macht HTTPS?',[['Inhalt verschlüsseln und Ausweis prüfen','Richtig. Umschlag und Ausweis.',1],['Schneller laden und Strom sparen','Es geht um Sicherheit: Umschlag und Ausweis.'],['WLAN machen und Kabel sparen','Das passt zum Access Point. Bei HTTPS geht es um Sicherheit.']]],
  ['Auf einer Seite mit http:// sollst du dein Passwort eingeben. Was machst du?',[['Ich gebe es nicht ein.','Richtig. Unterwegs könnte jemand mitlesen.',1],['Ich gebe es schnell ein.','Schnell sein hilft nicht. Computer lesen schneller als du tippst.'],['Ich gebe es ein, denn das S ist egal.','Das S ist wichtig. Ohne S ist nichts verschlüsselt.']]],
- ['Die richtige Seite heißt www.dock.example. Welche Adresse ist gefälscht?',[['https://www.d0ck.example','Richtig. Da steht eine Null statt eines o.',1],['https://www.dock.example','Die ist richtig geschrieben. Schau dir die andere genau an.']]]],
- heft:['**HTTP** ist wie eine Postkarte: Unterwegs kann man mitlesen.','**HTTPS** ist wie ein verschlossener Umschlag: Der Inhalt ist **verschlüsselt**.','Bei HTTPS prüft der Browser auch den **Ausweis** des Webservers.'],
+ ['Die echte Seite heißt www.dock.example. Wo gibst du dein Passwort ein?',[['https://www.dock.example','Richtig. https ist da, und der Name stimmt genau.',1],['https://www.d0ck.example','Schau genau hin: Da steht eine Null statt eines o.'],['https://www.dock-login.example','Vorsicht. Der Name ist anders. Das kann eine fremde Seite sein.']]]],
+ heft:['**HTTP** ist wie eine Postkarte: Unterwegs kann man mitlesen.','**HTTPS** ist wie ein verschlossener Umschlag: Der Inhalt ist **verschlüsselt**.','Bei HTTPS prüft der Browser auch den Ausweis des Webservers. Das heißt **Authentifizierung**.'],
  schreib:'Dein kleiner Bruder will sich auf einer Seite anmelden. Worauf soll er achten?',satz:['Schau zuerst, ob …','Ohne https …','Prüfe auch …'],worte:['HTTPS','Passwort','Adresse']},
 
 {id:'studio',ort:'Studio',thema:'Spuren im Netz',frage:'Bist du im Internet unsichtbar?',kann:'kennt seine Spuren',ico:'maske',
@@ -396,6 +399,7 @@ let RAUM=[
    ['Der Provider','Genau. Er hat die Nummer vergeben.',1],
    ['Jeder im Internet','Andere sehen nur die Nummer. Das Haus dazu kennt der Provider.']],'u3'],
  ['juna','Droht jemand zum Beispiel im Chat, ist das eine Straftat. Dann kann die Polizei beim Provider nachfragen.','u3'],
+ ['juna','Passiert dir das, mach einen Screenshot, also ein Foto vom Bildschirm. Hol dir dann Hilfe bei einer erwachsenen Person.','u3'],
  ['deniz','Dann nehme ich eben den [[Inkognito-Modus]]!','u4'],
  ['juna','Der räumt nur auf deinem eigenen Gerät auf. Draußen hat man dich trotzdem gesehen.','u4'],
  ['juna','Und wenn du dich einloggst, weiß die Webseite sowieso, wer da ist.','u6'],
@@ -424,10 +428,10 @@ let RAUM=[
  ['Alle PCs mit Kabel laufen. Aber kein Handy findet das WLAN. Wo schaust du nach?','ap',[['Beim Access Point','Genau. Er macht das WLAN. Vielleicht fehlt ihm nur der Strom.',1],['Beim Webserver','Der steht im Internet und hat mit unserem WLAN nichts zu tun.'],['Beim Switch','Der läuft. Sonst gingen die PCs mit Kabel auch nicht.']]],
  ['Der Drucker und eine Konsole haben beide die IP-Adresse 192.168.0.14. Was ist das Problem?','dr',[['Die Adresse ist doppelt.','Genau. Eines der Geräte braucht eine andere Nummer.',1],['Die Adresse ist zu lang.','Vier Zahlen bis 255, das passt.'],['Die Adresse ist zu kurz.','Es sind vier Zahlen, das passt.']]],
  ['Drucken im Haus geht. Aber bei niemandem lädt eine Webseite. Wo schaust du zuerst nach?','ro',[['Beim Router','Genau. Drinnen läuft alles. Es fehlt der Weg nach draußen.',1],['Beim Switch','Der läuft. Sonst ginge das Drucken nicht.'],['Beim Drucker','Der funktioniert ja gerade.']]],
- ['Der Browser meldet: Zu diesem Namen wurde keine IP-Adresse gefunden. Wer kann da nicht helfen?','dn',[['Der DNS-Server','Genau. Er kennt sonst zum Namen die IP-Adresse. Vielleicht ist auch der Name falsch getippt.',1],['Der Access Point','Der macht das WLAN. Mit Namen hat er nichts zu tun.'],['Der Drucker','Der druckt nur.']]],
+ ['Der Browser meldet: Zu diesem Namen wurde keine IP-Adresse gefunden. Wer ist normalerweise dafür zuständig?','dn',[['Der DNS-Server','Genau. Er kennt zum Namen die IP-Adresse. Vielleicht hat er eine Störung, oder der Name ist falsch getippt.',1],['Der Access Point','Der macht das WLAN. Mit Namen hat er nichts zu tun.'],['Der Drucker','Der druckt nur.']]],
  ['Mila soll auf einer Seite mit http:// ihr Passwort eingeben. Was rätst du ihr?','se',[['Lass es lieber.','Genau. HTTP ist wie eine Postkarte.',1],['Nimm den Inkognito-Modus.','Der räumt nur auf dem eigenen Gerät auf. Unterwegs kann man trotzdem mitlesen.'],['Gib es schnell ein.','Schnell sein hilft nicht.']]],
  ['Ein Gast droht jemandem im Chat. Er lacht: Hier im WLAN bin ich anonym. Stimmt das?','pr',[['Nein, er hinterlässt Spuren.','Genau. Drohen ist strafbar. Mach einen Screenshot und hol eine erwachsene Person dazu.',1],['Ja, im fremden WLAN sieht ihn keiner.','Doch. Das Netz im Haus und der Provider sehen Spuren.'],['Ja, wenn er einen Nickname hat.','Der Nickname ist nur eine Maske.']]]],
- heft:['**Drinnen mit Kabel:** Switch','**Drinnen per Funk:** Access Point','**Nach draußen:** Router','**Vom Namen zur IP-Adresse:** DNS-Server','**Sicher unterwegs:** HTTPS'],
+ heft:['**Drinnen mit Kabel:** Switch','**Drinnen per Funk:** Access Point','**Nummer von einem Gerät:** IP-Adresse','**Nach draußen:** Router','**Vom Namen zur IP-Adresse:** DNS-Server','**Sicher unterwegs:** HTTPS','**Spuren im Netz:** Man ist nur scheinbar anonym.'],
  schreib:'Denk dir selbst eine Störung aus. Jemand aus deiner Klasse soll die Ursache finden.',satz:['Im Dock geht … nicht.','Aber … funktioniert.'],worte:['Switch','Access Point','Router']}
 ];
 /* ===================== LEICHTE SPRACHE =====================
@@ -436,25 +440,27 @@ let RAUM=[
    Dialog: "Text" oder ["Text", [[Antwort, Rückmeldung], …]]. Jeder Satz kommt automatisch in eine eigene Zeile. */
 const LEXIKON_L={
 'Netzwerk':'Mehrere Geräte sind verbunden. Sie schicken sich Daten.',
-'LAN':'So spricht man es: Lann. Ein LAN ist ein Netzwerk in einem Haus.',
+'LAN':'So spricht man es: Lahn. Ein LAN ist ein Netzwerk in einem Haus.',
 'Daten-Paket':'Daten sind zum Beispiel Texte und Bilder. Die Daten reisen in kleinen Paketen. Pako ist ein Daten-Paket.',
 'Switch':'So spricht man es: Switsch. Ein Switch verbindet Geräte mit Kabeln.',
 'Access Point':'So spricht man es: Äksess Peunt. Ein Access Point macht WLAN.',
-'WLAN':'So spricht man es: We-Lann. WLAN ist eine Verbindung ohne Kabel.',
+'WLAN':'So spricht man es: We-Lahn. WLAN ist eine Verbindung ohne Kabel.',
 'Router':'So spricht man es: Ruter. Ein Router verbindet das Haus mit dem Internet.',
 'IP-Adresse':'So spricht man es: I-Pe-Adresse. Das ist die Nummer von einem Gerät. Zum Beispiel: 192.168.0.14',
 'Provider':'So spricht man es: Prowaider. Das ist eine Firma. Sie gibt dir das Internet. Du bezahlst dafür Geld.',
 'Internet':'Das Internet verbindet Computer auf der ganzen Welt.',
 'Browser':'So spricht man es: Brauser. Ein Browser ist ein Programm. Damit siehst du Webseiten. Zum Beispiel: Firefox oder Chrome.',
 'URL':'So spricht man es: U-Er-El. Das ist die Adresse von einer Webseite. Zum Beispiel: https://www.dock.example',
-'DNS-Server':'So spricht man es: De-En-Es-Sörwer. Das ist ein Computer im Internet. Er kennt die Nummern von Webseiten.',
+'DNS-Server':'So spricht man es: De-En-Es-Sörwer. Das ist ein Computer im Internet. Er kennt die IP-Adressen von Webseiten.',
+'Namens-Auflösung':'Der DNS-Server bekommt einen Namen. Er antwortet mit der IP-Adresse.',
 'Webserver':'So spricht man es: Web-Sörwer. Das ist ein Computer im Internet. Dort sind Webseiten gespeichert.',
 'Anfrage':'Der Browser fragt nach einer Webseite. Das englische Wort ist: Request. So spricht man es: Ri-kwest.',
 'Antwort':'Der Webserver schickt die Webseite. Das englische Wort ist: Response. So spricht man es: Ris-pons.',
-'HTTP':'Das sind Regeln für Computer. So schicken sie sich Webseiten. HTTP ist nicht sicher.',
-'HTTPS':'Das S bedeutet: sicher. Bei HTTPS kann unterwegs niemand mitlesen.',
+'HTTP':'So spricht man es: Ha-Te-Te-Pe. Das sind Regeln für Computer. So schicken sie sich Webseiten. HTTP ist nicht sicher.',
+'HTTPS':'So spricht man es: Ha-Te-Te-Pe-Es. Das S bedeutet sicher. Bei HTTPS kann unterwegs niemand mitlesen. Der Browser prüft auch den Ausweis vom Webserver.',
 'verschlüsselt':'Der Text ist in Geheim-Schrift. Nur der Empfänger kann den Text lesen.',
-'Ausweis':'Der Webserver hat auch einen Ausweis. Der Ausweis heißt: Zertifikat. Der Browser prüft den Ausweis. Das Prüfen heißt: Authentifizierung.',
+'Ausweis':'Der Webserver hat einen Ausweis. Der Ausweis heißt Zertifikat. Der Browser prüft den Ausweis.',
+'Authentifizierung':'Das bedeutet: Der Browser prüft den Ausweis vom Webserver. So erkennt er echte Webserver.',
 'Inkognito-Modus':'Das ist ein besonderes Fenster im Browser. Dein Gerät merkt sich dann nicht deine Webseiten.',
 'anonym':'Das bedeutet: Niemand weiß, wer du bist.'
 };
@@ -476,7 +482,7 @@ keller:{ort:'Kabel-Raum',kann:'ist verbunden',
  'In der Schule gibt es ein Sekretariat. Dort gibst du einen Brief ab. Das Sekretariat gibt den Brief weiter. So etwas brauchen wir auch.',
  'Das gibt es. Es heißt [[Switch]]. Jeder PC hat 1 Kabel zum Switch. Der Switch gibt Pako weiter.',
  'Und mein Handy? In mein Handy passt kein Netzwerk-Kabel.',
- 'Dafür gibt es den [[Access Point]]. Er macht [[WLAN]]. WLAN ist eine Verbindung ohne Kabel. So kommt dein Handy ins Netzwerk.',
+ 'Dafür gibt es den [[Access Point]]. Ein Kabel verbindet ihn mit dem Switch. Er macht [[WLAN]]. WLAN ist eine Verbindung ohne Kabel. So kommt dein Handy ins Netzwerk.',
  'Jetzt ist alles im Haus verbunden. So ein Netzwerk heißt [[LAN]]. Daher kommt der Name LAN-Abend.'],
  check:[
  ['Was macht der Switch?',[['Er verbindet Geräte mit Kabeln.','Richtig. Er gibt auch die Daten weiter.'],['Er macht WLAN.','Nein. Der Access Point macht WLAN.'],['Er speichert Webseiten.','Nein. Der Switch gibt Daten nur weiter.']]],
@@ -500,9 +506,9 @@ buero:{frage:'Woher kennt Pako den Weg?',kann:'hat eine Adresse',
  'Eine IP-Adresse hat 4 Zahlen. Dazwischen sind Punkte. Die kleinste Zahl ist 0. Die größte Zahl ist 255.',
  'Die ersten 3 Zahlen sind hier immer gleich. Achte nur auf die letzte Zahl.',
  ['Ich habe 3 IP-Adressen. Eine Adresse ist falsch. Welche ist falsch?',[
-  ['192.168.0.20','Nein. Diese Adresse ist richtig. Falsch ist die Adresse mit 300. 300 ist zu groß.'],
+  ['192.168.0.20','Nein. Diese Adresse ist in Ordnung. Schau auf die Adresse mit 300. 300 ist zu groß.'],
   ['192.168.0.300','Genau. 300 ist zu groß. Die größte Zahl ist 255.'],
-  ['192.168.0.200','Nein. Diese Adresse ist richtig. Falsch ist die Adresse mit 300. 300 ist zu groß.']]],
+  ['192.168.0.200','Nein. Diese Adresse ist in Ordnung. Schau auf die Adresse mit 300. 300 ist zu groß.']]],
  'Auf mir stehen 2 Adressen. Zum Empfänger soll ich gehen. Vom Absender komme ich.',
  'Warum brauchst du den Absender?',
  'Der Drucker will antworten. Dafür braucht er den Absender. So findet die Antwort zurück.'],
@@ -540,7 +546,7 @@ eingang:{thema:'Router und Plan',kann:'kommt nach draußen',
  ['Was ist das Internet?',[['Viele Netzwerke. Sie sind verbunden.','Richtig.'],['Eine Wolke','Nein. Die Wolke ist nur ein Zeichen.'],['1 großer Computer','Nein. Es sind sehr viele Computer.']]],
  ['Das Internet ist kaputt. Kannst du im Haus drucken?',[['Ja. Drucken geht ohne Internet.','Richtig. Pako bleibt dann im Haus.'],['Nein. Drucken geht nicht.','Doch. Drucken im Haus geht ohne Internet.'],['Ja, aber nur mit dem Handy.','Nein. Es geht auch mit dem PC.']]],
  ['Was ist in dem Kasten zu Hause?',[['Router, Switch und Access Point','Richtig. Es sind 3 Geräte in 1 Kasten.'],['Nur ein Router','Nein. Dort sind auch Switch und Access Point.'],['Das ganze Internet','Nein. Der Kasten verbindet dich nur mit dem Internet.']]]],
- heft:['Der **Router** verbindet das Haus mit dem Internet.','Das **Internet** sind viele verbundene Netzwerke.','Zu Hause sind oft **3 Geräte in 1 Kasten**.'],
+ heft:['Der **Router** verbindet das Haus mit dem Internet.','Das **Internet** besteht aus vielen Netzwerken. Diese Netzwerke sind verbunden.','Zu Hause sind oft **3 Geräte in 1 Kasten**.'],
  schreib:'Male den Plan vom Netzwerk in dein Heft. Schreibe die Namen von den Geräten dazu.',satz:['Das Handy ist verbunden mit …','Der Router ist verbunden mit …'],worte:['Switch','Router','Internet']},
 
 cafe:{frage:'Wie kommt eine Webseite zu dir?',kann:'holt Webseiten',
@@ -551,13 +557,14 @@ cafe:{frage:'Wie kommt eine Webseite zu dir?',kann:'holt Webseiten',
   ['Durch den Router','Richtig.'],
   ['Durch den Access Point','Nein. Der Access Point macht WLAN im Haus. Pako geht durch den Router.']]],
  'Der Router geht wieder! Ich will die Webseite vom Dock sehen. Dort steht das Programm für Freitag.',
- 'Öffne den [[Browser]]. Tippe dort die Adresse von der Webseite. Diese Adresse heißt [[URL]]. Dann drückst du Enter.',
+ 'Dafür brauchst du einen [[Browser]]. Das ist ein Programm. Es zeigt Webseiten. Zum Beispiel: Chrome, Firefox oder Safari.',
+ 'Tippe dort die Adresse von der Webseite. Diese Adresse heißt [[URL]]. Dann drückst du Enter.',
  'Stopp! Dort steht ein Name. Ich brauche aber eine Nummer. Ich brauche die IP-Adresse.',
  ['Du willst einen Freund anrufen. Du weißt seine Nummer nicht. Was machst du?',[
   ['Ich suche seinen Namen im Handy.','Richtig. Im Handy steht die Nummer beim Namen. Im Internet geht es so ähnlich.'],
   ['Ich probiere viele Nummern.','Das dauert sehr lange. Suche lieber den Namen im Handy. Dort steht die Nummer.'],
   ['Ich frage eine andere Person.','Gute Idee. Der Browser fragt auch.']]],
- 'Der Browser fragt den [[DNS-Server]]. Das ist ein Computer im Internet. Er kennt die Namen von Webseiten. Er kennt auch die IP-Adressen dazu.',
+ 'Der Browser fragt den [[DNS-Server]]. Das ist ein Computer im Internet. Er kennt zum Namen die IP-Adresse. Das heißt [[Namens-Auflösung]].',
  'Die IP-Adresse ist 203.0.113.80. Jetzt kenne ich mein Ziel!',
  'Dort ist der [[Webserver]]. Das ist auch ein Computer. Auf ihm ist die Webseite gespeichert.',
  'Ich gehe zum Webserver. Ich bringe eine [[Anfrage]]. Sie bedeutet: Bitte schick mir die Webseite. Auf Englisch heißt sie Request.',
@@ -568,33 +575,33 @@ cafe:{frage:'Wie kommt eine Webseite zu dir?',kann:'holt Webseiten',
  ['Wo ist die Webseite gespeichert?',[['Auf dem Webserver','Richtig.'],['Auf dem Switch','Nein. Der Switch gibt Daten nur weiter.'],['Auf dem DNS-Server','Nein. Der DNS-Server kennt nur die IP-Adresse.']]],
  ['Du drückst Enter. Was passiert zuerst?',[['Der Browser fragt nach der IP-Adresse.','Richtig. Pako braucht zuerst die IP-Adresse.'],['Der Webserver schickt die Webseite.','Nein. Das passiert später. Pako braucht zuerst die IP-Adresse.'],['Du siehst die Webseite.','Nein. Das passiert am Ende.']]],
  ['Was ist die Antwort vom Webserver?',[['Die Webseite','Richtig.'],['Die Bitte um eine Webseite','Nein. Das ist die Anfrage.'],['Die IP-Adresse','Nein. Die IP-Adresse kommt vom DNS-Server.']]]],
- heft:['Der **DNS-Server** kennt die IP-Adresse von einer Webseite.','Der Browser schickt eine **Anfrage** an den Webserver. Anfrage heißt auf Englisch Request.','Der Webserver schickt die **Antwort**. Das ist die Webseite. Antwort heißt auf Englisch Response.'],
- schreib:'Wie kommt die Webseite zu dir? Schreibe 4 Sätze.',satz:['Zuerst tippe ich …','Dann fragt der Browser …','Dann schickt der Webserver …','Am Ende sehe ich …'],worte:['URL','DNS-Server','Webserver','Webseite']},
+ heft:['Der **DNS-Server** kennt die IP-Adresse von einer Webseite. Das heißt **Namens-Auflösung**.','Der Browser schickt eine **Anfrage** an den Webserver. Anfrage heißt auf Englisch Request.','Der Webserver schickt die **Antwort**. Das ist die Webseite. Antwort heißt auf Englisch Response.'],
+ schreib:'Wie kommt die Webseite zu dir? Schreibe 4 Sätze.',satz:['Zuerst tippe ich …','Dann fragt der Browser …','Dann schickt der Browser eine Anfrage an …','Am Ende sehe ich …'],worte:['URL','DNS-Server','Webserver','Webseite']},
 
 tresor:{ort:'Tresor-Raum',frage:'Kann unterwegs jemand mitlesen?',kann:'reist sicher',
  bruecke:'Unterwegs kann niemand mehr mitlesen. Aber weiß trotzdem jemand etwas über dich? Das lernst du im Studio.',
  dialog:[
- ['Weißt du es noch? Pako war beim Webserver. Was hat Pako gebracht?',[
+ ['Weißt du es noch? Pako war beim Webserver. Was hat Pako zuerst gebracht? Was hat Pako danach gebracht?',[
   ['Zuerst die Anfrage. Dann die Antwort.','Richtig. Die Antwort war die Webseite.'],
   ['Zuerst die Webseite. Dann die Anfrage.','Nein. Zuerst kommt die Anfrage. Dann kommt die Antwort.'],
   ['Immer nur die IP-Adresse','Nein. Zuerst kommt die Anfrage. Dann kommt die Antwort.']]],
  'Ich melde mich für den LAN-Abend an. Dafür brauche ich ein Passwort. Ist das sicher?',
- 'Lies den Anfang von der Adresse. Steht dort http? Oder steht dort https? Der Buchstabe s ist wichtig.',
- 'Hier steht [[HTTP]]. Das ist nicht sicher. Du kennst Post-Karten. Jeder kann eine Post-Karte lesen. So ist es auch bei HTTP.',
+ 'Lies den Anfang von der Adresse. Steht dort http? Oder steht dort https? Das sind Regeln für Anfrage und Antwort.',
+ '[[HTTP]] ist nicht sicher. Du kennst Post-Karten. Jeder kann eine Post-Karte lesen. So ist es auch bei HTTP.',
  'Kann jemand auch mein Passwort lesen?',
  'Ja. Bei HTTP kann jemand dein Passwort lesen. Nimm lieber [[HTTPS]]. HTTPS macht 2 Dinge.',
  'Nummer 1: Der Text ist [[verschlüsselt]]. Das bedeutet: Der Text ist in Geheim-Schrift. Unterwegs kann ihn niemand lesen.',
- 'Nummer 2: Der Webserver zeigt einen [[Ausweis]]. Der Browser prüft den Ausweis. So weiß er: Der Webserver ist echt.',
+ 'Nummer 2: Der Webserver zeigt einen [[Ausweis]]. Der Browser prüft den Ausweis. Das Prüfen heißt [[Authentifizierung]]. So erkennt er echte Webserver.',
  ['Ist jede Webseite mit https ehrlich?',[
-  ['Ja. Der Ausweis ist echt.','Nein. Auch Betrüger haben eigene Webseiten mit https. Der Ausweis sagt nur: Die Adresse ist echt.'],
-  ['Nein. Auch Betrüger haben https.','Richtig. Der Ausweis sagt nur: Die Adresse ist echt.']]],
+  ['Ja. Der Ausweis ist echt.','Nein. Auch Betrüger haben eigene Webseiten mit https. Der Ausweis sagt nur: Der Webserver gehört zu dieser Adresse.'],
+  ['Nein. Auch Betrüger haben https.','Richtig. Der Ausweis sagt nur: Der Webserver gehört zu dieser Adresse.']]],
  'Prüfe immer 2 Dinge. Steht dort https? Ist der Name richtig geschrieben?'],
  check:[
  ['Was stimmt bei HTTP?',[['Unterwegs kann jemand mitlesen.','Richtig. HTTP ist nicht sicher.'],['Niemand kann mitlesen.','Nein. Das stimmt nur bei HTTPS.'],['Das Passwort ist sicher.','Nein. Bei HTTP kann jemand das Passwort lesen.']]],
  ['Welche 2 Dinge macht HTTPS?',[['Text verschlüsseln und Ausweis prüfen','Richtig.'],['Schneller laden und Strom sparen','Nein. HTTPS verschlüsselt den Text. Und der Browser prüft den Ausweis.'],['WLAN machen und Kabel sparen','Nein. Das macht der Access Point.']]],
  ['Auf einer Webseite steht http. Du sollst dein Passwort tippen. Was machst du?',[['Ich tippe das Passwort nicht.','Richtig. HTTP ist nicht sicher.'],['Ich tippe es ganz schnell.','Nein. Auch dann kann jemand mitlesen.'],['Ich tippe es. Das s ist egal.','Nein. Das s ist wichtig. Ohne s kann jemand mitlesen.']]],
- ['Die richtige Webseite heißt www.dock.example. Welche Adresse ist falsch?',[['https://www.d0ck.example','Richtig. Dort ist eine Null. Dort muss ein o stehen.'],['https://www.dock.example','Nein. Diese Adresse ist richtig. Lies die andere Adresse genau.']]]],
- heft:['**HTTP** ist nicht sicher. Unterwegs kann jemand mitlesen.','**HTTPS** ist sicher. Der Text ist **verschlüsselt**.','Bei HTTPS prüft der Browser den **Ausweis** vom Webserver.'],
+ ['Die richtige Webseite heißt www.dock.example. Wo tippst du dein Passwort?',[['https://www.dock.example','Richtig. Dort steht https. Der Name ist auch richtig.'],['https://www.d0ck.example','Nein. Im Namen ist eine Null. Dort muss ein o stehen.'],['https://www.dock-login.example','Nein. Der Name ist anders. Das ist vielleicht eine fremde Webseite.']]]],
+ heft:['**HTTP** ist nicht sicher. Unterwegs kann jemand mitlesen.','**HTTPS** ist sicher. Der Text ist **verschlüsselt**.','Bei HTTPS prüft der Browser den Ausweis vom Webserver. Das heißt **Authentifizierung**.'],
  schreib:'Du willst ein Passwort tippen. Was prüfst du vorher? Schreibe 2 Sätze.',satz:['Ich prüfe, ob …','Ohne https …'],worte:['https','Passwort']},
 
 studio:{frage:'Weiß im Internet jemand, wer du bist?',kann:'kennt seine Spuren',
@@ -614,10 +621,11 @@ studio:{frage:'Weiß im Internet jemand, wer du bist?',kann:'kennt seine Spuren'
   ['Der Provider','Richtig. Er hat dem Haus die Nummer gegeben.'],
   ['Alle Menschen im Internet','Nein. Andere sehen nur die Nummer. Der Provider kennt das Haus.']]],
  'Manche Menschen drohen anderen im Chat. Das ist verboten. Die Polizei kann dann den Provider fragen.',
+ 'Passiert dir das? Mach ein Foto vom Chat. Geh dann zu einem Erwachsenen.',
  'Ich nehme den [[Inkognito-Modus]]. Dann sieht mich niemand!',
  'Nein, das stimmt nicht. Nur dein Gerät merkt sich nichts. Der Provider weiß es trotzdem. Die Webseite weiß es auch.',
  'Manchmal meldest du dich auf einer Webseite an. Dann weiß die Webseite: Das bist du.',
- '[[anonym]] bedeutet: Niemand kennt mich. Im Internet stimmt das meistens nicht. Ich bleibe im Internet immer fair.'],
+ 'Das Wort [[anonym]] bedeutet: Niemand kennt mich. Im Internet stimmt das meistens nicht. Ich bleibe im Internet immer fair.'],
  check:[
  ['Was macht der Inkognito-Modus?',[['Mein Gerät merkt sich keine Webseiten.','Richtig. Mehr macht der Inkognito-Modus nicht.'],['Niemand sieht mich im Internet.','Nein. Der Provider sieht trotzdem etwas. Die Webseite auch.'],['Ich habe keine IP-Adresse mehr.','Nein. Pako braucht die IP-Adresse immer.']]],
  ['Eine IP-Adresse gehört zu einem Haus. Wer kennt das Haus?',[['Der Provider','Richtig.'],['Der Access Point','Nein. Der Access Point macht nur WLAN.'],['Niemand','Doch. Der Provider kennt das Haus.']]],
@@ -638,13 +646,13 @@ dach:{frage:'Es gibt 7 Probleme. Findest du die Lösung?',
  'Ihr habt ein echtes Netzwerk gebaut. Das lerne ich in meiner Ausbildung. Vielleicht gefällt euch dieser Beruf auch.'],
  tickets:[
  ['12 PCs brauchen ein Kabel. Aber der Router hat nur 4 Anschlüsse. Was hilft?',[['Ein Switch','Richtig. Alle PCs kommen an den Switch. Der Switch kommt an den Router.'],['Ein Drucker','Nein. Der Drucker braucht auch einen Anschluss.'],['Ein DNS-Server','Nein. Er hat keine Anschlüsse für uns.']]],
- ['Alle PCs mit Kabel funktionieren. Aber kein Handy hat WLAN. Welches Gerät ist kaputt?',[['Der Access Point','Richtig. Er macht das WLAN.'],['Der Webserver','Nein. Er ist im Internet. Er macht kein WLAN.'],['Der Switch','Nein. Die PCs funktionieren. Also funktioniert der Switch.']]],
+ ['Alle PCs mit Kabel funktionieren. Aber kein Handy hat WLAN. Welches Gerät prüfst du?',[['Der Access Point','Richtig. Er macht das WLAN. Vielleicht hat er keinen Strom.'],['Der Webserver','Nein. Er ist im Internet. Er macht kein WLAN.'],['Der Switch','Nein. Die PCs funktionieren. Also funktioniert der Switch.']]],
  ['Der Drucker hat die Nummer 192.168.0.14. Die Konsole hat auch die Nummer 192.168.0.14. Was ist falsch?',[['Die Nummer gibt es 2 Mal.','Richtig. Ein Gerät braucht eine andere Nummer.'],['Die Nummer ist zu lang.','Nein. 4 Zahlen sind richtig.'],['Die Nummer ist zu kurz.','Nein. 4 Zahlen sind richtig.']]],
  ['Das Drucken im Haus geht. Aber niemand sieht Webseiten. Welches Gerät prüfst du zuerst?',[['Den Router','Richtig. Er verbindet das Haus mit dem Internet.'],['Den Switch','Nein. Das Drucken geht. Also funktioniert der Switch.'],['Den Drucker','Nein. Der Drucker funktioniert.']]],
  ['Du tippst den Namen von einer Webseite. Der Browser findet keine IP-Adresse dazu. Wer hilft dem Browser sonst?',[['Der DNS-Server','Richtig. Er kennt die IP-Adressen. Prüfe auch den Namen. Vielleicht ist er falsch.'],['Der Access Point','Nein. Er macht nur WLAN.'],['Der Drucker','Nein. Er druckt nur.']]],
  ['Auf einer Webseite steht http. Mila soll dort ihr Passwort tippen. Was sagst du?',[['Mach das nicht.','Richtig. HTTP ist nicht sicher.'],['Nimm den Inkognito-Modus.','Nein. Das hilft nur auf deinem Gerät. Unterwegs kann trotzdem jemand mitlesen.'],['Tippe ganz schnell.','Nein. Auch dann kann jemand mitlesen.']]],
  ['Jemand droht einem anderen im Chat. Er sagt: Ich bin im WLAN. Niemand kennt mich. Stimmt das?',[['Nein. Es gibt Spuren.','Richtig. Drohen ist verboten. Mach ein Foto vom Chat. Hol einen Erwachsenen.'],['Ja. Im WLAN sieht ihn niemand.','Nein. Auch im WLAN gibt es Spuren.'],['Ja, mit einem falschen Namen.','Nein. Es gibt trotzdem Spuren.']]]],
- heft:['**Im Haus mit Kabel:** Switch','**Im Haus ohne Kabel:** Access Point','**Ins Internet:** Router','**IP-Adresse von Webseiten:** DNS-Server','**Sicher im Internet:** HTTPS'],
+ heft:['**Im Haus mit Kabel:** Switch','**Im Haus ohne Kabel:** Access Point','**Nummer von einem Gerät:** IP-Adresse','**Ins Internet:** Router','**IP-Adresse von Webseiten:** DNS-Server','**Sicher im Internet:** HTTPS','**Spuren im Internet:** Du bist nicht anonym.'],
  schreib:'Denk dir ein Problem im Netzwerk aus. Eine andere Person soll die Lösung finden.',satz:['… funktioniert nicht.','… funktioniert.'],worte:['Switch','Router']}
 };
 /* Texte in den Aufgaben: links Alltagssprache, rechts Leichte Sprache */
@@ -687,13 +695,13 @@ const WORTE_L={
 'Schau ganz vorne: Da fehlt das s. Unterwegs könnte jemand dein Passwort lesen.':'Nein. Dort steht nur http. Das s fehlt. Jemand kann dein Passwort lesen.',
 'Richtig. Mit https ist der Inhalt verschlüsselt, und der Name stimmt.':'Richtig. Dort steht https. Der Name ist auch richtig.','Doch, hier passt alles: Vorne steht https, und der Name ist richtig geschrieben.':'Doch, das ist gut. Dort steht https. Der Name ist auch richtig.',
 'Gut aufgepasst. Da steht eine Null statt eines o. Das ist eine fremde Seite.':'Richtig. Im Namen ist eine Null. Dort muss ein o stehen. Das ist die falsche Webseite.','Lies den Namen genau. Im Wort dock steht eine Null statt eines o.':'Nein. Im Namen ist eine Null. Dort muss ein o stehen. Das ist die falsche Webseite.',
-'Du willst nur lesen, wann der LAN-Abend beginnt.':'Du willst nur etwas lesen.','Richtig. Du gibst nichts Geheimes ein. Mit https wäre es trotzdem besser.':'Richtig. Du tippst nichts Geheimes. Aber https ist immer besser.','Hier geht es ausnahmsweise. Du liest nur und gibst nichts Geheimes ein.':'Doch, das ist gut. Du liest nur. Du tippst nichts Geheimes.','Nächste Adresse':'Nächste Aufgabe',
+'Du willst nur lesen, wann der LAN-Abend beginnt.':'Du willst nur etwas lesen.','Das geht. Du gibst nichts Geheimes ein. Mit https wäre es trotzdem besser.':'Das geht. Du tippst nichts Geheimes. Aber https ist immer besser.','Vorsichtig sein ist immer gut, https ist besser. Weil du hier nur liest, ginge es aber.':'Du bist vorsichtig. Das ist gut. https ist immer besser. Aber nur lesen geht hier auch.','Nächste Adresse':'Nächste Aufgabe',
 'Spuren-Simulator: Wer sieht was?':'Wer weiß etwas über dich?','Du schreibst im WLAN vom Dock auf einer Webseite den Kommentar „Bin am Freitag da“. Probier die Schalter aus.':'Du schreibst auf einer Webseite: Bin am Freitag da. Klick auf die Kästchen. Was ändert sich?',
 'HTTPS benutzen':'Mit HTTPS','Inkognito-Fenster':'Mit Inkognito-Modus','Mit Konto eingeloggt':'Ich bin angemeldet',
 'Kein Verlauf gespeichert':'Dein Handy merkt sich nichts.','Verlauf: www.dock.example':'Dein Handy merkt sich: www.dock.example',
 'Dein Handy war auf www.dock.example.':'Es weiß: Dein Handy war bei www.dock.example.','Das Dock war auf www.dock.example.':'Er weiß: Jemand im Dock war bei www.dock.example.',
 'Inhalt: verschlossen':'Der Text ist in Geheim-Schrift.','Inhalt: lesbar':'Der Text ist nicht geschützt.','Besuch von der IP-Adresse vom Dock.':'Sie kennt die IP-Adresse vom Dock.','Konto: shadow07':'Sie weiß: Das ist shadow07.','Konto: keins':'Sie kennt keinen Namen.',
-'Unterwegs soll niemand den Inhalt lesen.':'Unterwegs kann niemand den Text lesen.','Auf dem Handy soll kein Verlauf bleiben.':'Das Handy merkt sich nichts.','Es sollen so wenig Spuren bleiben wie möglich.':'Es gibt sehr wenige Spuren.',
+'Unterwegs soll niemand den Inhalt lesen.':'Unterwegs soll niemand den Text lesen.','Auf dem Handy soll kein Verlauf bleiben.':'Das Handy soll sich nichts merken.','Es sollen so wenig Spuren bleiben wie möglich.':'Es soll nur wenige Spuren geben.',
 'Weniger geht nicht. Bist du jetzt unsichtbar?':'Jetzt gibt es wenige Spuren. Bist du anonym?','Ja, komplett':'Ja','Nein, es bleiben Spuren':'Nein, es gibt noch Spuren',
 'Richtig. Das Netz im Dock, der Provider und die Webseite wissen immer noch etwas. Du bist nur scheinbar anonym.':'Richtig. Der Provider weiß noch etwas. Die Webseite weiß auch etwas. Du bist nicht anonym.','Lies noch einmal, was der Provider und die Webseite sehen.':'Nein. Lies noch einmal: Was weiß der Provider? Was weiß die Webseite?',
 'Zum Check':'Zu den Fragen',
@@ -741,7 +749,7 @@ tresor:[
 ['Was bedeutet „verschlüsselt“?',[['Unterwegs kann es niemand lesen.','Richtig. Nur der Empfänger kann es lesen.'],['Es wurde gelöscht.','Nein, es ist noch da. Aber nur der Empfänger kann es lesen.'],['Es wurde ausgedruckt.','Nein. Verschlüsselt heißt: Nur der Empfänger kann es lesen.']]],
 ['Was prüft der Browser beim Ausweis?',[['Ob der Webserver zu dieser Adresse gehört','Richtig. Mehr sagt der Ausweis nicht.'],['Ob die Leute dahinter ehrlich sind','Das kann der Browser nicht wissen.'],['Ob du alt genug bist','Es geht um den Ausweis vom Webserver, nicht um deinen.']]],
 ['Ein Shop hat https, aber einen seltsamen Namen und viel zu billige Handys. Was machst du?',[['Ich kaufe dort nicht.','Richtig. Auch Betrüger können https haben.'],['Ich kaufe, denn da steht ja https.','Vorsicht. https sagt nichts darüber, ob der Shop ehrlich ist.'],['Ich melde mich mal mit meinem Passwort an.','Lieber nicht. Dann haben Betrüger vielleicht dein Passwort.']]],
-['Du liest auf einer Seite mit http nur das Wetter. Ist das ein Problem?',[['Nein, du gibst nichts Geheimes ein.','Richtig. Bei Passwörtern wäre es anders.'],['Ja, das ist verboten.','Nein, verboten ist es nicht. Du gibst ja nichts Geheimes ein.'],['Ja, dein PC geht davon kaputt.','Nein. Gefährlich wird es, wenn du etwas Geheimes eingibst.']]],
+['Du bist auf einer Seite mit http. Was gilt dort?',[['Lesen geht, aber ich gebe nichts Geheimes ein.','Richtig. Besser ist trotzdem immer eine Seite mit https.'],['Ich kann ruhig mein Passwort eingeben.','Lieber nicht. Unterwegs könnte jemand mitlesen.'],['Schon das Lesen ist verboten.','Nein, verboten ist es nicht. Gib dort nur nichts Geheimes ein.']]],
 ['Wo siehst du, ob eine Seite HTTPS benutzt?',[['Vorne in der Adresse','Richtig. Manchmal musst du erst in die Adresse klicken.'],['An der Farbe der Seite','Die Farbe sagt nichts aus. Schau vorne in die Adresse.'],['An der Größe der Bilder','Die Bilder sagen nichts aus. Schau vorne in die Adresse.']]]],
 studio:[
 ['Du bist auf einer Webseite nicht eingeloggt. Was sieht sie trotzdem?',[['Die IP-Adresse vom Haus','Richtig. Die braucht sie, um zu antworten.'],['Deinen echten Namen','Den kennt sie nur, wenn du ihn verrätst.'],['Gar nichts','Doch. Ohne IP-Adresse könnte sie nicht antworten.']]],
@@ -765,7 +773,7 @@ buero:[
 ['Was ist die größte Zahl in einer IP-Adresse?',[['255','Richtig.'],['100','Nein. Die größte Zahl ist 255.'],['999','Nein. Die größte Zahl ist 255.']]],
 ['Wie viele Zahlen hat eine IP-Adresse?',[['4 Zahlen','Richtig. Dazwischen sind Punkte.'],['3 Zahlen','Nein. Es sind 4 Zahlen.'],['10 Zahlen','Nein. Es sind 4 Zahlen.']]],
 ['PC 1 schickt etwas an den Drucker. Wer ist der Empfänger?',[['Der Drucker','Richtig. Pako soll zum Drucker.'],['PC 1','Nein. PC 1 ist der Absender.'],['Der Switch','Nein. Der Switch gibt nur weiter.']]],
-['Welche IP-Adresse ist falsch?',[['192.168.0.256','Richtig. 256 ist zu groß.'],['192.168.0.1','Nein. Diese Adresse ist richtig.'],['192.168.0.99','Nein. Diese Adresse ist richtig.']]]],
+['Welche IP-Adresse kann es nicht geben?',[['192.168.0.256','Richtig. 256 ist zu groß.'],['192.168.0.1','Nein. Diese Adresse ist in Ordnung.'],['192.168.0.99','Nein. Diese Adresse ist in Ordnung.']]]],
 eingang:[
 ['Welches Gerät ist der Weg ins Internet?',[['Der Router','Richtig.'],['Der Switch','Nein. Der Switch verbindet nur im Haus.'],['Der Access Point','Nein. Der Access Point macht WLAN im Haus.']]],
 ['Du siehst ein Video aus dem Internet. Durch welches Gerät kommt das Video ins Haus?',[['Durch den Router','Richtig.'],['Durch den Drucker','Nein. Der Drucker druckt nur.'],['Durch die Konsole','Nein. Das Video kommt durch den Router.']]],
@@ -783,9 +791,9 @@ cafe:[
 tresor:[
 ['Was bedeutet das S bei HTTPS?',[['Sicher','Richtig.'],['Schnell','Nein. S bedeutet: sicher.'],['Switch','Nein. S bedeutet: sicher.']]],
 ['Ein Text ist verschlüsselt. Was bedeutet das?',[['Nur der Empfänger kann den Text lesen.','Richtig.'],['Der Text ist weg.','Nein. Der Text ist da. Er ist in Geheim-Schrift.'],['Der Text ist gedruckt.','Nein. Der Text ist in Geheim-Schrift.']]],
-['Der Browser prüft den Ausweis vom Webserver. Was weiß der Browser dann?',[['Die Adresse ist echt.','Richtig. Mehr weiß der Browser nicht.'],['Die Menschen dort sind ehrlich.','Nein. Das weiß der Browser nicht.'],['Du bist 18 Jahre alt.','Nein. Es ist der Ausweis vom Webserver.']]],
+['Der Browser prüft den Ausweis vom Webserver. Was weiß der Browser dann?',[['Der Webserver gehört zu dieser Adresse.','Richtig. Mehr weiß der Browser nicht.'],['Die Menschen dort sind ehrlich.','Nein. Das weiß der Browser nicht.'],['Du bist 18 Jahre alt.','Nein. Es ist der Ausweis vom Webserver.']]],
 ['Ein Shop hat https. Aber der Name ist komisch. Die Handys sind viel zu billig. Was machst du?',[['Ich kaufe dort nichts.','Richtig. Auch Betrüger haben https.'],['Ich kaufe dort. Dort steht https.','Nein. Auch Betrüger haben https.'],['Ich tippe dort mein Passwort.','Nein. Betrüger bekommen dann dein Passwort.']]],
-['Du liest eine Webseite mit http. Du tippst nichts Geheimes. Ist das schlimm?',[['Nein. Ich lese nur.','Richtig. Aber tippe dort kein Passwort.'],['Ja. Das ist verboten.','Nein. Lesen ist erlaubt.'],['Ja. Der PC geht kaputt.','Nein. Der PC geht nicht kaputt.']]],
+['Du bist auf einer Webseite mit http. Was ist richtig?',[['Ich lese dort nur. Ich tippe nichts Geheimes.','Richtig. Aber https ist immer besser.'],['Ich tippe dort mein Passwort.','Nein. Unterwegs kann jemand mitlesen.'],['Lesen ist verboten.','Nein. Lesen ist erlaubt. Tippe dort aber kein Passwort.']]],
 ['Wo steht http oder https?',[['Am Anfang von der Adresse','Richtig. Manchmal musst du zuerst auf die Adresse klicken.'],['Unten auf der Webseite','Nein. Es steht am Anfang von der Adresse.'],['In den Bildern','Nein. Es steht am Anfang von der Adresse.']]]],
 studio:[
 ['Du bist nicht angemeldet. Was sieht die Webseite trotzdem?',[['Die IP-Adresse vom Haus','Richtig.'],['Meinen echten Namen','Nein. Die Webseite sieht nur die IP-Adresse.'],['Nichts','Doch. Die Webseite sieht die IP-Adresse.']]],
@@ -808,19 +816,19 @@ buero:{n:{auf:'Kann es diese IP-Adresse geben? Schreib ja oder nein.',kopf:['IP-
 eingang:{bild:'eingang',n:{auf:'Verbinde die Geräte zu einem Netzwerkplan. Kabel ist eine gerade Linie, WLAN eine gepunktete.',muster:'Zuerst geht Pako vom Handy zum Access Point. Dann kommt er zum Switch und zum Router. Durch den Router kommt er ins Internet.'},
  l:{auf:'Verbinde die Geräte. Male für Kabel eine Linie. Male für WLAN Punkte.',muster:'Das Handy ist verbunden mit dem Access Point. Der Router ist verbunden mit dem Internet.'}},
 cafe:{n:{auf:'Was passiert zuerst, was danach? Schreib die Zahlen 1 bis 6 dazu.',kopf:['Schritt','Zahl'],zeilen:[['Der Webserver schickt die Antwort: die Webseite.','5'],['Ich tippe die URL ein und drücke Enter.','1'],['Der DNS-Server schickt die IP-Adresse.','3'],['Der Browser zeigt die Webseite an.','6'],['Der Browser fragt den DNS-Server nach der IP-Adresse.','2'],['Der Browser schickt dem Webserver eine Anfrage.','4']],muster:'Zuerst tippe ich die URL ein. Dann fragt der Browser den DNS-Server nach der IP-Adresse. Danach schickt er eine Anfrage an den Webserver. Am Ende kommt die Antwort, und der Browser zeigt die Webseite an.'},
- l:{auf:'Was passiert zuerst? Was passiert dann? Schreibe die Zahlen 1 bis 6.',kopf:['Das passiert','Zahl'],zeilen:[['Der Webserver schickt die Webseite.','5'],['Ich tippe die URL. Ich drücke Enter.','1'],['Der DNS-Server schickt die IP-Adresse.','3'],['Der Browser zeigt die Webseite.','6'],['Der Browser fragt den DNS-Server.','2'],['Der Browser schickt eine Anfrage an den Webserver.','4']],muster:'Zuerst tippe ich die URL. Dann fragt der Browser den DNS-Server. Dann schickt der Webserver die Webseite. Am Ende sehe ich die Webseite.'}},
+ l:{auf:'Was passiert zuerst? Was passiert dann? Schreibe die Zahlen 1 bis 6.',kopf:['Das passiert','Zahl'],zeilen:[['Der Webserver schickt die Webseite.','5'],['Ich tippe die URL. Ich drücke Enter.','1'],['Der DNS-Server schickt die IP-Adresse.','3'],['Der Browser zeigt die Webseite.','6'],['Der Browser fragt den DNS-Server.','2'],['Der Browser schickt eine Anfrage an den Webserver.','4']],muster:'Zuerst tippe ich die URL. Dann fragt der Browser den DNS-Server. Dann schickt der Browser eine Anfrage an den Webserver. Am Ende sehe ich die Webseite.'}},
 tresor:{n:{auf:'Würdest du hier dein Passwort eingeben? Die echte Seite heißt www.dock.example.',kopf:['Adresse','ja oder nein? Warum?'],zeilen:[['http://www.dock.example','nein, das s fehlt'],['https://www.dock.example','ja, https und Name stimmen'],['https://www.d0ck.example','nein, Null statt eines o'],['http://www.dock-gewinn.example','nein, kein s und falscher Name']],muster:'Schau zuerst, ob vorne https steht. Ohne https kann unterwegs jemand dein Passwort lesen. Prüfe auch, ob die Adresse richtig geschrieben ist.'},
- l:{auf:'Die richtige Webseite heißt www.dock.example. Tippst du hier dein Passwort? Schreibe: ja oder nein.',kopf:['Adresse','ja oder nein?'],zeilen:[['http://www.dock.example','nein, das s fehlt'],['https://www.dock.example','ja'],['https://www.d0ck.example','nein, der Name ist falsch'],['http://www.dock-gewinn.example','nein, das s fehlt']],muster:'Ich prüfe, ob dort https steht. Ohne https kann jemand mein Passwort lesen.'}},
+ l:{auf:'Die richtige Webseite heißt www.dock.example. Tippst du hier dein Passwort? Schreibe: ja oder nein.',kopf:['Adresse','ja oder nein?'],zeilen:[['http://www.dock.example','nein, das s fehlt'],['https://www.dock.example','ja'],['https://www.d0ck.example','nein, der Name ist falsch'],['http://www.dock-gewinn.example','nein, das s fehlt und der Name ist falsch']],muster:'Ich prüfe, ob dort https steht. Ohne https kann jemand mein Passwort lesen.'}},
 studio:{n:{auf:'Richtig oder falsch?',kopf:['Aussage','richtig oder falsch?'],zeilen:[['Der Provider kennt das Haus zu einer IP-Adresse.','richtig'],['Der Inkognito-Modus macht dich im Internet unsichtbar.','falsch'],['Wenn ich mich einlogge, weiß die Webseite, wer da ist.','richtig'],['Mit einem Nickname bin ich ganz anonym.','falsch'],['HTTPS schützt den Inhalt auf dem Weg.','richtig']],muster:'Das stimmt nicht ganz, denn du hinterlässt Spuren wie die IP-Adresse. Der Provider weiß, zu welchem Haus sie gehört. Du bist also nur scheinbar anonym.'},
  l:{auf:'Stimmt das? Schreibe: ja oder nein.',kopf:['Satz','ja oder nein?'],zeilen:[['Der Provider kennt das Haus zu einer IP-Adresse.','ja'],['Mit dem Inkognito-Modus sieht mich niemand.','nein'],['Ich melde mich an. Dann kennt mich die Webseite.','ja'],['Ich habe einen falschen Namen. Dann bin ich anonym.','nein'],['Mit HTTPS kann unterwegs niemand mitlesen.','ja']],muster:'Das stimmt nicht. Denn es gibt Spuren. Der Provider kennt das Haus zu der IP-Adresse.'}},
-dach:{n:{auf:'Welches Gerät oder welcher Dienst ist schuld?',kopf:['Störung','Ursache'],zeilen:[['PCs mit Kabel laufen, aber kein Handy hat WLAN.','Access Point'],['Drucken geht, aber keine Webseite lädt.','Router'],['Der Router hat nur vier Buchsen für zwölf PCs.','Es fehlt ein Switch.'],['Der Browser findet zum Namen keine IP-Adresse.','DNS-Server'],['Zwei Geräte stören sich, beide haben die 14.','doppelte IP-Adresse']],muster:'Zum Beispiel: Im Dock geht das WLAN nicht. Aber der PC mit Kabel funktioniert. Ursache: der Access Point.'},
- l:{auf:'Welches Gerät ist kaputt? Oder was fehlt?',kopf:['Problem','Lösung'],zeilen:[['Kein Handy hat WLAN. PCs mit Kabel gehen.','Access Point'],['Drucken geht. Webseiten gehen nicht.','Router'],['12 PCs brauchen ein Kabel. Der Router hat nur 4 Anschlüsse.','Es fehlt ein Switch.'],['Der Browser findet keine IP-Adresse zu einem Namen.','DNS-Server'],['2 Geräte haben die Nummer 14.','1 Gerät braucht eine neue Nummer.']],muster:'Zum Beispiel: Das WLAN funktioniert nicht. Der PC mit Kabel funktioniert. Lösung: Der Access Point ist kaputt.'}}
+dach:{n:{auf:'Was ist die Ursache der Störung?',kopf:['Störung','Ursache'],zeilen:[['PCs mit Kabel laufen, aber kein Handy hat WLAN.','Access Point'],['Drucken geht, aber keine Webseite lädt.','Router'],['Der Router hat nur vier Buchsen für zwölf PCs.','Es fehlt ein Switch.'],['Der Browser findet zum Namen keine IP-Adresse.','DNS-Server'],['Zwei Geräte stören sich, beide haben die 14.','doppelte IP-Adresse']],muster:'Zum Beispiel: Im Dock geht das WLAN nicht. Aber der PC mit Kabel funktioniert. Ursache: der Access Point.'},
+ l:{auf:'Woran liegt das Problem?',kopf:['Problem','Daran liegt es'],zeilen:[['Kein Handy hat WLAN. PCs mit Kabel gehen.','Access Point'],['Drucken geht. Webseiten gehen nicht.','Router'],['12 PCs brauchen ein Kabel. Der Router hat nur 4 Anschlüsse.','Es fehlt ein Switch.'],['Der Browser findet keine IP-Adresse zu einem Namen.','DNS-Server'],['2 Geräte haben Probleme. Beide haben die Nummer 14.','Die Nummer ist doppelt.']],muster:'Zum Beispiel: Das WLAN funktioniert nicht. Der PC mit Kabel funktioniert. Lösung: Der Access Point ist kaputt.'}}
 };
 /* Passwort für die Lehrkräfte-Seite. Es hält nur Neugierige ab: Wer den Quelltext liest, findet es. */
 const PASSWORT='9';
 /* ===== Beide Fassungen zusammensetzen ===== */
 const RAUM_N=RAUM,LEXIKON_N=LEXIKON;
-const zeilen=s=>s.replace(/([.!?:]) (?=[A-ZÄÖÜ„0-9…])/g,'$1\n').replace(/(\b[0-9]\.|spricht man es:|Zum Beispiel:|Das bedeutet:)\n/g,'$1 ');
+const zeilen=s=>s.replace(/([.!?:]) (?=[A-ZÄÖÜ„0-9…])/g,'$1\n').replace(/(\b[0-9]\.|spricht man es:|Nummer \d:|Zum Beispiel:|Das bedeutet:)\n/g,'$1 ');
 for(const k in LEXIKON_L)LEXIKON_L[k]=zeilen(LEXIKON_L[k]);
 const WL=Object.entries(WORTE_L).map(([a,b])=>[a,zeilen(b)]).sort((a,b)=>b[0].length-a[0].length);
 const RAUM_L=RAUM_N.map(r=>{const l=LEICHT[r.id],
@@ -1139,9 +1147,9 @@ eingang(){const VOR={sw:['sw','Switch',44,34],p1:['pc','PC 1',15,14],p2:['pc','P
 cafe(){const S=['Ich tippe die URL ein und drücke Enter.','Der Browser fragt den DNS-Server nach der IP-Adresse.','Der DNS-Server schickt die IP-Adresse.','Der Browser schickt dem Webserver eine Anfrage.','Der Webserver schickt die Antwort: die Webseite.','Der Browser zeigt die Webseite an.'].map(t=>ueb(t).replace(/\n/g,' ')),Z=['c2','c3','c4','c5','c6','c9'],H=['Noch ist nichts passiert. Was machst du als Erstes?','Der Browser kennt nur den Namen. Wen fragt er?','Der DNS-Server wurde gefragt. Was macht er?','Jetzt kennt der Browser die IP-Adresse. Was macht er damit?','Der Webserver hat die Anfrage bekommen. Was macht er?','Die Webseite ist angekommen. Was fehlt noch?'].map(ueb);let n=0;const o=misch(S);B.set(SZ.c0());
   labRahmen(`<h3>Bring die sechs Schritte in die richtige Reihenfolge</h3><p id="hz"></p><div class="wahl">${o.map(t=>`<button class="kn" data-s="${S.indexOf(t)}">${t}</button>`).join('')}</div><p class="meld" role="status"></p>`);$('hz').textContent=H[0];hilfe(()=>leucht($('feld').querySelector(`[data-s="${n}"]`)));
   for(const b of $('feld').querySelectorAll('[data-s]'))b.onclick=()=>{const m=$('feld').querySelector('.meld');if(+b.dataset.s!==n){m.textContent=ueb('Das kommt noch nicht.')+' '+H[n];daneben();return}b.classList.add('ja');b.disabled=true;b.style.opacity=1;b.textContent=`${n+1}. ${S[n]}`;B.set(SZ[Z[n]]());n++;fehl=0;if(n<6)$('tipp').hidden=true;m.textContent='';$('hz').textContent=H[n]||ueb('Geschafft. Das alles passiert oft in weniger als einer Sekunde.');if(n===6)labFertig()}},
-tresor(){const F=[['http://www.dock.example','Du sollst dein Passwort eingeben.',0,'Richtig, lieber nicht. HTTP ist wie eine Postkarte. Das Passwort könnte unterwegs jemand lesen.','Schau ganz vorne: Da fehlt das s. Unterwegs könnte jemand dein Passwort lesen.'],['https://www.dock.example','Du sollst dein Passwort eingeben.',1,'Richtig. Mit https ist der Inhalt verschlüsselt, und der Name stimmt.','Doch, hier passt alles: Vorne steht https, und der Name ist richtig geschrieben.'],['https://www.d0ck.example','Du sollst dein Passwort eingeben.',0,'Gut aufgepasst. Da steht eine Null statt eines o. Das ist eine fremde Seite.','Lies den Namen genau. Im Wort dock steht eine Null statt eines o.'],['http://www.dock.example','Du willst nur lesen, wann der LAN-Abend beginnt.',1,'Richtig. Du gibst nichts Geheimes ein. Mit https wäre es trotzdem besser.','Hier geht es ausnahmsweise. Du liest nur und gibst nichts Geheimes ein.']];let nr=0;
+tresor(){const F=[['http://www.dock.example','Du sollst dein Passwort eingeben.',0,'Richtig, lieber nicht. HTTP ist wie eine Postkarte. Das Passwort könnte unterwegs jemand lesen.','Schau ganz vorne: Da fehlt das s. Unterwegs könnte jemand dein Passwort lesen.'],['https://www.dock.example','Du sollst dein Passwort eingeben.',1,'Richtig. Mit https ist der Inhalt verschlüsselt, und der Name stimmt.','Doch, hier passt alles: Vorne steht https, und der Name ist richtig geschrieben.'],['https://www.d0ck.example','Du sollst dein Passwort eingeben.',0,'Gut aufgepasst. Da steht eine Null statt eines o. Das ist eine fremde Seite.','Lies den Namen genau. Im Wort dock steht eine Null statt eines o.'],['http://www.dock.example','Du willst nur lesen, wann der LAN-Abend beginnt.',2,'Das geht. Du gibst nichts Geheimes ein. Mit https wäre es trotzdem besser.','Vorsichtig sein ist immer gut, https ist besser. Weil du hier nur liest, ginge es aber.']];let nr=0;
   const auf=()=>{const[u,t,ok,ja,ne]=F[nr];B.set([...zeile(0,24,u,'weiss'),T('t0',50,64,ueb(t).replace(/\n/g,' '),24,{c:'gelb'})]);labRahmen(`<h3>Adresse prüfen: ${nr+1} von ${F.length}</h3><p>${t}${st.leicht?'<br>':' '}Schau dir die Adresse genau an.</p><div class="wahl"><button class="kn" data-o="1">Das ist in Ordnung</button><button class="kn" data-o="0">Lieber nicht</button></div><p class="meld" role="status"></p>`);
-    for(const b of $('feld').querySelectorAll('[data-o]'))b.onclick=()=>{const g=+b.dataset.o===ok;b.classList.add(g?'ja':'nein');b.disabled=true;sag(g?ja:ne);if(!g)return;for(const c of $('feld').querySelectorAll('[data-o]'))c.disabled=true;
+    for(const b of $('feld').querySelectorAll('[data-o]'))b.onclick=()=>{const g=ok===2||+b.dataset.o===ok;b.classList.add(g?'ja':'nein');b.disabled=true;sag(ok===2?(+b.dataset.o?ja:ne):g?ja:ne);if(!g)return;for(const c of $('feld').querySelectorAll('[data-o]'))c.disabled=true;
       const s=u.startsWith('https');B.set([...zeile(0,14,u,nr===3?'gelb':ok?'gruen':'rot'),L('la','se'),N('la','laptop',16,60,'Browser'),N('se','server',84,60,u.includes('d0')?'fremde Seite':'Webserver','',{c:u.includes('d0')?'rot':'blau'}),...(nr===2?[]:[P(['la','se'],s?'verschlüsselt':nr?'Wann geht es los?':'Passwort: pizza123',{c:s?'gruen':nr?'gelb':'rot',auf:!s})])]);
       if(nr===F.length-1)return labFertig();const w=$('wei');w.disabled=false;w.textContent=ueb('Nächste Adresse');w.onclick=()=>{nr++;auf()}}};auf()},
 studio(){const s={h:false,i:false,l:true},auf=[false,false,false];
