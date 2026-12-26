@@ -38,8 +38,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .job{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;padding:5px 14px;line-height:1.35;border-radius:12px;background:var(--tief);border:2px solid transparent}
 .job:hover{border-color:var(--ink)}.job.neu{border-color:var(--blau)}.job b{font-weight:600}.job small{color:var(--leise);font-size:.86em;grid-column:1}.job .st{grid-row:1/3;grid-column:2;align-self:center}.job:disabled{opacity:.5;cursor:default}.job:disabled:hover{border-color:transparent}
 .st{display:inline-flex;gap:3px}.st svg{width:20px;height:20px;fill:#3a434f}.st svg.an{fill:var(--gelb)}
-#weiter{width:100%}.hinw{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:var(--gelb);margin-bottom:12px}.hinw button{text-decoration:underline;text-underline-offset:3px}.wdh{color:var(--blau);font-weight:600}
-#unten{gap:7px}#unten .kn{padding:8px 11px;font-size:.92em}
+#weiter{width:100%}#fe{width:min(1060px,calc(100vw - 32px));max-height:94vh;padding:0;overflow:auto;background:var(--bg)}#fe[open]{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#feh{overflow:hidden;border-radius:16px 0 0 16px}#feh svg{display:block;width:100%;height:auto;overflow:visible}#fex{padding:28px;display:grid;gap:14px;align-content:center;justify-items:start}#fex h2{font-size:1.9em}#fes .st svg{width:52px;height:52px}#fes svg.an{animation:hopp .6s both}#fes svg:nth-child(1){animation-delay:1.9s}#fes svg:nth-child(2){animation-delay:2.1s}#fes svg:nth-child(3){animation-delay:2.3s}@keyframes hopp{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:none}}#fez{color:var(--leise)}#fe .birne{animation:blink 1.6s infinite alternate}@keyframes blink{to{opacity:.35}}
+#eg[open]{display:grid;gap:14px}#egb{border-radius:12px;overflow:hidden;background:var(--bg);height:250px;display:grid;place-items:center}#egb svg.gross1{width:100%;height:100%}#egb .rede{padding:16px;width:100%;align-items:center}#egp{min-height:4.5em}.leicht #egp,.leicht #fep{white-space:pre-line}#egk{justify-content:space-between}#egn{color:var(--leise)}#egx{text-decoration:underline;text-underline-offset:3px;color:var(--leise)}
+.leucht{animation:leucht .8s 3}@keyframes leucht{50%{box-shadow:0 0 0 5px var(--gelb)}}.leucht{outline:3px solid var(--gelb);outline-offset:3px}#buehne .ring{fill:none;stroke:var(--gelb);stroke-width:6;animation:ring .8s 3}@keyframes ring{50%{opacity:.15}}
+.nochmal{display:inline-flex;gap:8px;align-items:center}.nochmal svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.nochmal em{font-style:normal}#tipp{margin-right:auto}
+.plan .meld{background:var(--bg);border-radius:12px;padding:10px 14px;min-height:0}.plan .stand{color:var(--leise)}
+.hinw{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:var(--gelb);margin-bottom:12px}.hinw button{text-decoration:underline;text-underline-offset:3px}.wdh{color:var(--blau);font-weight:600}
+#unten{gap:7px}#unten .kn{padding:8px 11px;font-size:.92em}#oben{gap:8px;flex-wrap:nowrap}#oben h1{flex:1;white-space:nowrap}#oben .kn{white-space:nowrap}#hilf{width:46px;padding:0;font-weight:650}#neu button{min-height:32px}
 .stufe{display:grid;gap:6px}.stufe div:first-child{display:flex;justify-content:space-between;gap:12px}.balk{height:12px;border-radius:6px;background:var(--tief);overflow:hidden}.balk i{display:block;height:100%;background:var(--gelb);border-radius:6px;transition:width .8s}
 .reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @media(max-width:820px){#hub{grid-template-columns:minmax(0,1fr);}#haus{position:relative;height:auto;aspect-ratio:9/7;padding:8px 8px 0}.raum text{display:none}#neu{position:static;width:auto;padding:0 16px 24px}#auf{justify-content:start}}
@@ -47,13 +52,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <main id="hub">
   <div id="haus"></div>
   <div id="auf">
-    <div class="reihe" style="justify-content:space-between"><h1>Das Dock</h1><button class="kn" data-leicht>Leichte Sprache</button></div>
+    <div class="reihe" id="oben"><h1>Das Dock</h1><button class="kn" data-leicht>Leichte Sprache</button><button class="kn" id="hilf" aria-label="Hilfe: So geht das Spiel" title="Hilfe">?</button></div>
     <button class="kn haupt" id="weiter" hidden></button><p id="intro" data-l="Das Netzwerk im Jugend-Zentrum ist kaputt. Am Freitag ist LAN-Abend. Hilf Pako auf dem Weg ins Internet!">Das Netz im Jugendzentrum ist tot, und am Freitag ist LAN-Abend. Bring das Datenpaket Pako Raum für Raum ins Internet und zurück.</p>
     <div class="stufe"><div><b id="rang"></b><span id="xp"></span></div><div class="balk"><i id="xpb"></i></div></div>
     <ol id="jobs"></ol>
     <div class="reihe" id="unten"><button class="kn" id="neusp">Neues Spiel</button><button class="kn" data-sp>Spielstand</button><button class="kn" data-lex="">Lexikon</button><button class="kn" data-gross>Große Schrift</button></div>
   </div>
-  <div id="neu"><button data-geh="lehrkraft">Lehrkräfte</button><span>Version vom 26.12.2026, 01:06:18</span><button id="neuk">Neueste Version laden</button><p id="neum" role="status"></p></div>
+  <div id="neu"><button data-geh="lehrkraft">Lehrkräfte</button><span>Version vom 26.12.2026, 01:27:32</span><button id="neuk">Neueste Version laden</button><button id="app" hidden>Als App speichern</button><p id="neum" role="status"></p></div>
 </main>
 
 <style>
@@ -94,6 +99,8 @@ textarea{width:100%;min-height:130px;font:inherit;background:var(--tief);color:v
 .satza{color:var(--leise);margin-top:8px}.bru{margin-top:26px;font-size:1.12em}.bru b{color:var(--gelb)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}.chips span{border:2px solid var(--linie);border-radius:20px;padding:3px 13px}.chips .ok{border-color:var(--gruen);color:var(--gruen)}
 .lohn{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-block:8px 20px}.lohn .st svg{width:46px;height:46px}
+@media(max-width:999px) and (min-height:600px){#mis.aus{display:block;background:var(--tief)}#mis.aus #buehne{height:300px;position:sticky;top:0;z-index:2;background:var(--bg)}.plan{display:flex;flex-direction:column}.plan .meld{order:-1;position:sticky;top:306px;z-index:1;box-shadow:0 0 0 6px var(--tief)}.plan .liste li.ok{display:none}}
+@media(max-width:700px){#fe[open]{grid-template-columns:minmax(0,1fr)}#feh{border-radius:16px 16px 0 0}#fex{padding:18px 20px 22px}#neu button{min-height:44px}.nochmal em{display:none}.steuer .kn.nochmal{flex:none}#auf h1{font-size:30px}#oben .kn{font-size:.88em;padding:8px 11px}#hilf{padding:0!important}#egb{height:200px}}
 @media(max-width:620px){.weg{grid-template-columns:repeat(3,minmax(0,1fr))}#mis,#mis.neben{grid-template-rows:auto 330px 1fr}.kopf h2{order:2;flex:1 0 100%}.kopf{gap:8px 6px}.kopf .kn{padding:6px 9px;font-size:.88em}.kopf .kn[data-leicht]{margin-left:auto}.kopf .kn[data-gross]{display:none}.phasen{order:3;width:100%}.phasen button{flex:1 1 auto;padding:6px 4px}.rede{gap:6px 14px;grid-template-columns:72px minmax(0,1fr)}.rede .satz{min-height:6em}.steuer span{display:none}.steuer .kn{flex:1}}
 </style>
 <main id="mis" hidden>
@@ -141,7 +148,7 @@ html.druckt,html.druckt body{background:#fff;height:auto}html.druckt body>*:not(
   </section>
   <section class="teil"><h3>Einstellungen für diesen Browser</h3>
     <div class="reihe"><button class="kn" id="frei"></button></div><br>
-    <p>Der Spielstand liegt nur in diesem Browser. Vor dem nächsten Schüler hilft auf der Startseite der Knopf „Neues Spiel“. Wer unterbricht, macht später am gleichen Satz weiter. Er bleibt auch erhalten, wenn du auf der Startseite die neueste Version lädst. Wer den Computer wechselt, speichert auf der Startseite unter „Spielstand“ eine Datei und lädt sie am anderen Gerät. Darin stehen Punkte, Sterne und die eigenen Texte. Es gibt keine Anmeldung, und es werden keine Namen abgefragt. Mit den Pfeiltasten blätterst du am Beamer durch die Dialoge. Die Abschnitte oben im Raum lassen sich jederzeit direkt anklicken.</p>
+    <p>Der Spielstand liegt nur in diesem Browser. Vor dem nächsten Schüler hilft auf der Startseite der Knopf „Neues Spiel“. Wer unterbricht, macht später am gleichen Satz weiter. Er bleibt auch erhalten, wenn du auf der Startseite die neueste Version lädst. Wer den Computer wechselt, speichert auf der Startseite unter „Spielstand“ eine Datei und lädt sie am anderen Gerät. Darin stehen Punkte, Sterne und die eigenen Texte. Es gibt keine Anmeldung, und es werden keine Namen abgefragt. Beim ersten Start und nach „Neues Spiel“ erklärt ein kurzer Einstieg die Bedienung. Auf der Webseite läuft das Spiel nach dem ersten Öffnen auch ohne Internet, solange der Browser seine Daten nicht löscht. Mit „Als App speichern“ oder im Browser-Menü über „Zum Startbildschirm“ liegt es wie eine App auf dem Gerät. Mit den Pfeiltasten blätterst du am Beamer durch die Dialoge. Die Abschnitte oben im Raum lassen sich jederzeit direkt anklicken.</p>
   </section>
   <section class="teil"><h3>Die Bilder im Kopf und ihre Grenzen</h3>
     <table class="stack"><thead><tr><th>Begriff</th><th>Bild im Spiel</th><th>Wo das Bild hinkt</th></tr></thead><tbody id="anatab"></tbody></table>
@@ -151,6 +158,7 @@ html.druckt,html.druckt body{background:#fff;height:auto}html.druckt body>*:not(
       <li><b>Wiederholen und schätzen.</b> Ab dem Büro beginnt jeder Raum mit einer Frage zum Raum davor. Dazu kommt eine Schätzfrage. Beides ohne Punktabzug und mit eigener Rückmeldung.</li>
       <li><b>Kurze Texte.</b> Eine Sprechblase bringt höchstens einen neuen Gedanken. Die Sätze sind kurz, neue Fachwörter werden beim ersten Mal erklärt.</li>
       <li><b>Ein Bild, das sich verwandelt.</b> Die Zeichnung wächst mit jedem Satz weiter, statt neu zu starten. Farben bedeuten immer dasselbe: Blau ist Technik, Gelb ist gerade wichtig, Rot ist ein Problem, Grün ist sicher.</li>
+      <li><b>Tipps statt Sackgasse.</b> In den meisten Aufgaben erscheint nach zwei falschen Versuchen ein Tipp-Knopf. Beim Netzwerkplan und im Spuren-Simulator ist er von Anfang an da.</li>
       <li><b>Kein Zeitdruck.</b> Sterne gibt es für richtige erste Versuche. Wiederholen ist immer möglich.</li>
       <li><b>Zehn Fragen pro Raum.</b> Der Check nimmt jedes Mal vier davon. Falsch beantwortete Fragen kommen beim nächsten Mal zuerst. Bis zu zwei davon tauchen auch in späteren Räumen als Wiederholung auf, ohne Einfluss auf die Sterne.</li>
       <li><b>Leichte Sprache.</b> Mit einem Knopf wechselt das ganze Spiel die Fassung: Dialoge, Aufgaben, Fragen, Hefteintrag und Lexikon. Inhalt, Punkte und Reihenfolge bleiben gleich, alle können also gemeinsam arbeiten. Im Lexikon steht dann auch, wie man die englischen Wörter spricht. Die Texte folgen den üblichen Regeln, sind aber noch nicht von einer Prüfgruppe getestet. Offiziell gehört das Prüfen durch Menschen mit Lernschwierigkeiten dazu.</li>
@@ -182,6 +190,8 @@ html.druckt,html.druckt body{background:#fff;height:auto}html.druckt body>*:not(
 </main>
 <dialog id="lex" aria-label="Lexikon"><div class="reihe" style="justify-content:space-between"><h2>Lexikon</h2><button class="kn" id="lexzu">Schließen</button></div><dl id="lexl"></dl></dialog>
 
+<dialog id="fe" aria-labelledby="fet"><div id="feh"></div><div id="fex"><div id="fes"></div><h2 id="fet"></h2><p id="fep"></p><p id="fez"></p><button class="kn haupt" id="few">Weiter</button></div></dialog>
+<dialog id="eg" aria-labelledby="egt"><div id="egb"></div><h2 id="egt"></h2><p id="egp"></p><div class="reihe" id="egk"><button class="kn" data-leicht>Leichte Sprache</button><button class="kn haupt" id="egw"></button></div><div class="reihe" style="justify-content:space-between"><span id="egn"></span><button id="egx">Überspringen</button></div></dialog>
 <dialog id="ns" aria-labelledby="nst"><h2 id="nst">Neues Spiel</h2>
   <p style="margin-block:14px" data-l="Willst du neu anfangen? Dann sind alle Punkte weg. Deine Sterne und deine Texte sind auch weg. Du kannst vorher eine Datei speichern.">Willst du von vorne anfangen? Alle Punkte, Sterne und eigenen Texte in diesem Browser werden gelöscht. Wenn du sie behalten willst, speichere vorher eine Datei.</p>
   <div class="reihe"><button class="kn haupt" id="nsja">Ja, neu anfangen</button><button class="kn" id="nssp">Erst speichern</button><button class="kn" id="nsnein">Abbrechen</button></div>
@@ -657,7 +667,6 @@ const WORTE_L={
 'Die Konsole hat das Paket schon. Sie schickt jetzt die Antwort. ':'Nein. Die Konsole schickt die Antwort. ','Dieses Gerät ist es nicht. ':'Nein. Das ist das falsche Gerät. ',
 'Woher kam das Paket? Schau bei „Von“ nach.':'Woher kam das Paket? Lies die Nummer bei: Von.','Vergleiche die letzte Zahl.':'Das ist die falsche Nummer. Achte auf die letzte Zahl.',
 'Zeichne den Netzwerkplan für das Dock':'Mach einen Plan vom Netzwerk',
-'Hol zuerst die Geräte auf den Plan. Klick dann zwei Geräte nacheinander an, um sie zu verbinden. Du kannst die Geräte auch verschieben.':'Klick zuerst auf die Namen. Dann siehst du die Geräte auf dem Plan. Klick dann auf 2 Geräte. So verbindest du sie.',
 'Der Switch hängt am Router.':'Der Switch ist mit dem Router verbunden.','Beide PCs und der Drucker hängen am Switch.':'Die 2 PCs und der Drucker sind mit dem Switch verbunden.','Der Access Point hängt am Switch.':'Der Access Point ist mit dem Switch verbunden.','Das Handy ist per Funk am Access Point.':'Das Handy ist mit dem Access Point verbunden.',
 'Pako losschicken':'Pako starten','Der Plan ist fertig! Pako läuft vom Handy bis ins Internet.':'Der Plan ist fertig! Pako kommt ins Internet.',
 'ist gewählt. Klick jetzt auf das zweite Gerät.':'ist gewählt. Klick jetzt auf ein anderes Gerät.','Auswahl aufgehoben.':'Kein Gerät ist gewählt.','Verbindung entfernt.':'Die Verbindung ist weg.','Verbunden.':'Die Geräte sind verbunden.',
@@ -688,6 +697,10 @@ const WORTE_L={
 'Weniger geht nicht. Bist du jetzt unsichtbar?':'Jetzt gibt es wenige Spuren. Bist du anonym?','Ja, komplett':'Ja','Nein, es bleiben Spuren':'Nein, es gibt noch Spuren',
 'Richtig. Das Netz im Dock, der Provider und die Webseite wissen immer noch etwas. Du bist nur scheinbar anonym.':'Richtig. Der Provider weiß noch etwas. Die Webseite weiß auch etwas. Du bist nicht anonym.','Lies noch einmal, was der Provider und die Webseite sehen.':'Nein. Lies noch einmal: Was weiß der Provider? Was weiß die Webseite?',
 'Zum Check':'Zu den Fragen',
+'Hol zuerst alle Geräte auf den Plan. Klick dann zwei Geräte nacheinander an, um sie zu verbinden. Du kannst sie auch verschieben.':'Klick zuerst auf die Namen. Dann siehst du die Geräte. Klick dann auf 2 Geräte. So verbindest du sie.',
+'Der letzte Schritt ist zurückgenommen.':'Der letzte Schritt ist weg.','von 5 geschafft':'von 5 sind fertig','Hol dieses Gerät auf den Plan:':'Dieses Gerät fehlt:','Verbinde diese beiden:':'Verbinde diese 2 Geräte:',
+'Diese beiden Geräte haben dieselbe Adresse.':'Diese 2 Geräte haben die gleiche Nummer.','Bei „Von“ steht 192.168.0.12. Dieses Gerät ist es.':'Das Paket kam von diesem Gerät.','Diese Adresse passt zum Paket.':'Diese Nummer steht auf dem Paket.',
+'Das ganze Haus leuchtet. Pako kommt jetzt überall hin.':'Das ganze Haus hat Licht. Pako kommt jetzt überall hin.',
 'Der LAN-Abend läuft!':'Der LAN-Abend beginnt!',': Das Licht ist an!':' ist fertig!','beim ersten Versuch richtig.':'sofort richtig.','Mach es noch einmal, wenn du alle Sterne willst.':'Willst du alle Sterne? Dann mach es noch einmal.',
 'Schreib das in dein Heft':'Schreibe das in dein Heft','Mit eigenen Worten':'Jetzt schreibst du selbst','So kannst du anfangen:':'So fängst du an:','Hier kannst du üben. Benutze die Wörter von oben.':'Hier kannst du schreiben.','So geht es weiter':'Und dann?',
 'Öffnet, wenn alle anderen Räume Licht haben.':'Mach zuerst alle anderen Räume.'
@@ -876,6 +889,7 @@ class Buehne{
     if(sp.k==='t'){el.innerHTML=`<text text-anchor="middle" font-size="${sp.g*(this.eng?.84:1)}" font-weight="550"></text>`;el.firstChild.textContent=sp.t}
     if(sp.k==='r')el.innerHTML=`<rect rx="14" fill="${sp.f||'none'}" stroke="currentColor" stroke-width="3" ${sp.fk?'stroke-dasharray="10 10"':''}/>`;
     if(sp.k==='p'){el.innerHTML=(sp.auf?'<rect x="-27" y="-18" width="54" height="36" rx="3" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="M-19-8H4M-19 0H8M-19 8H0" stroke="#5b6572" stroke-width="3"/><path d="M13-11h8v9h-8z" fill="currentColor"/>':'<rect x="-27" y="-18" width="54" height="36" rx="5" fill="currentColor"/><path d="M-25-15L0 3 25-15" fill="none" stroke="#1b1a12" stroke-width="3"/><circle cx="-8" cy="8" r="2.6" fill="#1b1a12"/><circle cx="8" cy="8" r="2.6" fill="#1b1a12"/>')+`<text y="-29" text-anchor="middle" font-size="${21*(this.eng?.95:1)}" font-weight="600"></text>`;el.lastChild.textContent=sp.l}}
+  blink(id){const o=this.it.get(id);if(!o)return;const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',62);c.setAttribute('cy',8);c.classList.add('ring');o.el.append(c);setTimeout(()=>c.remove(),2500)}
   ort(z){if(Array.isArray(z))return this.px(...z);const o=this.it.get(z);return o?this.px(o.cur.x,o.cur.y):[0,0]}
   los(){if(!this.lauf){this.lauf=true;requestAnimationFrame(t=>this.bild(t))}}
   bild(t){this.lauf=false;if(!this.s.isConnected)return;let weiter=false;
@@ -989,16 +1003,17 @@ eingang:'<path d="M584 420h72v110h-72z"/><path d="M676 510h62v20h-62zM690 510v-3
 keller:'<path d="M160 592h62v88h-62zM236 592h62v88h-62zM350 650h72v30h-72z"/><path d="M298 610c44 0 14 50 52 50M298 624c34 0 14 48 52 46" fill="none" stroke="currentColor" stroke-width="5"/>',
 tresor:'<path fill-rule="evenodd" d="M618 574h120v106H618zM678 600a26 26 0 1 0 .1 0z"/><path d="M678 606v40M658 626h40" stroke="currentColor" stroke-width="6"/><path d="M490 640h70v40h-70z"/>'};
 const PL={dach:['M262 210L450 62l188 148z',450,130],cafe:['M140 220h300v150H140z',156,248],studio:['M460 220h300v150H460z',476,248],buero:['M140 390h300v140H140z',156,418],eingang:['M460 390h300v140H460z',476,418],keller:['M140 550h300v130H140z',156,578],tresor:['M460 550h300v130H460z',476,578]};
-function hub(){
-  const naechst=RAUM.find((r,i)=>!rs(r.id).q&&(i<LETZT||dachAuf()))?.id;
-  $('haus').innerHTML=`<svg viewBox="0 0 900 700" role="img" aria-label="Das Jugendzentrum im Querschnitt mit sieben Räumen">
+const hausSvg=(anF,nx,klick=true)=>`<svg viewBox="0 0 900 700" role="img" aria-label="Das Jugendzentrum im Querschnitt mit sieben Räumen">
   <g fill="#f3f1ea">${[[60,60],[150,130],[230,40],[690,50],[800,110],[855,210],[40,240],[88,330],[610,30],[845,330]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3+1.4}"/>`).join('')}</g><circle cx="790" cy="56" r="30" fill="#f7f0d2"/><circle cx="778" cy="48" r="28" fill="#111418"/>
   <path d="M-2000 540h5000v1500H-2000z" fill="#2b211f"/><path d="M-2000 540h5000v8H-2000z" fill="#4d3a30"/>
   <path d="M20 540c0-40 10-60 10-90h10c0 30 8 50 8 90z" fill="#4d3a30"/><circle cx="36" cy="420" r="44" fill="#2c4a40"/><circle cx="62" cy="450" r="28" fill="#36594c"/>
   <path d="M800 540c50 0 70-30 78-76h14v76z" fill="#5d6977"/>
   <path d="M124 208h652v486H124z" fill="#a5503f"/><path d="M700 208h76v486h-76z" fill="#8b4133"/><path d="M96 216L450 24l354 192z" fill="#6e3329"/><path d="M450 24l354 192h-60L450 56z" fill="#592820"/>
-  ${RAUM.map(r=>{const[d,x,y]=PL[r.id],an=rs(r.id).q;return`<g class="raum ${an?'an':''} ${r.id===naechst?'neu':''}" data-geh="${r.id}"><path class="wand" d="${d}"/><g class="ding" fill="currentColor">${MOEBEL[r.id]}</g><path class="rahmen" d="${d}"/>${r.id==='dach'?'':`<text x="${x}" y="${y}">${r.ort}</text>`}</g>`}).join('')}
-  <path class="leit ${rs('keller').q?'an':''}" d="M432 640h18V540"/><path class="leit ${rs('tresor').q?'an':''}" d="M450 640h18"/><path class="leit ${rs('buero').q?'an':''}" d="M450 540V460h-18"/><path class="leit ${rs('eingang').q?'an':''}" d="M450 460h18"/><path class="leit ${rs('cafe').q?'an':''}" d="M450 460V300h-18"/><path class="leit ${rs('studio').q?'an':''}" d="M450 300h18"/><path class="leit ${rs('dach').q?'an':''}" d="M450 300V190"/></svg>`;
+  ${RAUM.map(r=>{const[d,x,y]=PL[r.id],an=anF(r.id);return`<g class="raum ${an?'an':''} ${r.id===nx?'neu':''}" data-raum="${r.id}" ${klick?`data-geh="${r.id}"`:''}><path class="wand" d="${d}"/><g class="ding" fill="currentColor">${MOEBEL[r.id]}</g><path class="rahmen" d="${d}"/>${r.id==='dach'?'':`<text x="${x}" y="${y}">${r.ort}</text>`}</g>`}).join('')}
+  <path data-leit="keller" class="leit ${anF('keller')?'an':''}" d="M432 640h18V540"/><path data-leit="tresor" class="leit ${anF('tresor')?'an':''}" d="M450 640h18"/><path data-leit="buero" class="leit ${anF('buero')?'an':''}" d="M450 540V460h-18"/><path data-leit="eingang" class="leit ${anF('eingang')?'an':''}" d="M450 460h18"/><path data-leit="cafe" class="leit ${anF('cafe')?'an':''}" d="M450 460V300h-18"/><path data-leit="studio" class="leit ${anF('studio')?'an':''}" d="M450 300h18"/><path data-leit="dach" class="leit ${anF('dach')?'an':''}" d="M450 300V190"/></svg>`;
+function hub(){
+  const naechst=RAUM.find((r,i)=>!rs(r.id).q&&(i<LETZT||dachAuf()))?.id;
+  $('haus').innerHTML=hausSvg(id=>rs(id).q,naechst);
   $('jobs').innerHTML=RAUM.map((r,i)=>{const zu=i===LETZT&&!dachAuf();return`<li><button class="job ${r.id===naechst?'neu':''}" data-geh="${r.id}" ${zu?'disabled':''}><b>${r.ort}: ${r.thema}</b><small>${zu?ueb('Öffnet, wenn alle anderen Räume Licht haben.'):r.frage}</small>${stern(rs(r.id).q)}</button></li>`}).join('');
   const z=RAUM.find(r=>r.id===st.zuletzt),o=z&&rs(z.id).pos,off=!!o&&!rs(z.id).q&&(o.p>0||o.i>0)&&(z.id!=='dach'||dachAuf());$('weiter').hidden=!off;$('intro').hidden=off;if(off){$('weiter').textContent=`Weiter: ${z.ort}, ${o.p?PH(z.id)[o.p]:'Satz '+(o.i+1)}`;$('weiter').onclick=()=>{location.hash=z.id}}
   const x=xp(),k=RANG.findLastIndex(a=>x>=a[0]);$('rang').textContent=RANG[k][1];$('xp').textContent=`${x} von ${XPMAX} Punkten`;$('xpb').style.width=x/XPMAX*100+'%';
@@ -1011,20 +1026,21 @@ const merkOrt=()=>{const r=rs(ui.r);r.pos={p:ui.p,i:ui.i,...(ui.q?{q:ui.q}:{})};
 function zeig(){const h=location.hash.slice(1),raum=RAUM.find(r=>r.id===h);B?.ro.disconnect();B=null;
   if(raum&&raum.id==='dach'&&!dachAuf()){location.hash='';return}
   if(h!=='lehrkraft')offen=false;$('hub').hidden=!!raum||h==='lehrkraft';$('mis').hidden=!raum;$('lk').hidden=h!=='lehrkraft';scrollTo(0,0);
-  if(raum){let fort=false;if(ui.r!==raum.id){const o=rs(raum.id).pos,nutz=o&&o.p<PH(raum.id).length&&(!rs(raum.id).q||(erstes&&st.zuletzt===raum.id));ui=nutz?{r:raum.id,p:o.p,i:o.i,q:o.q}:{r:raum.id,p:0,i:0};fort=nutz&&(o.p>0||o.i>0)}erstes=false;phase(ui.p,ui.i,ui.q);if(fort)fortHinweis()}else if(h==='lehrkraft'){if(!offen){$('lk').classList.add('zu');$('torp').value='';$('torm').textContent='';$('torp').focus()}else lehr()}else{ui.r='';hub()}}
+  if(raum){let fort=false;if(ui.r!==raum.id){const o=rs(raum.id).pos,nutz=o&&o.p<PH(raum.id).length&&(!rs(raum.id).q||(erstes&&st.zuletzt===raum.id));ui=nutz?{r:raum.id,p:o.p,i:o.i,q:o.q}:{r:raum.id,p:0,i:0};fort=nutz&&(o.p>0||o.i>0)}erstes=false;phase(ui.p,ui.i,ui.q);if(fort)fortHinweis()}else if(h==='lehrkraft'){if(!offen){$('lk').classList.add('zu');$('torp').value='';$('torm').textContent='';$('torp').focus()}else lehr()}else{ui.r='';hub();if(!st.gesehen&&!Object.values(st.r).some(x=>x.d||x.q||x.pos))einstieg()}}
 const PH=id=>id==='dach'?['Dialog','Störungen','Party','Heft']:['Dialog','Ausprobieren','Check','Heft'];
 const jetzt=()=>RAUM.find(r=>r.id===ui.r);
 function phase(p,i=0,q=null){ui.q=q;const r=jetzt(),f=rs(r.id),namen=PH(r.id),n=namen[p],dl=n==='Party'?r.ende:r.dialog;ui.p=p;ui.i=i=Math.min(i,dl.length-1);merkOrt();$('titel').textContent=`${r.ort}: ${r.thema}`;
   const fertig={Dialog:f.d,Ausprobieren:f.l,Check:f.q,'Störungen':f.q,Heft:f.h,Party:f.h};
   $('phasen').innerHTML=namen.map((t,j)=>`<button data-ph="${j}" class="${j===p?'da':''} ${fertig[t]?'fertig':''}" ${j===p?'aria-current="step"':''}>${t}</button>`).join('');
-  const ohne=n==='Check'||n==='Heft';$('mis').classList.toggle('ohne',ohne);$('mis').classList.toggle('neben',n==='Ausprobieren'||n==='Störungen');$('buehne').hidden=ohne;$('feld').className=ohne?'blatt':'';$('feld').style.background=ohne?'none':'';
+  const ohne=n==='Check'||n==='Heft';$('mis').classList.toggle('ohne',ohne);$('mis').classList.toggle('neben',n==='Ausprobieren'||n==='Störungen');$('mis').classList.toggle('aus',n==='Ausprobieren');$('buehne').hidden=ohne;$('feld').className=ohne?'blatt':'';$('feld').style.background=ohne?'none':'';
   B?.ro.disconnect();B=ohne?null:new Buehne($('buehne'));scrollTo(0,0);
   ({Dialog:dialog,Party:dialog,Ausprobieren:()=>LAB[r.id](),Check:()=>quiz(false),'Störungen':()=>quiz(true),Heft:heft})[n]()}
 
 /* Dialog */
 function dialog(){merkOrt();const r=jetzt(),namen=PH(r.id),dl=namen[ui.p]==='Party'?r.ende:r.dialog,z=dl[ui.i],[w,t,sz,frage,danach]=z;B.set(SZ[sz]());const letzte=ui.i===dl.length-1;
   $('feld').innerHTML=`<div class="rede"><div class="bild" aria-hidden="true">${BILD[w]}</div><div><p class="name">${FIG[w]}</p><p class="satz">${text(t)}</p>${frage?`<div class="wahl">${frage.map((a,i)=>`<button class="kn" data-w="${i}">${esc(a[0])}</button>`).join('')}</div><p class="hin" hidden></p>`:''}</div></div>
-  <div class="steuer"><span>${ui.i+1} von ${dl.length}. Weiter geht auch mit den Pfeiltasten.</span><button class="kn" id="zur" ${ui.i?'':'disabled'}>Zurück</button><button class="kn haupt" id="wei" ${frage?'disabled':''}>${letzte?namen[ui.p+1]:'Weiter'}</button></div>`;
+  <div class="steuer"><span>${ui.i+1} von ${dl.length}. Weiter geht auch mit den Pfeiltasten.</span><button class="kn nochmal" id="noch" aria-label="Zeichnung noch einmal zeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 3.500v4.500h4.500"/></svg><em>Noch einmal zeigen</em></button><button class="kn" id="zur" ${ui.i?'':'disabled'}>Zurück</button><button class="kn haupt" id="wei" ${frage?'disabled':''}>${letzte?namen[ui.p+1]:'Weiter'}</button></div>`;
+  $('noch').onclick=()=>{const beantw=!!$('feld').querySelector('.hin:not([hidden])'),jetztSz=beantw&&danach||sz,vor=[...dl.slice(0,ui.i).flatMap(x=>[x[2],x[4]]),beantw&&sz].filter(x=>x&&x!==jetztSz).at(-1);B.ro.disconnect();const b=B=new Buehne($('buehne'));if(vor){b.set(SZ[vor]());setTimeout(()=>{if(B===b)b.set(SZ[jetztSz]())},1100)}else b.set(SZ[jetztSz]())};
   $('zur').onclick=()=>{ui.i--;dialog()};
   $('wei').onclick=()=>{if(letzte){rs(r.id).d=1;sichern();phase(ui.p+1)}else{ui.i++;dialog()}};
   if(frage)for(const b of $('feld').querySelectorAll('[data-w]'))b.onclick=()=>{const a=frage[b.dataset.w];for(const c of $('feld').querySelectorAll('[data-w]')){c.disabled=true;if(c!==b&&!frage[c.dataset.w][2])c.style.opacity=.35;else c.style.opacity=1}b.classList.add(a[2]?'ja':'nein');const h=$('feld').querySelector('.hin');h.textContent=a[1];h.hidden=false;if(danach)B.set(SZ[danach]());$('wei').disabled=false;$('wei').focus({preventScroll:true})}}
@@ -1038,10 +1054,32 @@ function quiz(ticket){if(ui.erg&&ui.q?.nr>=ui.q?.liste?.length)return phase(ui.p
   const runde=()=>{merkOrt();const[id,k]=liste[q.nr],f=frageVon(liste[q.nr]),antw=misch(f.antw),wdh=id!==r.id;let erster=true;if(ticket)B.set(SZ.f0());
     $('feld').innerHTML=`<div class="frage"><div class="punkte" role="img" aria-label="Frage ${q.nr+1} von ${liste.length}">${liste.map((_,i)=>`<i class="${q.erg[i]===undefined?'':q.erg[i]?'ja':'nein'}"></i>`).join('')}</div>${wdh?`<p class="wdh">Wiederholung: ${f.r.ort}</p>`:''}<h3>${esc(f.t)}</h3><div class="antw">${antw.map((a,i)=>`<button class="kn" data-a="${i}">${esc(a[0])}</button>`).join('')}</div><p class="meld" role="status"></p><div class="steuer"><button class="kn haupt" id="wei" disabled>${q.nr<liste.length-1?'Weiter':'Fertig'}</button></div></div>`;
     for(const b of $('feld').querySelectorAll('[data-a]'))b.onclick=()=>{const a=antw[b.dataset.a];b.classList.add(a[2]?'ja':'nein');b.disabled=true;$('feld').querySelector('.meld').textContent=a[1]+(a[2]?'':(st.leicht?'\n':' ')+'Versuch es noch einmal.');
-      if(a[2]){q.erg[q.nr]=erster;const m=rs(id);if(!ticket||wdh){m.f=(m.f||[]).filter(x=>x!==k);if(!erster)m.f.push(k);m.g=[...new Set([...(m.g||[]),k])]}q.nr++;if(q.nr<liste.length)merkOrt();else{const x=q.erg.slice(0,eigen).filter(Boolean).length,s=x===eigen?3:x>=eigen/2?2:1,z=rs(r.id);z.q=Math.max(z.q,s);z.x=Math.max(z.x,x);sichern();ui.erg=[x,eigen,s]}
+      if(a[2]){q.erg[q.nr]=erster;const m=rs(id);if(!ticket||wdh){m.f=(m.f||[]).filter(x=>x!==k);if(!erster)m.f.push(k);m.g=[...new Set([...(m.g||[]),k])]}q.nr++;if(q.nr<liste.length)merkOrt();else{const x=q.erg.slice(0,eigen).filter(Boolean).length,s=x===eigen?3:x>=eigen/2?2:1,z=rs(r.id);ui.licht=!z.q;z.q=Math.max(z.q,s);z.x=Math.max(z.x,x);sichern();ui.erg=[x,eigen,s]}
         for(const c of $('feld').querySelectorAll('[data-a]'))c.disabled=true;$('wei').disabled=false;$('wei').focus({preventScroll:true});if(ticket&&f.fokus)B.set(netz(f.fokus))}erster=false};
-    $('wei').onclick=()=>q.nr<liste.length?runde():phase(ui.p+1)};
+    $('wei').onclick=()=>{if(q.nr<liste.length)return runde();if(ui.licht){ui.licht=false;feier(r,ui.erg[2],()=>phase(ui.p+1))}else phase(ui.p+1)}};
   runde()}
+
+/* Das Licht geht an: Haus zeigen, Pako läuft in den Raum, dann wird es hell */
+const MITTE={keller:[290,630],buero:[290,470],eingang:[610,470],cafe:[290,310],tresor:[610,630],studio:[610,310],dach:[450,165]};
+function feier(r,sterne,weiter){const i=RAUM.indexOf(r),vor=RAUM[i-1],dach=r.id==='dach',n=RAUM.filter(x=>rs(x.id).q).length;
+  $('feh').innerHTML=hausSvg(id=>id!==r.id&&rs(id).q,'',false);const svg=$('feh').firstChild,NS='http://www.w3.org/2000/svg',pk=document.createElementNS(NS,'g');
+  pk.innerHTML='<path d="M-14 16v12M14 16v12" stroke="#ffe07a" stroke-width="5" stroke-linecap="round"/><rect x="-32" y="-22" width="64" height="42" rx="6" fill="#ffe07a" stroke="#1b1a12" stroke-width="3"/><path d="M-30-19L0 2 30-19" fill="none" stroke="#1b1a12" stroke-width="3.5"/><circle cx="-10" cy="8" r="3.4" fill="#1b1a12"/><circle cx="10" cy="8" r="3.4" fill="#1b1a12"/>';svg.append(pk);
+  const z=MITTE[r.id],a=vor?MITTE[vor.id]:[-40,520],w=vor?[a,[450,a[1]],[450,z[1]],z]:[a,[100,520],[450,520],[450,z[1]],z],l=[];let sum=0;for(let k=1;k<w.length;k++){const d=Math.hypot(w[k][0]-w[k-1][0],w[k][1]-w[k-1][1]);l.push(d);sum+=d}
+  const stelle=q=>{let d=q*sum,k=0;while(k<l.length-1&&d>l[k])d-=l[k++];const t=l[k]?Math.min(1,d/l[k]):1;return[w[k][0]+(w[k+1][0]-w[k][0])*t,w[k][1]+(w[k+1][1]-w[k][1])*t]};
+  const an=()=>{svg.querySelector(`[data-raum="${r.id}"]`)?.classList.add('an');svg.querySelector(`[data-leit="${r.id}"]`)?.classList.add('an');if(dach){const g=document.createElementNS(NS,'g');g.innerHTML='<path d="M124 216q82 46 163 0 82 46 163 0 82 46 163 0 82 46 163 0" fill="none" stroke="#f3f1ea" stroke-width="3"/>'+Array.from({length:16},(_,k)=>{const t=((k%4)+.5)/4,x=124+163*(Math.floor(k/4)+t),y=216+92*t*(1-t);return`<circle class="birne" style="animation-delay:${k%3*.4}s" cx="${x}" cy="${y+8}" r="10" fill="${['#ff8370','#6cc5e0','#ffe07a','#7fdcb4'][k%4]}"/>`}).join('');svg.append(g);svg.append(pk)}};
+  $('fes').innerHTML=stern(sterne);$('fet').textContent=dach?ueb('Der LAN-Abend läuft!'):ueb(r.ort+': Das Licht ist an!');$('fep').textContent=dach?ueb('Das ganze Haus leuchtet. Pako kommt jetzt überall hin.'):`Pako ${r.kann}.`;$('fez').textContent=`${n} von ${RAUM.length} Räumen geschafft`;
+  let fertig=false;const ende=()=>{if(fertig)return;fertig=true;weiter()};$('fe').onclose=ende;$('few').onclick=()=>$('fe').close();$('fe').showModal();$('few').focus({preventScroll:true});
+  if(RUHIG.matches){const[x,y]=z;pk.setAttribute('transform',`translate(${x} ${y})`);an();return}
+  const t0=performance.now()+300,dauer=1400;let hell=false;const lauf=t=>{if(!$('fe').open)return;const q=Math.min(1,Math.max(0,(t-t0)/dauer)),[x,y]=stelle(q),hupf=q<1?Math.abs(Math.sin(t/90))*9:0;pk.setAttribute('transform',`translate(${x} ${y-hupf})`);if(q<1)requestAnimationFrame(lauf);else if(!hell){hell=true;an()}};requestAnimationFrame(lauf)}
+
+/* Einstieg beim ersten Start */
+const EINSTIEG=[
+ {t:['Das ist das Dock','Das ist das Dock'],p:['Klick auf einen Raum im Haus oder in der Liste. Der blaue Rahmen zeigt dir, wo es weitergeht. Ist ein Raum geschafft, geht dort das Licht an.','Das Haus hat 7 Räume. Klick auf einen Raum. Der blaue Rahmen hilft dir. Dort geht es weiter.'],b:()=>hausSvg(()=>false,'keller',false).replace('<svg ','<svg class="gross1" ')},
+ {t:['So blätterst du','So liest du weiter'],p:['Lies den Satz und schau auf die Zeichnung. Mit „Weiter“ kommt der nächste Satz, mit „Zurück“ der letzte. Du hast so viel Zeit, wie du willst.','Lies den Text. Schau das Bild an. Klick dann auf: Weiter. Du hast viel Zeit.'],b:()=>`<div class="rede"><div class="bild">${BILD.pako}</div><div><p class="name">Pako</p><p>${st.leicht?'Hallo, ich bin Pako.':'Hallo! Ich bin Pako.'}</p><p style="margin-top:10px"><span class="kn haupt leucht" style="display:inline-block">Weiter</span></p></div></div>`},
+ {t:['Blaue Wörter erklären sich','Blaue Wörter'],p:['Du kennst ein Wort nicht? Ist es blau, klick darauf. Dann steht dort, was es bedeutet. Wenn du bei einer Aufgabe nicht weiterkommst, hilft der Knopf „Tipp“.','Du kennst ein Wort nicht? Klick auf das blaue Wort. Dann liest du die Erklärung. Bei Aufgaben hilft dir der Knopf: Tipp.'],b:()=>`<div class="rede"><div class="bild">${BILD.juna}</div><div><p class="name">Juna</p><p>${st.leicht?'Das Gerät heißt':'Dieses Gerät heißt'} <span class="wort">Switch</span>.</p><p style="margin-top:8px;color:var(--leise)">${LEXIKON.Switch.split(/\n|\. /).at(st.leicht?-1:0).replace(/\.?$/,'.')}</p></div></div>`}];
+let egNr=0;const egZeig=()=>{const e=EINSTIEG[egNr],k=st.leicht?1:0;$('egb').innerHTML=e.b();$('egt').textContent=e.t[k];$('egp').textContent=k?zeilen(e.p[1]):e.p[0];$('egw').textContent=egNr<2?'Weiter':'Los geht’s';$('egx').hidden=egNr===2;$('egn').textContent=`${egNr+1} von 3`};
+const einstieg=()=>{egNr=0;egZeig();if(!$('eg').open)$('eg').showModal();$('egw').focus({preventScroll:true})};
+$('egw').onclick=()=>{if(egNr<2){egNr++;egZeig()}else $('eg').close()};$('egx').onclick=()=>$('eg').close();$('eg').onclose=()=>{st.gesehen=true;sichern()};$('hilf').onclick=einstieg;
 
 /* Heft */
 function heft(){const r=jetzt(),e=ui.erg;const i=RAUM.indexOf(r),n=RAUM[i+1],off=n&&(i<LETZT-1||dachAuf());rs(r.id).h=1;sichern();
@@ -1054,35 +1092,37 @@ function heft(){const r=jetzt(),e=ui.erg;const i=RAUM.indexOf(r),n=RAUM[i+1],off
   const ta=$('eig'),pr=()=>{const v=ta.value.toLowerCase();for(const c of $('feld').querySelectorAll('.chips span'))c.classList.toggle('ok',v.includes(c.textContent.toLowerCase()))};ta.value=st.txt[r.id]||'';pr();ta.oninput=()=>{st.txt[r.id]=ta.value;sichern();pr()}}
 
 /* Ausprobieren */
-const labFertig=()=>{const id=ui.r;rs(id).l=1;sichern();const w=$('wei');if(w){w.disabled=false}};
-const labFuss='<div class="steuer"><button class="kn haupt" id="wei" disabled>Zum Check</button></div>';
-const labRahmen=h=>{$('feld').innerHTML=`<div class="lab">${ueb(h+labFuss)}</div>`;$('wei').onclick=()=>phase(2);if(rs(ui.r).l)$('wei').disabled=false};
+const labFertig=()=>{const id=ui.r;rs(id).l=1;sichern();const w=$('wei');if(w){w.disabled=false}if($('tipp'))$('tipp').hidden=true};
+let fehl=0,hilfeFn=null;const hilfe=(fn,sofort)=>{hilfeFn=fn;fehl=0;$('tipp').hidden=!sofort},daneben=()=>{if(++fehl>=2&&hilfeFn)$('tipp').hidden=false},leucht=e=>{if(!e)return;e.classList.remove('leucht');void e.offsetWidth;e.classList.add('leucht');setTimeout(()=>e.classList.remove('leucht'),2600)};
+const labFuss='<div class="steuer"><button class="kn" id="tipp" hidden>Tipp</button><button class="kn haupt" id="wei" disabled>Zum Check</button></div>';
+const labRahmen=h=>{$('feld').innerHTML=`<div class="lab">${ueb(h+labFuss)}</div>`;$('wei').onclick=()=>phase(2);$('tipp').onclick=()=>hilfeFn?.();hilfeFn=null;fehl=0;if(rs(ui.r).l)$('wei').disabled=false};
 const LAB={
 keller(){let mit=false;labRahmen(`<h3>Wie viele Kabel spart der Switch, wenn 12 PCs kommen?</h3><div class="zwei"><div><label for="anz">Anzahl der PCs: <b id="an"></b></label><input type="range" id="anz" min="2" max="12" value="4"><div class="reihe"><button class="kn" id="o1">Jeder mit jedem</button><button class="kn" id="o2">Mit Switch</button></div></div><div><div class="zwei" style="grid-template-columns:1fr 1fr"><div><div class="zahl" id="k1"></div><p>Kabel ohne Switch</p></div><div><div class="zahl" id="k2"></div><p>Kabel mit Switch</p></div></div></div></div><div class="reihe" id="spar"><span>Gespart bei 12 PCs:</span>${[12,54,66].map(v=>`<button class="kn" data-v="${v}">${v} Kabel</button>`).join('')}</div><p class="meld" role="status"></p>`);
   const m=()=>{const n=+$('anz').value;$('an').textContent=n;$('k1').textContent=n*(n-1)/2;$('k2').textContent=n;$('k1').style.color='var(--rot)';$('k2').style.color='var(--gruen)';$('o1').classList.toggle('haupt',!mit);$('o2').classList.toggle('haupt',mit);B.set(ring(n,mit))};
   $('anz').oninput=m;$('o1').onclick=()=>{mit=false;m()};$('o2').onclick=()=>{mit=true;m()};m();
-  for(const b of $('spar').querySelectorAll('button'))b.onclick=()=>{const v=+b.dataset.v,g=v===54;b.classList.add(g?'ja':'nein');sag(g?'Richtig: 66 minus 12 sind 54 Kabel weniger.':v===66?'66 Kabel braucht man ohne Switch. Zieh die 12 Kabel mit Switch davon ab.':'12 Kabel braucht man mit Switch. Schieb den Regler auf 12 und vergleiche.');if(g)labFertig()}},
+  for(const b of $('spar').querySelectorAll('button'))b.onclick=()=>{const v=+b.dataset.v,g=v===54;b.classList.add(g?'ja':'nein');sag(g?'Richtig: 66 minus 12 sind 54 Kabel weniger.':v===66?'66 Kabel braucht man ohne Switch. Zieh die 12 Kabel mit Switch davon ab.':'12 Kabel braucht man mit Switch. Schieb den Regler auf 12 und vergleiche.');if(g)labFertig();else daneben()};hilfe(()=>{$('anz').value=12;m();sag('Rechne: 66 minus 12.');leucht($('k1'));leucht($('k2'))})},
 buero(){const A={p1:'192.168.0.11',p2:'192.168.0.12',ko:'192.168.0.13',dr:'192.168.0.14'};let nr=0;
   const AUF=[{an:'192.168.0.13',von:'192.168.0.11',z:'ko',s:'p1',f:'Klick auf das Gerät, zu dem das Paket soll.'},{an:'192.168.0.12',von:'192.168.0.14',z:'p2',s:'dr',f:'Und dieses Paket? Klick auf das Ziel.'},{an:'192.168.0.13',von:'192.168.0.12',z:'p2',s:'ko',f:'Pako ist schon bei der Konsole angekommen. Jetzt will die Konsole antworten. Klick auf das Gerät, das die Antwort bekommt.',ant:1},{dop:1,f:'Störung! Ein Gerät hat eine Adresse, die es schon gibt. Klick auf eines der beiden Geräte.'}];
   const sc=()=>{const a=AUF[nr],l=buero(1);if(a?.dop)l.find(x=>x.id==='p2').u='192.168.0.14';return l};
   const zettel=(t,an,von)=>`<p id="zettel">${t}<br><b>An:</b> ${an}<br><b>Von:</b> ${von}</p>`;
-  const auf=()=>{const a=AUF[nr];B.set(a.ant?[...sc(),P(['ko','ko'],'angekommen',{halt:1})]:sc());labRahmen(`<h3>Paketdienst: Auftrag ${nr+1} von 4</h3><div class="zwei"><p>${a.f}</p>${a.dop?'':zettel(a.ant?'Auf dem angekommenen Paket steht:':'Auf dem Paket steht:',a.an,a.von)}</div><p class="meld" role="status"></p>`);B.klick(tipp)};
+  const auf=()=>{const a=AUF[nr];B.set(a.ant?[...sc(),P(['ko','ko'],'angekommen',{halt:1})]:sc());labRahmen(`<h3>Paketdienst: Auftrag ${nr+1} von 4</h3><div class="zwei"><p>${a.f}</p>${a.dop?'':zettel(a.ant?'Auf dem angekommenen Paket steht:':'Auf dem Paket steht:',a.an,a.von)}</div><p class="meld" role="status"></p>`);B.klick(tipp);hilfe(()=>{for(const i of a.dop?['p2','dr']:[a.z])B.blink(i);sag(a.dop?'Diese beiden Geräte haben dieselbe Adresse.':a.ant?'Bei „Von“ steht 192.168.0.12. Dieses Gerät ist es.':'Diese Adresse passt zum Paket.')})};
   const meld=sag;let zu=false;
-  const tipp=id=>{const a=AUF[nr];if(zu)return;if(id==='sw')return meld('Der Switch leitet nur weiter. Das Ziel ist ein anderes Gerät.');
+  const tipp=id=>{const a=AUF[nr];if(zu)return;if(id==='sw'){daneben();return meld('Der Switch leitet nur weiter. Das Ziel ist ein anderes Gerät.')}
     if(a.dop?(id==='p2'||id==='dr'):id===a.z){zu=true;meld(a.dop?'Gefunden! PC 2 und der Drucker haben beide 192.168.0.14. PC 2 bekommt jetzt die 12.':a.ant?'Richtig. Das Paket kam von 192.168.0.12. Dorthin geht die Antwort. An und Von sind jetzt vertauscht.':'Richtig. Die Adresse passt genau.');
       if(a.ant)$('zettel').outerHTML=ueb(zettel('Auf dem Antwort-Paket steht:',a.von,a.an));
       B.set(a.dop?buero(1):[...sc(),P([a.s,'sw',a.z],'',{halt:1,c:'gruen',nr})]);
-      if(nr===3)return labFertig();const w=$('wei');w.disabled=false;w.textContent=ueb('Nächster Auftrag');w.onclick=()=>{nr++;zu=false;auf()}}
-    else meld(a.dop?`${A[id]} gibt es nur einmal. Vergleiche die letzten Zahlen.`:a.ant?(id===a.s?'Die Konsole hat das Paket schon. Sie schickt jetzt die Antwort. ':'Dieses Gerät ist es nicht. ')+'Woher kam das Paket? Schau bei „Von“ nach.':`Dieses Gerät hat ${A[id]}. Vergleiche die letzte Zahl.`)};auf()},
+      $('tipp').hidden=true;if(nr===3)return labFertig();const w=$('wei');w.disabled=false;w.textContent=ueb('Nächster Auftrag');w.onclick=()=>{nr++;zu=false;auf()}}
+    else daneben(),meld(a.dop?`${A[id]} gibt es nur einmal. Vergleiche die letzten Zahlen.`:a.ant?(id===a.s?'Die Konsole hat das Paket schon. Sie schickt jetzt die Antwort. ':'Dieses Gerät ist es nicht. ')+'Woher kam das Paket? Schau bei „Von“ nach.':`Dieses Gerät hat ${A[id]}. Vergleiche die letzte Zahl.`)};auf()},
 eingang(){const VOR={sw:['sw','Switch',44,34],p1:['pc','PC 1',15,14],p2:['pc','PC 2',13,44],dr:['drucker','Drucker',16,76],ap:['ap','Access Point',46,78],hy:['handy','Handy',76,78]};
   let g={ro:['router','Router',63,34],in:['wolke','Internet',88,34]},k=[],wahl=null,alt=[],lauf=false,erst=true;
+  const START='Hol zuerst alle Geräte auf den Plan. Klick dann zwei Geräte nacheinander an, um sie zu verbinden. Du kannst sie auch verschieben.',PAARE=[['in','ro'],['sw','ro'],['p1','sw'],['p2','sw'],['dr','sw'],['ap','sw'],['hy','ap']];
   const hat=(a,b)=>k.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
   const ZIEL=[['Internet und Router sind verbunden.',()=>hat('in','ro')],['Der Switch hängt am Router.',()=>hat('sw','ro')],['Beide PCs und der Drucker hängen am Switch.',()=>['p1','p2','dr'].every(d=>hat(d,'sw'))],['Der Access Point hängt am Switch.',()=>hat('ap','sw')],['Das Handy ist per Funk am Access Point.',()=>hat('hy','ap')]];
-  labRahmen(`<h3>Zeichne den Netzwerkplan für das Dock</h3><p>Hol zuerst die Geräte auf den Plan. Klick dann zwei Geräte nacheinander an, um sie zu verbinden. Du kannst die Geräte auch verschieben.</p><div class="reihe" id="pal">${Object.entries(VOR).map(([i,v])=>`<button class="kn" data-g="${i}">${v[1]}</button>`).join('')}</div><div class="zwei"><ul class="liste" id="zl"></ul><div><p class="meld" role="status"></p><div class="reihe"><button class="kn" id="test">Pako losschicken</button><button class="kn" id="undo">Rückgängig</button><button class="kn" id="leer">Neu anfangen</button></div></div></div>`);
+  labRahmen(`<h3>Zeichne den Netzwerkplan für das Dock</h3><p class="meld" role="status"></p><div class="reihe" id="pal">${Object.entries(VOR).map(([i,v])=>`<button class="kn" data-g="${i}">${v[1]}</button>`).join('')}</div><div class="zwei"><div><p class="stand" id="zs"></p><ul class="liste" id="zl"></ul></div><div><div class="reihe"><button class="kn" id="test">Pako losschicken</button><button class="kn" id="undo">Rückgängig</button><button class="kn" id="leer">Neu anfangen</button></div></div></div>`);$('feld').firstChild.classList.add('plan');
   const meld=sag,merk=()=>alt.push(JSON.stringify([g,k]));
   const weg=()=>{const q=[['hy']],s=new Set(['hy']);while(q.length){const w=q.shift(),e=w.at(-1);if(e==='in')return w;for(const[a,b]of k)for(const[x,y]of[[a,b],[b,a]])if(x===e&&!s.has(y)){s.add(y);q.push([...w,y])}}};
   const mal=()=>{const w=lauf&&g.hy&&weg();B.set([...k.map(([a,b])=>L(a,b,a==='hy'||b==='hy'?wlan:{})),...Object.entries(g).map(([i,v])=>N(i,v[0],v[2],v[3],v[1],'',{c:i===wahl?'gelb':i==='in'?'grau':'blau',s:i===wahl?1.12:1})),...(w?[P(w,'',{c:'gruen'})]:[])]);B.klick(tipp,(i,x,y)=>{g[i][2]=x;g[i][3]=y});
-    $('zl').innerHTML=ueb(ZIEL.map(([t,f])=>`<li class="${f()?'ok':''}">${t}</li>`).join(''));for(const b of $('pal').children)b.disabled=!!g[b.dataset.g];$('undo').disabled=!alt.length;
+    $('zl').innerHTML=ueb(ZIEL.map(([t,f])=>`<li class="${f()?'ok':''}">${t}</li>`).join(''));$('zs').textContent=`${ZIEL.filter(z=>z[1]()).length} ${ueb('von 5 geschafft')}`;for(const b of $('pal').children)b.hidden=!!g[b.dataset.g];$('undo').disabled=!alt.length;
     if(ZIEL.every(z=>z[1]())&&erst){erst=false;lauf=true;meld('Der Plan ist fertig! Pako läuft vom Handy bis ins Internet.');labFertig();mal()}};
   const tipp=i=>{lauf=false;if(!wahl){wahl=i;meld(`${g[i][1]} ist gewählt. Klick jetzt auf das zweite Gerät.`);return mal()}
     const a=wahl;wahl=null;if(a===i){meld('Auswahl aufgehoben.');return mal()}
@@ -1093,12 +1133,12 @@ eingang(){const VOR={sw:['sw','Switch',44,34],p1:['pc','PC 1',15,14],p2:['pc','P
     else if(end(a)&&end(i))nein='So bräuchte jeder ein Kabel zu jedem. Verbinde beide lieber mit dem Switch.';
     if(nein)meld(nein);else{merk();k.push([a,i]);meld(end(a)||end(i)?(mit('ro')?'Das geht, weil in vielen Routern ein kleiner Switch steckt. Hier üben wir es mit dem eigenen Switch.':mit('ap')?'Per Funk ginge das. Im Dock sollen diese Geräte aber mit Kabel an den Switch.':'Verbunden.'):mit('ap')&&mit('ro')?'Das geht auch. Auf unserem Plan soll der Access Point an den Switch.':'Verbunden.')}mal()};
   $('pal').onclick=e=>{const i=e.target.dataset.g;if(!i||g[i])return;merk();g[i]=[...VOR[i]];meld(`${g[i][1]} liegt auf dem Plan.`);mal()};
-  $('undo').onclick=()=>{[g,k]=JSON.parse(alt.pop());wahl=null;lauf=false;meld('');mal()};
-  $('leer').onclick=()=>{merk();g={ro:g.ro,in:g.in};k=[];wahl=null;lauf=false;erst=true;meld('');mal()};
-  $('test').onclick=()=>{lauf=true;meld(!g.hy?'Pako startet am Handy. Hol zuerst das Handy auf den Plan.':weg()?'Pako kommt vom Handy bis ins Internet.':'Pako kommt nicht durch. Auf dem Weg vom Handy zum Internet fehlt eine Verbindung.');mal()};mal()},
+  $('undo').onclick=()=>{[g,k]=JSON.parse(alt.pop());wahl=null;lauf=false;meld('Der letzte Schritt ist zurückgenommen.');mal()};
+  $('leer').onclick=()=>{merk();g={ro:g.ro,in:g.in};k=[];wahl=null;lauf=false;erst=true;meld(START);mal()};
+  $('test').onclick=()=>{lauf=true;meld(!g.hy?'Pako startet am Handy. Hol zuerst das Handy auf den Plan.':weg()?'Pako kommt vom Handy bis ins Internet.':'Pako kommt nicht durch. Auf dem Weg vom Handy zum Internet fehlt eine Verbindung.');mal()};mal();meld(START);hilfe(()=>{const o=PAARE.find(([a,b])=>!hat(a,b));if(!o)return;wahl=null;mal();const weg1=o.find(i=>!g[i]);if(weg1){leucht($('pal').querySelector(`[data-g="${weg1}"]`));meld(`${ueb('Hol dieses Gerät auf den Plan:')} ${VOR[weg1][1]}`)}else{o.forEach(i=>B.blink(i));meld(`${ueb('Verbinde diese beiden:')} ${g[o[0]][1]} und ${g[o[1]][1]}`)}},true)},
 cafe(){const S=['Ich tippe die URL ein und drücke Enter.','Der Browser fragt den DNS-Server nach der IP-Adresse.','Der DNS-Server schickt die IP-Adresse.','Der Browser schickt dem Webserver eine Anfrage.','Der Webserver schickt die Antwort: die Webseite.','Der Browser zeigt die Webseite an.'].map(t=>ueb(t).replace(/\n/g,' ')),Z=['c2','c3','c4','c5','c6','c9'],H=['Noch ist nichts passiert. Was machst du als Erstes?','Der Browser kennt nur den Namen. Wen fragt er?','Der DNS-Server wurde gefragt. Was macht er?','Jetzt kennt der Browser die IP-Adresse. Was macht er damit?','Der Webserver hat die Anfrage bekommen. Was macht er?','Die Webseite ist angekommen. Was fehlt noch?'].map(ueb);let n=0;const o=misch(S);B.set(SZ.c0());
-  labRahmen(`<h3>Bring die sechs Schritte in die richtige Reihenfolge</h3><p id="hz"></p><div class="wahl">${o.map(t=>`<button class="kn" data-s="${S.indexOf(t)}">${t}</button>`).join('')}</div><p class="meld" role="status"></p>`);$('hz').textContent=H[0];
-  for(const b of $('feld').querySelectorAll('[data-s]'))b.onclick=()=>{const m=$('feld').querySelector('.meld');if(+b.dataset.s!==n){m.textContent=ueb('Das kommt noch nicht.')+' '+H[n];return}b.classList.add('ja');b.disabled=true;b.style.opacity=1;b.textContent=`${n+1}. ${S[n]}`;B.set(SZ[Z[n]]());n++;m.textContent='';$('hz').textContent=H[n]||ueb('Geschafft. Das alles passiert oft in weniger als einer Sekunde.');if(n===6)labFertig()}},
+  labRahmen(`<h3>Bring die sechs Schritte in die richtige Reihenfolge</h3><p id="hz"></p><div class="wahl">${o.map(t=>`<button class="kn" data-s="${S.indexOf(t)}">${t}</button>`).join('')}</div><p class="meld" role="status"></p>`);$('hz').textContent=H[0];hilfe(()=>leucht($('feld').querySelector(`[data-s="${n}"]`)));
+  for(const b of $('feld').querySelectorAll('[data-s]'))b.onclick=()=>{const m=$('feld').querySelector('.meld');if(+b.dataset.s!==n){m.textContent=ueb('Das kommt noch nicht.')+' '+H[n];daneben();return}b.classList.add('ja');b.disabled=true;b.style.opacity=1;b.textContent=`${n+1}. ${S[n]}`;B.set(SZ[Z[n]]());n++;fehl=0;if(n<6)$('tipp').hidden=true;m.textContent='';$('hz').textContent=H[n]||ueb('Geschafft. Das alles passiert oft in weniger als einer Sekunde.');if(n===6)labFertig()}},
 tresor(){const F=[['http://www.dock.example','Du sollst dein Passwort eingeben.',0,'Richtig, lieber nicht. HTTP ist wie eine Postkarte. Das Passwort könnte unterwegs jemand lesen.','Schau ganz vorne: Da fehlt das s. Unterwegs könnte jemand dein Passwort lesen.'],['https://www.dock.example','Du sollst dein Passwort eingeben.',1,'Richtig. Mit https ist der Inhalt verschlüsselt, und der Name stimmt.','Doch, hier passt alles: Vorne steht https, und der Name ist richtig geschrieben.'],['https://www.d0ck.example','Du sollst dein Passwort eingeben.',0,'Gut aufgepasst. Da steht eine Null statt eines o. Das ist eine fremde Seite.','Lies den Namen genau. Im Wort dock steht eine Null statt eines o.'],['http://www.dock.example','Du willst nur lesen, wann der LAN-Abend beginnt.',1,'Richtig. Du gibst nichts Geheimes ein. Mit https wäre es trotzdem besser.','Hier geht es ausnahmsweise. Du liest nur und gibst nichts Geheimes ein.']];let nr=0;
   const auf=()=>{const[u,t,ok,ja,ne]=F[nr];B.set([...zeile(0,24,u,'weiss'),T('t0',50,64,ueb(t).replace(/\n/g,' '),24,{c:'gelb'})]);labRahmen(`<h3>Adresse prüfen: ${nr+1} von ${F.length}</h3><p>${t}${st.leicht?'<br>':' '}Schau dir die Adresse genau an.</p><div class="wahl"><button class="kn" data-o="1">Das ist in Ordnung</button><button class="kn" data-o="0">Lieber nicht</button></div><p class="meld" role="status"></p>`);
     for(const b of $('feld').querySelectorAll('[data-o]'))b.onclick=()=>{const g=+b.dataset.o===ok;b.classList.add(g?'ja':'nein');b.disabled=true;sag(g?ja:ne);if(!g)return;for(const c of $('feld').querySelectorAll('[data-o]'))c.disabled=true;
@@ -1112,7 +1152,7 @@ studio(){const s={h:false,i:false,l:true},auf=[false,false,false];
     if(s.h)auf[0]=true;if(s.i)auf[1]=true;if(s.h&&s.i&&!s.l)auf[2]=true;
     $('zl').innerHTML=ueb(['Unterwegs soll niemand den Inhalt lesen.','Auf dem Handy soll kein Verlauf bleiben.','Es sollen so wenig Spuren bleiben wie möglich.'].map((t,i)=>`<li class="${auf[i]?'ok':''}">${t}</li>`).join(''));
     if(auf[2]&&!$('fr').innerHTML){$('fr').innerHTML=ueb('<p><b>Weniger geht nicht. Bist du jetzt unsichtbar?</b></p><div class="wahl"><button class="kn" data-j="1">Ja, komplett</button><button class="kn" data-j="0">Nein, es bleiben Spuren</button></div><p class="meld" role="status"></p>');for(const b of $('fr').querySelectorAll('button'))b.onclick=()=>{const n=b.dataset.j==='0';b.classList.add(n?'ja':'nein');$('fr').querySelector('.meld').textContent=ueb(n?'Richtig. Das Netz im Dock, der Provider und die Webseite wissen immer noch etwas. Du bist nur scheinbar anonym.':'Lies noch einmal, was der Provider und die Webseite sehen.');if(n)labFertig()}}};
-  for(const k of['h','i','l'])$('s-'+k).onchange=e=>{s[k]=e.target.checked;m()};m()}
+  for(const k of['h','i','l'])$('s-'+k).onchange=e=>{s[k]=e.target.checked;m()};m();hilfe(()=>{const k=!s.h?'h':!s.i?'i':s.l?'l':'';if(k)leucht($('s-'+k).parentNode);else for(const x of $('se').children)leucht(x)},true)}
 };
 
 /* Lehrkräfte */
@@ -1169,10 +1209,10 @@ $('spdatei').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.
 $('spja').onclick=()=>{if(!kandidat)return;st={...st,zuletzt:undefined,...kandidat};ui={r:'',p:0,i:0};sichern();sprache();spFrage(false);hub();$('spjetzt').textContent='Jetzt: '+standText(st)+'.';spMeld('Geladen. Viel Spaß beim Weiterspielen!')};
 $('spnein').onclick=()=>{spFrage(false);spMeld('Nichts geändert.')};$('spzu').onclick=()=>$('sp').close();document.querySelector('[data-sp]').onclick=spAuf;
 $('neusp').onclick=()=>$('ns').showModal();$('nsnein').onclick=()=>$('ns').close();$('nssp').onclick=()=>{$('ns').close();spAuf()};
-$('nsja').onclick=()=>{st={r:{},txt:{},frei:st.frei,gross:false,leicht:false};ui={r:'',p:0,i:0};sichern();gross();sprache();hub();$('ns').close()};
+$('nsja').onclick=()=>{st={r:{},txt:{},frei:st.frei,gross:false,leicht:false};ui={r:'',p:0,i:0};sichern();gross();sprache();hub();$('ns').close();einstieg()};
 
 /* Neueste Version */
-const VERSION='26.12.2026, 01:06:18',SEITE='https://sebastianwoitsch-afk.github.io/das-dock/';
+const VERSION='26.12.2026, 01:27:32',SEITE='https://sebastianwoitsch-afk.github.io/das-dock/';
 $('neuk').onclick=async()=>{const m=$('neum'),k=$('neuk');k.disabled=true;m.textContent='Ich schaue nach …';
   try{if(window.claude){m.textContent='Hier in Claude ist immer die neueste Version zu sehen.';return}
     if(location.protocol==='file:'){m.innerHTML=`Du spielst eine gespeicherte Datei. Die neueste Version liegt im Internet: <a href="${SEITE}" style="color:var(--blau)">Das Dock öffnen</a>`;return}
@@ -1181,9 +1221,16 @@ $('neuk').onclick=async()=>{const m=$('neum'),k=$('neuk');k.disabled=true;m.text
     if(v===VERSION)m.textContent='Du hast schon die neueste Version.';else{m.textContent=`Neue Version vom ${v} gefunden. Sie wird geladen, dein Spielstand bleibt.`;setTimeout(()=>location.reload(),1500)}}
   catch{m.textContent='Das hat nicht geklappt. Prüfe dein Internet und versuch es noch einmal.'}finally{k.disabled=false}};
 
+/* Ohne Internet: Auf der Webseite merkt sich der Browser das Spiel (sw.js) */
+if(!window.claude&&'serviceWorker'in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+  for(const[rel,href]of[['manifest','manifest.webmanifest'],['apple-touch-icon','bilder/icon-192.png'],['icon','bilder/icon-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  let frage=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();frage=e;$('app').hidden=false});addEventListener('appinstalled',()=>{$('app').hidden=true});
+  $('app').onclick=async()=>{if(!frage)return;frage.prompt();await frage.userChoice;frage=null;$('app').hidden=true}}
+
 /* Allgemeines */
 const sprache=()=>{RAUM=st.leicht?RAUM_L:RAUM_N;LEXIKON=st.leicht?LEXIKON_L:LEXIKON_N;document.documentElement.classList.toggle('leicht',!!st.leicht);for(const b of document.querySelectorAll('[data-leicht]'))b.textContent=st.leicht?'Alltags-Sprache':'Leichte Sprache';for(const e of document.querySelectorAll('[data-l]')){e.dataset.n??=e.textContent;e.textContent=st.leicht?zeilen(e.dataset.l):e.dataset.n}};
-const wechsel=()=>{st.leicht=!st.leicht;sichern();sprache();if(!$('mis').hidden)phase(ui.p,ui.i,ui.q);else if(!$('lk').hidden){if(offen)lehr()}else hub()};
+const wechsel=()=>{st.leicht=!st.leicht;sichern();sprache();if(!$('mis').hidden)phase(ui.p,ui.i,ui.q);else if(!$('lk').hidden){if(offen)lehr()}else hub();if($('eg').open)egZeig()};
 const gross=()=>{document.documentElement.classList.toggle('gross',st.gross);for(const b of document.querySelectorAll('[data-gross]')){b.textContent=st.gross?'Normale Schrift':'Große Schrift'}};
 addEventListener('click',e=>{const t=e.target.closest('[data-geh],[data-lex],[data-ph],[data-gross],[data-leicht]');if(!t)return;const d=t.dataset;
   if('geh'in d){if(d.geh==='dach'&&!dachAuf())return;if(location.hash.slice(1)===d.geh)zeig();else location.hash=d.geh}

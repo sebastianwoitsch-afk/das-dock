@@ -14,6 +14,9 @@ Mila, Deniz, Juna und das Datenpaket Pako reparieren das Netz eines Jugendzentru
 - `quelle.html`: die Datei zum Bearbeiten
 - `bau.py`: baut aus `quelle.html` die `index.html`, bettet die Schrift ein und trägt die Version ein
 - `schrift/`: Schrift Lexend mit Lizenz
+- `sw.js`, `manifest.webmanifest`, `bilder/`: machen das Spiel ohne Internet und als App nutzbar
+- `KONZEPT.md`: Konzept mit allen Fragen, Antworten und Lösungen zum Gegenprüfen
+- `konzept.js`: erzeugt `KONZEPT.md` aus `quelle.html`, Aufruf `node konzept.js`
 
 ## Leichte Sprache
 
