@@ -19,6 +19,10 @@ Mila, Deniz, Juna und das Datenpaket Pako reparieren das Netz eines Jugendzentru
 
 Das Spiel gibt es in zwei Fassungen. Die Texte in Leichter Sprache stehen in `quelle.html` unter „LEICHTE SPRACHE“ und haben dieselbe Reihenfolge wie die normalen Texte. Wer einen Dialogsatz ergänzt, ergänzt ihn in beiden Fassungen. Die Leichte Sprache ist noch nicht von einer Prüfgruppe getestet.
 
+## Für Lehrkräfte
+
+Auf der Lehrkräfte-Seite gibt es Arbeitsblätter mit Lösung zum Drucken. Die Seite ist mit einem Passwort versteckt. Das ist kein echter Schutz, denn Passwort und Lösungen stehen im Quelltext. Ändern lässt es sich in `quelle.html` unter `PASSWORT`.
+
 ## Texte ändern
 
 Alle Dialoge, Fragen, Hefteinträge und das Lexikon stehen in `quelle.html` unter „INHALTE“. Danach `python3 bau.py` ausführen.
